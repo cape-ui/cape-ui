@@ -3,6 +3,7 @@ import { createStore } from '../state/store.js';
 const FALLBACK_FRAME_LENGTH = 1 / 30;
 const FRAME_SAMPLES = 30;
 const RESUME_MARGIN = 1;
+const SEEK_GAP = 0.5;
 
 export function clampSeek(seconds, duration) {
     return Math.min(duration, Math.max(0, seconds));
@@ -30,6 +31,12 @@ export function bufferedEnd(ranges, time) {
 
 export function shortestFrame(frameLength, samples, gap) {
     return samples === 0 ? gap : Math.min(frameLength, gap);
+}
+
+export function averageFrame(start, end) {
+    const frames = end.frames - start.frames;
+
+    return frames > 0 && end.time > start.time ? (end.time - start.time) / frames : null;
 }
 
 export function resumesAt(saved, duration) {
@@ -148,15 +155,25 @@ export function createVideo({ onEnded = null } = {}) {
 
         let lastTime = null;
         let samples = 0;
+        let start = null;
 
         const onFrame = (now, { mediaTime }) => {
             const gap = lastTime === null ? 0 : mediaTime - lastTime;
+            const frames = media.getVideoPlaybackQuality?.().totalVideoFrames;
 
-            if (gap > 0.001) {
-                frameLength = shortestFrame(frameLength, samples, gap);
-                samples++;
+            if (gap < 0 || gap > SEEK_GAP) {
+                start = null;
             }
 
+            if (frames === undefined) {
+                frameLength = gap > 0.001 ? shortestFrame(frameLength, samples, gap) : frameLength;
+            } else if (start === null) {
+                start = { time: mediaTime, frames };
+            } else {
+                frameLength = averageFrame(start, { time: mediaTime, frames }) ?? frameLength;
+            }
+
+            samples += gap > 0.001 ? 1 : 0;
             lastTime = mediaTime;
             frameSampler.handle = samples < FRAME_SAMPLES ? media.requestVideoFrameCallback(onFrame) : null;
         };
