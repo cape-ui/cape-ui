@@ -1,0 +1,72 @@
+<div id="contacts">
+    <div style="display: flex; justify-content: space-between; gap: 12px">
+        <span>Mira Okafor</span>
+        <span>mira@fernhill-studio.example</span>
+    </div>
+</div>
+<cape-button id="add" variant="primary">Add contact</cape-button>
+
+<cape-form-modal id="contact" title="New contact" size="sm" submit-label="Add contact">
+    <cape-form-field id="name-field" label="Name" required>
+        <cape-text-field id="name" placeholder="Jonte Albrecht"></cape-text-field>
+    </cape-form-field>
+    <cape-form-field id="email-field" label="Email" required>
+        <cape-text-field id="email" type="email" placeholder="jonte@example.com"></cape-text-field>
+    </cape-form-field>
+</cape-form-modal>
+
+<script>
+    const contacts = document.getElementById('contacts');
+    const modal = document.getElementById('contact');
+    const form = { name: document.getElementById('name'), email: document.getElementById('email') };
+
+    let tried = false;
+
+    function check() {
+        const errors = {
+            name: form.name.value.trim() ? '' : 'Enter a name.',
+            email: /^\S+@\S+\.\S+$/.test(form.email.value) ? '' : 'Enter a valid email address.',
+        };
+
+        document.getElementById('name-field').error = tried && errors.name;
+        document.getElementById('email-field').error = tried && errors.email;
+        form.name.invalid = tried && !!errors.name;
+        form.email.invalid = tried && !!errors.email;
+
+        return !errors.name && !errors.email;
+    }
+
+    document.getElementById('add').addEventListener('click', () => {
+        form.name.value = '';
+        form.email.value = '';
+        tried = false;
+        check();
+        modal.open = true;
+    });
+
+    form.name.addEventListener('input', check);
+    form.email.addEventListener('input', check);
+
+    modal.addEventListener('cancel', () => {
+        modal.open = false;
+    });
+
+    modal.addEventListener('submit', async () => {
+        tried = true;
+
+        if (!check()) {
+            return;
+        }
+
+        modal.busy = true;
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+
+        const contact = contacts.firstElementChild.cloneNode(true);
+
+        contact.children[0].textContent = form.name.value;
+        contact.children[1].textContent = form.email.value;
+        contacts.append(contact);
+        modal.busy = false;
+        modal.open = false;
+    });
+</script>

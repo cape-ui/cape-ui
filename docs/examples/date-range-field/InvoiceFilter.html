@@ -1,0 +1,31 @@
+<div style="display: flex; align-items: center; gap: 12px">
+    <cape-date-range-field id="period" variant="filter" locale="en-GB" placeholder="Invoice date"></cape-date-range-field>
+    <span id="count">5 of 5 invoices</span>
+</div>
+<table id="invoices">
+    <tr data-date="2027-01-12"><td>INV-3007</td><td>Saltmarsh Ceramics</td><td>2027-01-12</td><td>€ 840.00</td></tr>
+    <tr data-date="2027-02-03"><td>INV-3019</td><td>Quillon Books</td><td>2027-02-03</td><td>€ 1,315.50</td></tr>
+    <tr data-date="2027-03-22"><td>INV-3034</td><td>Marrow Street Coffee</td><td>2027-03-22</td><td>€ 268.00</td></tr>
+    <tr data-date="2027-04-09"><td>INV-3052</td><td>Juniper Lane Florists</td><td>2027-04-09</td><td>€ 96.40</td></tr>
+    <tr data-date="2027-05-27"><td>INV-3071</td><td>Alder &amp; Finch Interiors</td><td>2027-05-27</td><td>€ 2,790.00</td></tr>
+</table>
+
+<script>
+    const period = document.getElementById('period');
+    const invoices = [...document.querySelectorAll('#invoices tr')];
+
+    period.shortcuts = [
+        { label: 'January 2027', from: '2027-01-01', to: '2027-01-31' },
+        { label: '1st quarter 2027', from: '2027-01-01', to: '2027-03-31' },
+        { label: '2nd quarter 2027', from: '2027-04-01', to: '2027-06-30' },
+    ];
+
+    period.addEventListener('change', () => {
+        const { from, to } = period.value;
+
+        invoices.forEach((invoice) => {
+            invoice.hidden = Boolean((from && invoice.dataset.date < from) || (to && invoice.dataset.date > to));
+        });
+        document.getElementById('count').textContent = `${invoices.filter((invoice) => !invoice.hidden).length} of ${invoices.length} invoices`;
+    });
+</script>

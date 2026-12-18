@@ -1,0 +1,22 @@
+{
+   "name": "cape-ui-docs",
+   "private": true,
+   "type": "module",
+   "scripts": {
+      "docs:dev": "vitepress dev",
+      "docs:build": "vitepress build",
+      "docs:preview": "vitepress preview"
+   },
+   "devDependencies": {
+      "@tailwindcss/vite": "^4.3.5",
+      "@tiptap/pm": "3.35.2",
+      "@tiptap/starter-kit": "3.35.2",
+      "@tiptap/vue-3": "3.35.2",
+      "esbuild": "0.21.5",
+      "tailwindcss": "^4.3.5",
+      "vitepress": "^1.6.3"
+   },
+   "overrides": {
+      "esbuild": "0.21.5"
+   }
+}

@@ -1,0 +1,28 @@
+<cape-form-field id="field" label="Note for the courier" hint="66 / 160">
+    <cape-text-area id="note" value="Please leave the crate in the bike shed, the code is on the order." rows="3" placeholder="Where should the parcel go if nobody is home?"></cape-text-area>
+</cape-form-field>
+<div style="display: flex; align-items: center; gap: 12px">
+    <cape-button id="save" variant="primary">Save note</cape-button>
+    <span id="saved"></span>
+</div>
+
+<script>
+    const LIMIT = 160;
+
+    const field = document.getElementById('field');
+    const note = document.getElementById('note');
+    const save = document.getElementById('save');
+
+    note.addEventListener('input', () => {
+        field.hint = `${note.value.length} / ${LIMIT}`;
+        field.error = note.value.length > LIMIT ? `The courier's label fits ${LIMIT} characters.` : '';
+        save.disabled = Boolean(field.error);
+    });
+
+    save.addEventListener('click', async () => {
+        save.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 900));
+        save.loading = false;
+        document.getElementById('saved').textContent = note.value ? 'Note added to order 48-2217' : 'Note removed from order 48-2217';
+    });
+</script>

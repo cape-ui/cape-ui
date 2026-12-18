@@ -1,0 +1,32 @@
+<div style="display: flex; align-items: center; gap: 12px">
+    <cape-button id="publish" variant="cta">Publish menu</cape-button>
+    <cape-button id="back" variant="ghost" hidden>Back to draft</cape-button>
+    <cape-badge id="state" variant="neutral"><span id="state-text">Draft</span></cape-badge>
+</div>
+
+<cape-confirm-host></cape-confirm-host>
+
+<script>
+    const publish = document.getElementById('publish');
+    const back = document.getElementById('back');
+
+    function show(published) {
+        publish.hidden = published;
+        back.hidden = !published;
+        document.getElementById('state').variant = published ? 'success' : 'neutral';
+        document.getElementById('state-text').textContent = published ? 'Live' : 'Draft';
+    }
+
+    publish.addEventListener('click', async () => {
+        if (!await Cape.ask({ title: 'Publish the spring menu?', message: 'It replaces the winter menu on the website and on all 14 table displays.', confirmLabel: 'Publish' })) {
+            return;
+        }
+
+        publish.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        publish.loading = false;
+        show(true);
+    });
+
+    back.addEventListener('click', () => show(false));
+</script>

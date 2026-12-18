@@ -1,0 +1,28 @@
+<cape-menu trigger="context" label="Card actions">
+    <div slot="trigger" style="width: 256px; cursor: context-menu">
+        <p><span id="pinned"></span>Order new lab coats</p>
+        <p>Size chart is in the shared drive. Colour: <span id="colour">Sand</span></p>
+    </div>
+
+    <cape-menu-item id="pin"><span id="pin-label">Pin to top</span></cape-menu-item>
+    <cape-menu-item id="switch">Switch colour</cape-menu-item>
+    <cape-menu-separator></cape-menu-separator>
+    <cape-menu-item id="copy">Copy link</cape-menu-item>
+</cape-menu>
+<span id="log">Right-click the card</span>
+
+<script>
+    const pinned = document.getElementById('pinned');
+    const colour = document.getElementById('colour');
+
+    document.getElementById('pin').addEventListener('click', () => {
+        pinned.textContent = pinned.textContent ? '' : 'Pinned: ';
+        document.getElementById('pin-label').textContent = pinned.textContent ? 'Unpin' : 'Pin to top';
+    });
+    document.getElementById('switch').addEventListener('click', () => {
+        colour.textContent = colour.textContent === 'Sand' ? 'Slate' : 'Sand';
+    });
+    document.getElementById('copy').addEventListener('click', () => {
+        document.getElementById('log').textContent = 'Link copied';
+    });
+</script>

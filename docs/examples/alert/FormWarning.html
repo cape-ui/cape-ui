@@ -1,0 +1,30 @@
+<div style="display: grid; gap: 16px; max-width: 28rem">
+    <cape-alert id="missing" variant="warning" title="No bank account on file" description="Payouts for Lindqvist Ceramics are on hold until an IBAN is entered."></cape-alert>
+    <cape-alert id="saved" variant="success" title="Bank account saved" description="The next payout runs on Friday." hidden></cape-alert>
+    <label>
+        <span>IBAN</span>
+        <cape-text-field id="iban" mono placeholder="NO93 8601 1117 947"></cape-text-field>
+    </label>
+    <div>
+        <cape-button id="save" variant="cta" disabled>Save bank account</cape-button>
+    </div>
+</div>
+
+<script>
+    const iban = document.getElementById('iban');
+    const save = document.getElementById('save');
+    const missing = document.getElementById('missing');
+    const saved = document.getElementById('saved');
+
+    iban.addEventListener('input', () => {
+        const short = iban.value.trim().length < 15;
+
+        missing.hidden = !short;
+        saved.hidden = true;
+        save.disabled = short;
+    });
+
+    save.addEventListener('click', () => {
+        saved.hidden = false;
+    });
+</script>

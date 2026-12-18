@@ -1,0 +1,26 @@
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+    <cape-option-strip variant="pills" clearable marker="false" aria-label="Shoe size"></cape-option-strip>
+    <cape-button variant="cta" disabled>Choose a size</cape-button>
+    <p id="basket">Size 41 is sold out.</p>
+</div>
+
+<script>
+    const strip = document.querySelector('cape-option-strip');
+    const button = document.querySelector('cape-button');
+
+    strip.options = [
+        { value: 39, label: '39' },
+        { value: 40, label: '40' },
+        { value: 41, label: '41', disabled: true },
+        { value: 42, label: '42' },
+        { value: 43, label: '43' },
+    ];
+
+    strip.addEventListener('change', () => {
+        button.disabled = strip.value === null;
+        button.label = strip.value === null ? 'Choose a size' : 'Add to basket';
+    });
+    button.addEventListener('click', () => {
+        document.getElementById('basket').textContent = `Trail runner in size ${strip.value} added to the basket.`;
+    });
+</script>

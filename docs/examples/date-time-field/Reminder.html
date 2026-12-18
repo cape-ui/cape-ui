@@ -1,0 +1,31 @@
+<div id="tasks" style="max-width: 28rem">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 6px 0">
+        <span style="flex: 1">Send the offer to Pellham Cycles</span>
+        <span>Due Thu 4 Mar</span>
+        <cape-date-time-field value="2027-03-04" mode="date" variant="button" size="sm" locale="en-GB" labels='{"open":"Change due date"}'></cape-date-time-field>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; padding: 6px 0">
+        <span style="flex: 1">Order new packing tape</span>
+        <span>No due date</span>
+        <cape-date-time-field mode="date" variant="button" size="sm" locale="en-GB" labels='{"open":"Change due date"}'></cape-date-time-field>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; padding: 6px 0">
+        <span style="flex: 1">Review the returns of February</span>
+        <span>Due Thu 11 Mar</span>
+        <cape-date-time-field value="2027-03-11" mode="date" variant="button" size="sm" locale="en-GB" labels='{"open":"Change due date"}'></cape-date-time-field>
+    </div>
+</div>
+
+<script>
+    function wording(due) {
+        const [year, month, day] = due.split('-').map(Number);
+
+        return new Date(year, month - 1, day).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    }
+
+    document.querySelectorAll('#tasks cape-date-time-field').forEach((field) => {
+        field.addEventListener('change', () => {
+            field.previousElementSibling.textContent = field.value ? `Due ${wording(field.value)}` : 'No due date';
+        });
+    });
+</script>

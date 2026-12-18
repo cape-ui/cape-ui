@@ -1,0 +1,21 @@
+<div style="max-width: 20rem">
+    <cape-form-field label="Cost centre" hint="Name or number">
+        <cape-combobox search-values placeholder="Choose a cost centre" search-placeholder="Try 43 or travel" all-label="No cost centre">
+            <option value="4100">Marketing campaigns</option>
+            <option value="4120">Trade fairs</option>
+            <option value="4300">Office supplies</option>
+            <option value="4310">Software licences</option>
+            <option value="4500">Travel</option>
+            <option value="4520">Company cars</option>
+            <option value="4700">Training</option>
+            <option value="4900">Legal and consulting</option>
+
+            <template slot="option">
+                <span style="display: flex; align-items: baseline; gap: 8px">
+                    <code style="font-size: 12px; opacity: 0.6">{value}</code>
+                    <span>{label}</span>
+                </span>
+            </template>
+        </cape-combobox>
+    </cape-form-field>
+</div>

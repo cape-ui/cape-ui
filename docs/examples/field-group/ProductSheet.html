@@ -1,0 +1,40 @@
+<cape-field-group label="Cast iron pan, 28 cm">
+    <cape-field-segment label="Article" value="CP-2800" mono copy></cape-field-segment>
+    <cape-edit-segment id="weight" label="Weight" value="2400" display="2.40 kg" type="integer" suffix="g"></cape-edit-segment>
+    <cape-choice-segment id="shipping" label="Shipping" value="parcel"></cape-choice-segment>
+</cape-field-group>
+
+<script>
+    const weight = document.getElementById('weight');
+    const shipping = document.getElementById('shipping');
+
+    shipping.options = [
+        { value: 'parcel', label: 'Parcel', hint: 'Up to 30 kg', state: 'success' },
+        { value: 'bulky', label: 'Bulky parcel', hint: 'Two working days longer', state: 'success' },
+        { value: 'freight', label: 'Freight', hint: 'On a pallet, from 5 kg', state: 'warning' },
+    ];
+
+    async function update(segment, value, refusal) {
+        segment.saving = true;
+        segment.error = '';
+        await new Promise((resolve) => setTimeout(resolve, 900));
+        segment.error = refusal ?? '';
+
+        if (!refusal) {
+            segment.value = value;
+        }
+
+        segment.saving = false;
+    }
+
+    weight.addEventListener('save', async (event) => {
+        const grams = event.detail;
+
+        await update(weight, grams, grams === null || grams > 30000 ? 'Above 30 kg it has to go by freight.' : null);
+        weight.display = `${(weight.value / 1000).toFixed(2)} kg`;
+    });
+
+    shipping.addEventListener('save', (event) => {
+        update(shipping, event.detail, event.detail === 'freight' && weight.value < 5000 ? 'Too light for freight' : null);
+    });
+</script>

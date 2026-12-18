@@ -1,0 +1,20 @@
+<div style="max-width: 24rem">
+    <cape-form-field label="Delivery day" description="The sofa is ready from 14 June; we hold it until the end of the month.">
+        <cape-date-time-field id="day" value="2027-06-16" mode="date" min="2027-06-14" max="2027-06-30" locale="en-GB" placeholder="Choose a day"></cape-date-time-field>
+    </cape-form-field>
+    <p id="sent" style="margin-top: 12px">Sent to the carrier as 2027-06-16</p>
+</div>
+
+<script>
+    const day = document.getElementById('day');
+
+    day.shortcuts = [
+        { label: 'Earliest', value: '2027-06-14' },
+        { label: 'End of the week', value: '2027-06-18' },
+        { label: 'Latest', value: '2027-06-30' },
+    ];
+
+    day.addEventListener('change', () => {
+        document.getElementById('sent').textContent = day.value ? `Sent to the carrier as ${day.value}` : 'No day chosen, the carrier will get in touch';
+    });
+</script>

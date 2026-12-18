@@ -1,0 +1,33 @@
+<div style="max-width: 576px">
+    <p>Chapter <span id="position"></span> of 4</p>
+    <p id="chapter"></p>
+    <p id="text"></p>
+    <cape-page-links></cape-page-links>
+</div>
+
+<script>
+    const chapters = [
+        { label: 'Unpacking the press', href: '#/guide/unpacking', text: 'Lift the Corvin 3 by the two side rails, never by the lever.' },
+        { label: 'Levelling the bed', href: '#/guide/levelling', text: 'Turn the four feet until the bubble rests between the marks.' },
+        { label: 'Inking for the first time', href: '#/guide/inking', text: 'A pea of ink is enough for the first forty sheets.' },
+        { label: 'Your first print', href: '#/guide/first-print', text: 'Lay the sheet against the guides and pull the lever in one movement.' },
+    ];
+    const links = document.querySelector('cape-page-links');
+
+    function show(position) {
+        document.getElementById('position').textContent = position + 1;
+        document.getElementById('chapter').textContent = chapters[position].label;
+        document.getElementById('text').textContent = chapters[position].text;
+        links.previous = chapters[position - 1] ?? null;
+        links.next = chapters[position + 1] ?? null;
+    }
+
+    links.addEventListener('navigate', (event) => {
+        const [link, click] = event.detail;
+
+        click.preventDefault();
+        show(chapters.findIndex((chapter) => chapter.href === link.href));
+    });
+
+    show(1);
+</script>

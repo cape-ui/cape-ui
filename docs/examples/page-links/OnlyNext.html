@@ -1,0 +1,13 @@
+<div style="max-width: 576px">
+    <p id="welcome">Welcome to the Tallis &amp; Byrne staff handbook. Start with the chapter below.</p>
+    <cape-page-links next='{"label":"Setting up payroll for a team that is paid weekly and monthly","href":"#/handbook/payroll"}'></cape-page-links>
+</div>
+
+<script>
+    document.querySelector('cape-page-links').addEventListener('navigate', (event) => {
+        const [, click] = event.detail;
+
+        click.preventDefault();
+        document.getElementById('welcome').textContent = 'The payroll chapter would open now.';
+    });
+</script>

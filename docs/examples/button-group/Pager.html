@@ -1,0 +1,41 @@
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+    <div>
+        <div id="applicant">Mirela Tannhauser</div>
+        <div id="details">Warehouse lead · Graz</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+        <span id="position">1 of 4</span>
+        <cape-button-group aria-label="Applicants">
+            <cape-button id="previous" variant="outlined" size="sm" disabled>Previous</cape-button>
+            <cape-button id="next" variant="outlined" size="sm">Next</cape-button>
+        </cape-button-group>
+    </div>
+</div>
+
+<script>
+    const applicants = [
+        { name: 'Mirela Tannhauser', role: 'Warehouse lead', city: 'Graz' },
+        { name: 'Odran Whitlock', role: 'Route planner', city: 'Leeds' },
+        { name: 'Sunniva Aldegren', role: 'Customer support', city: 'Malmö' },
+        { name: 'Teodor Bálint', role: 'Fleet mechanic', city: 'Szeged' },
+    ];
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+
+    let index = 0;
+
+    function step(by) {
+        index += by;
+
+        const applicant = applicants[index];
+
+        document.getElementById('applicant').textContent = applicant.name;
+        document.getElementById('details').textContent = `${applicant.role} · ${applicant.city}`;
+        document.getElementById('position').textContent = `${index + 1} of ${applicants.length}`;
+        previous.disabled = index === 0;
+        next.disabled = index === applicants.length - 1;
+    }
+
+    previous.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+</script>

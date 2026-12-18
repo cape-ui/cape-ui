@@ -1,0 +1,44 @@
+<cape-prose>
+    <h3>The spring menu at Hollowell's</h3>
+    <p>From April the kitchen cooks with what the <a href="#/growers">growers of the Tarn valley</a> bring on Thursday mornings. The list below is ordinary article markup and gets bullets and spacing:</p>
+    <ul>
+        <li>wild garlic soup</li>
+        <li>trout with new potatoes</li>
+    </ul>
+
+    <p>The panel that follows is a component of the page. With <code>data-prose-reset</code> its list, its link and its paragraph keep the look their own classes give them:</p>
+
+    <div data-prose-reset style="padding: 16px; border: 1px solid; border-radius: 8px">
+        <p style="font-weight: 600">The kitchen letter</p>
+        <ul style="display: flex; flex-wrap: wrap; gap: 8px">
+            <li>Seasonal menus</li>
+            <li>Kitchen notes</li>
+            <li>Supplier visits</li>
+        </ul>
+        <form id="letter" style="display: flex; align-items: center; gap: 8px">
+            <cape-text-field id="email" value="" placeholder="you@example.com" aria-label="Email address"></cape-text-field>
+            <cape-button variant="primary" type="submit">Subscribe</cape-button>
+        </form>
+        <p id="subscribed" hidden></p>
+        <a href="#/letters">Read earlier letters</a>
+    </div>
+
+    <p>After the panel the article carries on as before.</p>
+</cape-prose>
+
+<script>
+    const letter = document.getElementById('letter');
+    const subscribed = document.getElementById('subscribed');
+
+    letter.addEventListener('submit', (event) => {
+        const email = document.getElementById('email').value;
+
+        event.preventDefault();
+
+        if (email.includes('@')) {
+            subscribed.textContent = `The next letter goes to ${email}.`;
+            subscribed.hidden = false;
+            letter.hidden = true;
+        }
+    });
+</script>

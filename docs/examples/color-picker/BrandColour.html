@@ -1,0 +1,19 @@
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px">
+    <cape-form-field label="Brand colour" description="Used for buttons and links in your booking page.">
+        <cape-color-picker id="colour" value="#c2410c"></cape-color-picker>
+    </cape-form-field>
+    <div>
+        <div>Juniper Street Barbers</div>
+        <div>Next free chair: <span id="chair" style="color: #c2410c; text-decoration: underline">today, 16:40</span></div>
+        <span id="book" style="display: inline-block; padding: 6px 12px; color: white; background-color: #c2410c">Book a cut</span>
+    </div>
+</div>
+
+<script>
+    const colour = document.getElementById('colour');
+
+    colour.addEventListener('change', () => {
+        document.getElementById('chair').style.color = colour.value;
+        document.getElementById('book').style.backgroundColor = colour.value;
+    });
+</script>

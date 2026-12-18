@@ -1,0 +1,19 @@
+<cape-tabs id="tabs" value="changes" items='[{"key":"conversation","label":"Conversation","count":8,"plain":true},{"key":"changes","label":"Changes","count":5,"added":126,"removed":41},{"key":"checks","label":"Checks"}]'>
+    <template slot="count">
+        {count} <span hidden="{plain}">· <span style="color: var(--color-cape-success-600)">+{added}</span> <span style="color: var(--color-cape-danger-600)">−{removed}</span></span>
+    </template>
+</cape-tabs>
+
+<p data-tab="conversation" hidden>Eight comments, the last one from Ilse Brandvold two hours ago.</p>
+<p data-tab="changes">Five files changed: 126 lines added, 41 removed.</p>
+<p data-tab="checks" hidden>All checks have passed.</p>
+
+<script>
+    const tabs = document.getElementById('tabs');
+
+    tabs.addEventListener('change', () => {
+        document.querySelectorAll('[data-tab]').forEach((text) => {
+            text.hidden = text.dataset.tab !== tabs.value;
+        });
+    });
+</script>

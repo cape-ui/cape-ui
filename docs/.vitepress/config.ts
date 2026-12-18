@@ -1,0 +1,106 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'vitepress'
+import { libraryDocs } from './markdown/plugin'
+import { DESIGN_HEAD_SCRIPT } from './theme/design'
+import { FRAMEWORKS } from './theme/frameworks.js'
+import { componentNavigation } from './navigation'
+
+const packageRoot = fileURLToPath(new URL('../..', import.meta.url))
+const manifest = JSON.parse(readFileSync(`${packageRoot}package.json`, 'utf8'))
+
+const libraryAliases = Object.entries(manifest.exports as Record<string, string>)
+   .map(([subpath, target]) => ({
+      name: subpath === '.' ? manifest.name : `${manifest.name}${subpath.slice(1)}`,
+      target: `${packageRoot}${target.slice(2)}`,
+   }))
+   .sort((a, b) => b.name.length - a.name.length)
+   .map(({ name, target }) => ({ find: new RegExp(`^${name}$`), replacement: target }))
+
+export default defineConfig({
+   markdown: {
+      headers: { level: [2, 3] },
+      config: libraryDocs,
+   },
+
+   vite: {
+      plugins: [tailwindcss()],
+      resolve: { dedupe: ['vue', '@tiptap/vue-3', '@tiptap/starter-kit', '@tiptap/pm'], alias: libraryAliases },
+      server: { fs: { allow: ['..'] } },
+   },
+
+   title: 'Cape UI',
+   description: 'Composable by nature. A UI library with a framework-free core and Vue components, styled with Tailwind CSS 4.',
+   base: '/cape-ui/',
+   cleanUrls: true,
+   scrollOffset: 80,
+   lastUpdated: true,
+
+   head: [
+      ['link', { rel: 'icon', type: 'image/svg+xml', href: '/cape-ui/logo-small.svg' }],
+      ['script', {}, DESIGN_HEAD_SCRIPT],
+   ],
+
+   themeConfig: {
+      logo: { light: '/logo-small.svg', dark: '/logo-small-dark.svg' },
+
+      nav: [
+         { text: 'Guide', link: '/introduction' },
+         { text: 'Components', link: '/components/' },
+         { text: 'Blocks', link: '/blocks/' },
+         { text: 'Theming', link: '/theming' },
+      ],
+
+      sidebar: [
+         {
+            text: 'Getting started',
+            items: [
+               { text: 'Introduction', link: '/introduction' },
+               { text: 'Installation', link: '/installation' },
+            ],
+         },
+         { text: 'Frameworks', items: FRAMEWORKS.flatMap((framework) => framework.guides) },
+         { text: 'Components', items: [{ text: 'Overview', link: '/components/' }] },
+         ...componentNavigation(),
+         {
+            text: 'Blocks',
+            items: [
+               { text: 'Overview', link: '/blocks/' },
+               { text: 'Sign-in', link: '/blocks/sign-in' },
+               { text: 'List view', link: '/blocks/list-view' },
+               { text: 'Free view', link: '/blocks/free-view' },
+               { text: 'Home', link: '/blocks/home' },
+            ],
+         },
+         {
+            text: 'Foundations',
+            items: [
+               { text: 'Framework-free core', link: '/core' },
+               { text: 'Layout & Styling', link: '/styling' },
+               { text: 'Theming', link: '/theming' },
+               { text: 'Server contract: lists', link: '/contracts/datagrid' },
+               { text: 'Server contract: search', link: '/contracts/search' },
+               { text: 'Server contract: files', link: '/contracts/file-manager' },
+            ],
+         },
+         {
+            text: 'Reference',
+            items: [
+               { text: 'For AI agents', link: '/agents' },
+            ],
+         },
+      ],
+
+      footer: {
+         message: 'Released under the MIT License.',
+         copyright: 'Copyright © 2026 Jonas Gnioui',
+      },
+
+      search: {
+         provider: 'local',
+      },
+
+      outline: [2, 3],
+   },
+})

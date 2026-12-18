@@ -1,0 +1,39 @@
+<cape-alert
+    id="trial"
+    variant="info"
+    icon="cape:outline:information-circle"
+    title="Your trial ends in 3 days"
+    description="After that the workspace of Harbour &amp; Pine becomes read-only. Nothing is deleted."
+>
+    <cape-button slot="actions" id="renew" variant="primary" size="sm">Extend by 14 days</cape-button>
+    <cape-button slot="actions" id="snooze" variant="ghost" size="sm">Remind me tomorrow</cape-button>
+</cape-alert>
+<cape-alert id="answer" hidden>
+    <cape-button slot="actions" id="undo" variant="ghost" size="sm">Undo</cape-button>
+</cape-alert>
+
+<script>
+    const trial = document.getElementById('trial');
+    const answer = document.getElementById('answer');
+    const renew = document.getElementById('renew');
+
+    function show(state) {
+        const renewed = state === 'renewed';
+
+        trial.hidden = state !== 'expiring';
+        answer.hidden = state === 'expiring';
+        answer.variant = renewed ? 'success' : 'neutral';
+        answer.title = renewed ? 'Trial extended' : 'Reminder set';
+        answer.description = renewed ? 'You have 17 days left.' : 'We will ask again tomorrow morning.';
+    }
+
+    renew.addEventListener('click', async () => {
+        renew.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 1400));
+        renew.loading = false;
+        show('renewed');
+    });
+
+    document.getElementById('snooze').addEventListener('click', () => show('snoozed'));
+    document.getElementById('undo').addEventListener('click', () => show('expiring'));
+</script>

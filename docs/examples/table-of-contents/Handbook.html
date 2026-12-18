@@ -1,0 +1,37 @@
+<div style="display: flex; align-items: flex-start; gap: 32px">
+    <div style="flex-shrink: 0; width: 224px">
+        <cape-table-of-contents title="In this handbook" offset="88"></cape-table-of-contents>
+    </div>
+    <div>
+        <section>
+            <h4 id="handbook-first-day" style="scroll-margin-top: 80px">Your first day</h4>
+            <p>Sunniva Brandt meets you at the gate of the Elmstead nursery at half past seven and walks you through the glasshouses before the watering starts.</p>
+        </section>
+        <section>
+            <h4 id="handbook-keys" style="scroll-margin-top: 80px">Keys and lockers</h4>
+            <p>Locker 14 to 30 are free. The key for the tool shed hangs in the office and is signed out in the green book.</p>
+        </section>
+        <section>
+            <h4 id="handbook-clothing" style="scroll-margin-top: 80px">Clothing</h4>
+            <p>Boots and gloves are provided. Bring a jacket: glasshouse four is kept at eight degrees all winter.</p>
+        </section>
+        <section>
+            <h4 id="handbook-leave" style="scroll-margin-top: 80px">Holidays</h4>
+            <p>Twenty-eight days a year, of which no more than five between March and May, when the seedlings go out.</p>
+        </section>
+        <section>
+            <h4 id="handbook-sick" style="scroll-margin-top: 80px">When you are ill</h4>
+            <p>Ring the office before seven on 555 0142. A note from the doctor is needed from the third day.</p>
+        </section>
+    </div>
+</div>
+
+<script>
+    document.querySelector('cape-table-of-contents').items = [
+        { id: 'handbook-first-day', label: 'Your first day', level: 1 },
+        { id: 'handbook-keys', label: 'Keys and lockers', level: 2 },
+        { id: 'handbook-clothing', label: 'Clothing', level: 2 },
+        { id: 'handbook-leave', label: 'Holidays', level: 1 },
+        { id: 'handbook-sick', label: 'When you are ill', level: 1 },
+    ];
+</script>

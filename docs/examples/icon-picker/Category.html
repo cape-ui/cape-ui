@@ -1,0 +1,33 @@
+<div style="display: grid; gap: 16px; max-width: 28rem">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+        <cape-form-field label="Collection name">
+            <cape-text-field id="collection" value="Favourites"></cape-text-field>
+        </cape-form-field>
+        <cape-form-field label="Icon">
+            <cape-icon-picker id="icon" value="cape:solid:star"></cape-icon-picker>
+        </cape-form-field>
+    </div>
+    <div id="shown" style="display: flex; align-items: center; gap: 8px">
+        <cape-icon name="cape:solid:star" style="width: 20px; height: 20px"></cape-icon>
+        <span>Favourites</span>
+    </div>
+</div>
+
+<script>
+    const icons = Object.keys(Cape.BUILTIN_ICONS)
+        .filter((name) => name.startsWith('solid:'))
+        .map((name) => `cape:${name}`);
+
+    const collection = document.getElementById('collection');
+    const icon = document.getElementById('icon');
+    const [glyph, text] = document.getElementById('shown').children;
+
+    icon.sets = [{ value: 'interface', label: 'Interface', icons }];
+
+    collection.addEventListener('input', () => {
+        text.textContent = collection.value || 'Untitled collection';
+    });
+    icon.addEventListener('change', () => {
+        glyph.name = icon.value;
+    });
+</script>

@@ -1,0 +1,32 @@
+<cape-form-field id="field" label="Description" hint="69 / 600">
+    <cape-wysiwyg-editor id="description" value="<p>Hand-thrown mug in <strong>speckled stoneware</strong>.</p><ul><li>Holds 320 ml</li><li>Dishwasher safe</li></ul>"></cape-wysiwyg-editor>
+</cape-form-field>
+<cape-button id="save" variant="primary" disabled>Save description</cape-button>
+
+<script>
+    const LIMIT = 600;
+
+    const field = document.getElementById('field');
+    const description = document.getElementById('description');
+    const save = document.getElementById('save');
+
+    let saved = description.getAttribute('value');
+
+    function check() {
+        const length = description.value.replace(/<[^>]+>/g, '').length;
+
+        field.hint = `${length} / ${LIMIT}`;
+        field.error = length > LIMIT ? `Keep the description under ${LIMIT} characters.` : '';
+        save.disabled = description.value === saved || length > LIMIT;
+    }
+
+    description.addEventListener('change', check);
+
+    save.addEventListener('click', async () => {
+        save.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 900));
+        saved = description.value;
+        save.loading = false;
+        check();
+    });
+</script>

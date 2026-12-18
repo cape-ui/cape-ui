@@ -1,0 +1,33 @@
+<div style="display: flex; flex-wrap: wrap; align-items: end; gap: 8px">
+    <div style="flex: 1; min-width: 18rem">
+        <cape-form-field label="Secret key">
+            <cape-text-field id="key" value="qb_live_7f3a91c2e84d4b06a5d2" type="password" mono readonly>
+                <cape-icon-button slot="trailing" id="reveal" size="xs" label="Show">
+                    <cape-icon name="cape:outline:eye"></cape-icon>
+                </cape-icon-button>
+            </cape-text-field>
+        </cape-form-field>
+    </div>
+    <cape-button id="roll" variant="outlined">Roll key</cape-button>
+</div>
+
+<script>
+    const key = document.getElementById('key');
+    const reveal = document.getElementById('reveal');
+    const roll = document.getElementById('roll');
+
+    reveal.addEventListener('click', () => {
+        const shown = key.type === 'password';
+
+        key.type = shown ? 'text' : 'password';
+        reveal.label = shown ? 'Hide' : 'Show';
+        reveal.querySelector('cape-icon').name = shown ? 'cape:outline:eye-slash' : 'cape:outline:eye';
+    });
+
+    roll.addEventListener('click', async () => {
+        roll.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 900));
+        key.value = `qb_live_${Math.random().toString(16).slice(2, 12)}${Math.random().toString(16).slice(2, 12)}`;
+        roll.loading = false;
+    });
+</script>

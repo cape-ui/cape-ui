@@ -1,0 +1,29 @@
+<cape-data-table src="/api/orders" sort="number" per-page="5" per-page-options="[5, 10]" search-placeholder="Search orders…" empty-label="No orders match this view."
+    views-url="/api/orders/views"
+    views='[{ "ref": "view-1", "name": "Returns, largest first", "is_default": false, "payload": { "status": "returned", "sort": "total", "dir": "desc" } }]'>
+    <div slot="toolbar" class="w-40">
+        <cape-combobox name="status" placeholder="Status" variant="filter">
+            <option value="open">Open</option>
+            <option value="packed">Packed</option>
+            <option value="shipped">Shipped</option>
+            <option value="returned">Returned</option>
+        </cape-combobox>
+    </div>
+
+    <table>
+        <thead>
+            <tr><th sort="number">Order</th><th>Status</th><th sort="total" numeric>Total</th></tr>
+        </thead>
+        <tbody>
+            <template>
+                <tr>
+                    <td><span class="font-medium">{number}</span> · {customer}</td>
+                    <td><cape-badge variant="{status_variant}">{status_label}</cape-badge></td>
+                    <td>{total} €</td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</cape-data-table>
+
+<cape-toast-host></cape-toast-host>

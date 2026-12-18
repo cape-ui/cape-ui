@@ -1,0 +1,34 @@
+<div style="max-width: 448px">
+    <cape-form-field label="Portrait for the team page">
+        <cape-file-field accept="image/png,image/jpeg" label="Click to choose a portrait or drop it here" hint="JPG or PNG, up to 2 MB"></cape-file-field>
+    </cape-form-field>
+    <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px">
+        <cape-button variant="primary" disabled>Save portrait</cape-button>
+        <span id="saved"></span>
+    </div>
+</div>
+
+<script>
+    const LIMIT = 2 * 1048576;
+
+    const formField = document.querySelector('cape-form-field');
+    const field = document.querySelector('cape-file-field');
+    const button = document.querySelector('cape-button');
+    const saved = document.getElementById('saved');
+
+    function errorOf(file) {
+        if (!file) return '';
+        if (!file.type.startsWith('image/')) return `${file.name} is not an image.`;
+
+        return file.size > LIMIT ? `${file.name} is larger than 2 MB. Pick a smaller picture.` : '';
+    }
+
+    field.addEventListener('change', () => {
+        formField.error = errorOf(field.value);
+        button.disabled = !field.value || Boolean(formField.error);
+        saved.textContent = '';
+    });
+    button.addEventListener('click', () => {
+        saved.textContent = 'Portrait saved';
+    });
+</script>

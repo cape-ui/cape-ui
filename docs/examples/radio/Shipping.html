@@ -1,0 +1,50 @@
+<div style="max-width: 28rem">
+    <cape-radio-group id="method" value="standard" aria-label="Shipping method">
+        <label style="display: flex; align-items: flex-start; gap: 12px">
+            <cape-radio value="standard"></cape-radio>
+            <span style="flex: 1">
+                Standard
+                <span style="display: block">3 to 5 working days</span>
+            </span>
+            <span>€ 4.90</span>
+        </label>
+        <label style="display: flex; align-items: flex-start; gap: 12px">
+            <cape-radio value="express"></cape-radio>
+            <span style="flex: 1">
+                Express
+                <span style="display: block">Next working day before noon</span>
+            </span>
+            <span>€ 12.50</span>
+        </label>
+        <label style="display: flex; align-items: flex-start; gap: 12px">
+            <cape-radio value="pickup"></cape-radio>
+            <span style="flex: 1">
+                Pick-up point
+                <span style="display: block">Ready from Thursday</span>
+            </span>
+            <span>Free</span>
+        </label>
+        <label style="display: flex; align-items: flex-start; gap: 12px">
+            <cape-radio value="bike" disabled></cape-radio>
+            <span style="flex: 1">
+                Bike courier
+                <span style="display: block">Not available for this postcode</span>
+            </span>
+            <span>€ 7.00</span>
+        </label>
+    </cape-radio-group>
+    <div style="display: flex; justify-content: space-between; margin-top: 12px">
+        <span>Total with shipping</span>
+        <span>€ <span id="total">91.30</span></span>
+    </div>
+</div>
+
+<script>
+    const GOODS = 86.4;
+    const prices = { standard: 4.9, express: 12.5, pickup: 0, bike: 7 };
+    const method = document.getElementById('method');
+
+    method.addEventListener('change', () => {
+        document.getElementById('total').textContent = (GOODS + prices[method.value]).toFixed(2);
+    });
+</script>

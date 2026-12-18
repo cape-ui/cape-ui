@@ -1,0 +1,35 @@
+<div id="sides" style="display: flex; justify-content: center; gap: 24px; padding-top: 40px">
+    <cape-button variant="outlined">Open</cape-button>
+    <cape-button variant="outlined">Open</cape-button>
+    <cape-button variant="outlined">Open</cape-button>
+    <cape-button variant="outlined">Open</cape-button>
+</div>
+<div id="aligns" style="display: flex; justify-content: center; gap: 24px; padding: 24px 0 40px">
+    <cape-button variant="outlined">Open</cape-button>
+    <cape-button variant="outlined">Open</cape-button>
+    <cape-button variant="outlined">Open</cape-button>
+</div>
+
+<cape-popover id="popover" width="200">
+    <p id="placed" style="padding: 12px">side bottom, align start</p>
+</cape-popover>
+
+<script>
+    const popover = document.getElementById('popover');
+
+    function show(button, side, align) {
+        popover.anchor = button.querySelector('button');
+        popover.side = side;
+        popover.align = align;
+        popover.open = true;
+        document.getElementById('placed').textContent = `side ${side}, align ${align}`;
+    }
+
+    ['top', 'bottom', 'left', 'right'].forEach((side, at) => {
+        document.getElementById('sides').children[at].addEventListener('click', (event) => show(event.currentTarget, side, 'center'));
+    });
+
+    ['start', 'center', 'end'].forEach((align, at) => {
+        document.getElementById('aligns').children[at].addEventListener('click', (event) => show(event.currentTarget, 'bottom', align));
+    });
+</script>

@@ -1,0 +1,27 @@
+<p>Order SO-7716 · Ines Kovalenko</p>
+<p>Note for the driver</p>
+<cape-inline-edit id="note" type="textarea" empty-label="No note. Add one for the driver." label="Edit note for the driver"></cape-inline-edit>
+
+<script>
+    const note = document.getElementById('note');
+
+    note.addEventListener('save', async (event) => {
+        const next = event.detail;
+
+        note.saving = true;
+        note.error = '';
+        await new Promise((resolve) => setTimeout(resolve, 800));
+
+        if (next !== null && next.length > 160) {
+            note.error = `The driver's device shows 160 characters, this note has ${next.length}.`;
+        } else {
+            note.value = next;
+        }
+
+        note.saving = false;
+    });
+
+    note.addEventListener('cancel', () => {
+        note.error = '';
+    });
+</script>

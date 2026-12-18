@@ -1,0 +1,31 @@
+<style>
+    .cape-button[aria-pressed='true'] {
+        background: var(--color-cape-primary-50);
+        color: var(--color-cape-primary-700);
+    }
+</style>
+
+<div style="display: flex; align-items: center; gap: 16px">
+    <cape-button-group aria-label="Calendar range">
+        <cape-button variant="outlined" data-range="day" aria-pressed="false">Day</cape-button>
+        <cape-button variant="outlined" data-range="week" aria-pressed="true">Week</cape-button>
+        <cape-button variant="outlined" data-range="month" aria-pressed="false">Month</cape-button>
+    </cape-button-group>
+    <span id="summary">Week 24: 14 appointments, 2 still unconfirmed</span>
+</div>
+
+<script>
+    const summaries = {
+        day: 'Thursday: 3 appointments, first at 09:30',
+        week: 'Week 24: 14 appointments, 2 still unconfirmed',
+        month: 'June: 61 appointments across 4 rooms',
+    };
+    const buttons = document.querySelectorAll('cape-button');
+
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+            buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+            document.getElementById('summary').textContent = summaries[button.dataset.range];
+        });
+    });
+</script>

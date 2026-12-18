@@ -1,0 +1,44 @@
+<div style="display: flex; align-items: center; gap: 12px">
+    <cape-button id="trigger" variant="secondary">Add note</cape-button>
+    <span id="note">No note on this booking</span>
+</div>
+
+<cape-popover id="popover" width="300" side="right" align="start" offset="8">
+    <form id="form" style="display: flex; flex-direction: column; gap: 12px; padding: 12px">
+        <cape-text-area id="draft" rows="3" placeholder="Guest arrives late, keep the table until 21:00"></cape-text-area>
+        <div style="display: flex; justify-content: flex-end; gap: 8px">
+            <cape-button id="cancel" variant="ghost" size="sm">Cancel</cape-button>
+            <cape-button id="save" variant="primary" size="sm" type="submit">Save note</cape-button>
+        </div>
+    </form>
+</cape-popover>
+
+<script>
+    const trigger = document.getElementById('trigger');
+    const popover = document.getElementById('popover');
+    const draft = document.getElementById('draft');
+    const save = document.getElementById('save');
+
+    let note = '';
+
+    trigger.addEventListener('click', () => {
+        draft.value = note;
+        popover.anchor = trigger.querySelector('button');
+        popover.open = true;
+    });
+
+    document.getElementById('cancel').addEventListener('click', () => {
+        popover.open = false;
+    });
+
+    document.getElementById('form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        save.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 700));
+        note = draft.value.trim();
+        document.getElementById('note').textContent = note || 'No note on this booking';
+        trigger.label = note ? 'Edit note' : 'Add note';
+        save.loading = false;
+        popover.open = false;
+    });
+</script>

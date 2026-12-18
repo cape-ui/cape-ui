@@ -1,0 +1,24 @@
+<div style="max-width: 24rem">
+    <cape-form-field label="Call me back at" description="Pick a time, or type one such as 14.3.2027 10:30.">
+        <cape-date-time-field id="moment" minute-step="15" locale="en-GB" placeholder="Day and time"></cape-date-time-field>
+    </cape-form-field>
+    <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px">
+        <cape-button id="request" variant="cta" disabled>Request call</cape-button>
+        <span id="booked">No call arranged yet</span>
+    </div>
+</div>
+
+<script>
+    const moment = document.getElementById('moment');
+    const request = document.getElementById('request');
+
+    moment.addEventListener('change', () => {
+        request.disabled = !moment.value;
+    });
+
+    request.addEventListener('click', () => {
+        const wording = new Date(moment.value).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+
+        document.getElementById('booked').textContent = `Mirela Stan from our service team calls you on ${wording}.`;
+    });
+</script>

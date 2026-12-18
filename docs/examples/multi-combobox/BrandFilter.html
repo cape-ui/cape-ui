@@ -1,0 +1,32 @@
+<div style="display: flex; align-items: center; gap: 12px">
+    <cape-multi-combobox id="brand" variant="filter" placeholder="Brand" search-placeholder="Search brands…" all-label="All brands" menu-min-width="240">
+        <option value="arvo">Arvo</option>
+        <option value="bellmont">Bellmont</option>
+        <option value="corvane">Corvane</option>
+        <option value="dunmore">Dunmore</option>
+        <option value="elstra">Elstra</option>
+        <option value="fjordline">Fjordline</option>
+        <option value="halden">Halden</option>
+    </cape-multi-combobox>
+    <span id="count">6 of 6 products</span>
+</div>
+<table id="products">
+    <tr data-brand="fjordline"><td>Trail jacket, moss green</td><td>Fjordline</td><td>€ 189.00</td></tr>
+    <tr data-brand="arvo"><td>Merino base layer</td><td>Arvo</td><td>€ 74.50</td></tr>
+    <tr data-brand="dunmore"><td>Waxed canvas backpack</td><td>Dunmore</td><td>€ 129.00</td></tr>
+    <tr data-brand="elstra"><td>Insulated bottle, 0.75 l</td><td>Elstra</td><td>€ 32.90</td></tr>
+    <tr data-brand="fjordline"><td>Rain shell, slate</td><td>Fjordline</td><td>€ 149.00</td></tr>
+    <tr data-brand="arvo"><td>Wool beanie</td><td>Arvo</td><td>€ 28.00</td></tr>
+</table>
+
+<script>
+    const brand = document.getElementById('brand');
+    const products = [...document.querySelectorAll('#products tr')];
+
+    brand.addEventListener('change', () => {
+        products.forEach((product) => {
+            product.hidden = brand.value.length > 0 && !brand.value.includes(product.dataset.brand);
+        });
+        document.getElementById('count').textContent = `${products.filter((product) => !product.hidden).length} of ${products.length} products`;
+    });
+</script>

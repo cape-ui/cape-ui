@@ -1,0 +1,36 @@
+<div style="max-width: 448px">
+    <cape-option-strip multiple value='["mine"]' aria-label="Quick filters"></cape-option-strip>
+    <div id="tasks" style="margin-top: 12px">
+        <div>Call back Northgate Bakery</div>
+        <div hidden>Check the returns cage</div>
+        <div>Prepare the trade fair order</div>
+        <div hidden>Renew the software licences</div>
+        <div>Update the price list</div>
+    </div>
+    <div id="none" hidden>No task matches all of these filters.</div>
+</div>
+
+<script>
+    const tasks = [
+        { title: 'Call back Northgate Bakery', mine: true, overdue: true, flagged: false },
+        { title: 'Check the returns cage', mine: false, overdue: true, flagged: false },
+        { title: 'Prepare the trade fair order', mine: true, overdue: false, flagged: true },
+        { title: 'Renew the software licences', mine: false, overdue: false, flagged: true },
+        { title: 'Update the price list', mine: true, overdue: false, flagged: false },
+    ];
+    const strip = document.querySelector('cape-option-strip');
+    const rows = [...document.getElementById('tasks').children];
+
+    strip.options = [
+        { value: 'mine', label: 'Mine', count: tasks.filter((task) => task.mine).length },
+        { value: 'overdue', label: 'Overdue', count: tasks.filter((task) => task.overdue).length },
+        { value: 'flagged', label: 'Flagged', count: tasks.filter((task) => task.flagged).length },
+    ];
+
+    strip.addEventListener('change', () => {
+        rows.forEach((row, at) => {
+            row.hidden = !strip.value.every((filter) => tasks[at][filter]);
+        });
+        document.getElementById('none').hidden = rows.some((row) => !row.hidden);
+    });
+</script>

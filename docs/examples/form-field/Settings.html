@@ -1,0 +1,21 @@
+<div style="display: grid; gap: 20px; max-width: 448px">
+    <cape-form-field variant="label" label="Shop name" description="Shown in the header and on every invoice.">
+        <cape-text-field value="Fernhill Seed Company"></cape-text-field>
+    </cape-form-field>
+    <cape-form-field id="notice" variant="label" label="Checkout notice" hint="46 / 120">
+        <cape-text-area value="Orders placed before 14:00 leave the same day." rows="2"></cape-text-area>
+    </cape-form-field>
+    <cape-form-field variant="label" label="Free shipping from" hint="Optional" description="Leave empty to always charge shipping.">
+        <cape-number-field value="45" prefix="€" min="0"></cape-number-field>
+    </cape-form-field>
+</div>
+
+<script>
+    const notice = document.getElementById('notice');
+    const text = notice.querySelector('cape-text-area');
+
+    text.addEventListener('input', () => {
+        notice.hint = `${text.value.length} / 120`;
+        notice.error = text.value.length > 120 ? 'Keep the notice under 120 characters.' : '';
+    });
+</script>

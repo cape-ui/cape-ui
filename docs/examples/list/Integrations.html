@@ -1,0 +1,28 @@
+<div style="max-width: 32rem">
+    <cape-list>
+        <cape-list-item label="Ledgerline accounting" description="Synced 4 minutes ago">
+            <cape-badge variant="success">Connected</cape-badge>
+        </cape-list-item>
+        <cape-list-item id="parcelhop" label="Parcelhop shipping" description="The access key was rejected on the last sync" description-variant="danger">
+            <cape-button id="reconnect" variant="secondary" size="sm">Reconnect</cape-button>
+            <cape-badge id="connected" variant="success" hidden>Connected</cape-badge>
+        </cape-list-item>
+        <cape-list-item label="Mailgrove newsletters" description="Synced yesterday at 23:10">
+            <cape-badge variant="success">Connected</cape-badge>
+        </cape-list-item>
+    </cape-list>
+</div>
+
+<script>
+    const parcelhop = document.getElementById('parcelhop');
+    const reconnect = document.getElementById('reconnect');
+
+    reconnect.addEventListener('click', async () => {
+        reconnect.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 1300));
+        reconnect.hidden = true;
+        document.getElementById('connected').hidden = false;
+        parcelhop.description = 'Synced just now';
+        parcelhop.descriptionVariant = 'muted';
+    });
+</script>

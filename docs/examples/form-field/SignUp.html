@@ -1,0 +1,52 @@
+<form novalidate style="display: grid; gap: 16px; max-width: 384px">
+    <cape-form-field label="Name" required>
+        <cape-text-field value="" placeholder="Maren Oswald"></cape-text-field>
+    </cape-form-field>
+    <cape-form-field label="Work email" required description="Try taken@tidewell.example to see an error from the server.">
+        <cape-text-field value="" type="email" placeholder="maren@tidewell.example"></cape-text-field>
+    </cape-form-field>
+    <cape-form-field label="Password" hint="10 characters or more" required>
+        <cape-text-field value="" type="password"></cape-text-field>
+    </cape-form-field>
+    <div style="display: flex; align-items: center; gap: 12px">
+        <cape-button type="submit" variant="cta">Create account</cape-button>
+        <span id="welcome"></span>
+    </div>
+</form>
+
+<script>
+    const form = document.querySelector('form');
+    const [nameField, emailField, passwordField] = form.querySelectorAll('cape-form-field');
+    const [nameInput, emailInput, passwordInput] = form.querySelectorAll('cape-text-field');
+    const button = form.querySelector('cape-button');
+    const welcome = document.getElementById('welcome');
+
+    function validate() {
+        nameField.error = nameInput.value.trim() ? '' : 'Tell us what to call you.';
+        emailField.error = /^\S+@\S+\.\S+$/.test(emailInput.value) ? '' : 'This does not look like an email address.';
+        passwordField.error = passwordInput.value.length >= 10 ? '' : `Use at least 10 characters, ${10 - passwordInput.value.length} to go.`;
+
+        return !nameField.error && !emailField.error && !passwordField.error;
+    }
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        welcome.textContent = '';
+
+        if (!validate()) {
+            return;
+        }
+
+        button.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        button.loading = false;
+
+        if (emailInput.value.toLowerCase() === 'taken@tidewell.example') {
+            emailField.error = 'An account with this address already exists.';
+
+            return;
+        }
+
+        welcome.textContent = `Welcome aboard, ${nameInput.value.trim()}.`;
+    });
+</script>

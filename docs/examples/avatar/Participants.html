@@ -1,0 +1,27 @@
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+    <div style="display: flex; align-items: center">
+        <cape-avatar name="Liv Bergström" alt="Liv Bergström"></cape-avatar>
+        <cape-avatar name="Mateo Quiroga" alt="Mateo Quiroga"></cape-avatar>
+        <cape-avatar name="Anouk de Wit" alt="Anouk de Wit"></cape-avatar>
+        <cape-avatar id="fourth" name="Farid Samadi" alt="Farid Samadi" hidden></cape-avatar>
+        <span id="more" hidden></span>
+    </div>
+    <span><span id="joined">3</span> of 7 have joined the weekly planning</span>
+    <cape-button id="next" size="sm" variant="secondary">Let the next one in</cape-button>
+</div>
+
+<script>
+    const next = document.getElementById('next');
+    const more = document.getElementById('more');
+
+    let joined = 3;
+
+    next.addEventListener('click', () => {
+        joined += 1;
+        document.getElementById('fourth').hidden = false;
+        more.hidden = joined <= 4;
+        more.textContent = `+${joined - 4}`;
+        document.getElementById('joined').textContent = joined;
+        next.disabled = joined === 7;
+    });
+</script>

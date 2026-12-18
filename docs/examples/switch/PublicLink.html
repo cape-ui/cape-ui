@@ -1,0 +1,27 @@
+<div style="display: flex; align-items: center; gap: 16px">
+    <cape-switch aria-label="Public link" data-refuse="Your plan allows no public links."></cape-switch>
+    <span>Public link</span>
+    <span></span>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; margin-top: 12px">
+    <cape-switch value="true" aria-label="Allow comments"></cape-switch>
+    <span>Allow comments</span>
+    <span></span>
+</div>
+
+<script>
+    document.querySelectorAll('cape-switch').forEach((option) => option.addEventListener('update:modelValue', async (event) => {
+        const note = option.parentElement.lastElementChild;
+
+        option.disabled = true;
+        note.textContent = 'Saving…';
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        option.disabled = false;
+        note.textContent = '';
+
+        if (option.dataset.refuse) {
+            option.value = !event.detail;
+            note.textContent = option.dataset.refuse;
+        }
+    }));
+</script>

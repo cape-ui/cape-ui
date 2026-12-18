@@ -1,0 +1,49 @@
+<div style="display: flex; align-items: start; gap: 32px">
+    <cape-nav-tree id="tree" groups="[]" current="#/inbox"></cape-nav-tree>
+    <div>
+        <cape-button id="answer" variant="secondary" size="sm">Answer a ticket</cape-button>
+        <p id="waiting"></p>
+    </div>
+</div>
+
+<script>
+    const tree = document.getElementById('tree');
+    const answer = document.getElementById('answer');
+    let waiting = 7;
+
+    function show() {
+        tree.groups = [
+            {
+                label: 'Support desk',
+                items: [
+                    { label: 'Inbox', href: '#/inbox', badge: waiting ? String(waiting) : undefined },
+                    { label: 'Assigned to me', href: '#/mine', badge: '3' },
+                    { label: 'Solved', href: '#/solved' },
+                ],
+            },
+            {
+                label: 'Knowledge base',
+                items: [
+                    { label: 'Articles', href: '#/articles' },
+                    { label: 'Answer templates', href: '#/templates', badge: 'New' },
+                ],
+            },
+        ];
+        answer.disabled = waiting === 0;
+        document.getElementById('waiting').textContent = waiting ? `${waiting} tickets waiting` : 'Inbox is empty';
+    }
+
+    tree.addEventListener('navigate', (event) => {
+        const [item, click] = event.detail;
+
+        click.preventDefault();
+        tree.current = item.href;
+    });
+
+    answer.addEventListener('click', () => {
+        waiting--;
+        show();
+    });
+
+    show();
+</script>

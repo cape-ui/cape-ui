@@ -1,0 +1,45 @@
+<cape-breadcrumbs id="trail" items="[]"></cape-breadcrumbs>
+<div id="folders" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
+<p id="empty" hidden>No folders in here. Go back up through the trail.</p>
+
+<script>
+    const tree = {
+        Documents: ['Contracts', 'Floor plans'],
+        Contracts: ['2025', '2026'],
+        'Floor plans': ['Warehouse north'],
+        2026: ['Signed'],
+    };
+
+    const trail = document.getElementById('trail');
+    let path = ['Documents', 'Contracts'];
+
+    function show() {
+        const folders = tree[path.at(-1)] ?? [];
+
+        trail.items = path.map((label, depth) => ({ label, href: `#/files/${depth}`, depth }));
+        document.getElementById('empty').hidden = folders.length > 0;
+        document.getElementById('folders').replaceChildren(...folders.map((folder) => {
+            const button = document.createElement('cape-button');
+
+            button.setAttribute('variant', 'outlined');
+            button.setAttribute('size', 'sm');
+            button.textContent = folder;
+            button.addEventListener('click', () => {
+                path = [...path, folder];
+                show();
+            });
+
+            return button;
+        }));
+    }
+
+    trail.addEventListener('navigate', (event) => {
+        const [item, click] = event.detail;
+
+        click.preventDefault();
+        path = path.slice(0, item.depth + 1);
+        show();
+    });
+
+    show();
+</script>

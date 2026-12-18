@@ -1,0 +1,44 @@
+<cape-app-shell id="library">
+    <span slot="header" style="font-weight: 600">Fennick Public Library</span>
+
+    <cape-nav-tree
+        id="catalogue"
+        slot="sidebar"
+        current="#/books"
+        groups='[
+            {"label": "Catalogue", "items": [{"label": "Books", "href": "#/books"}, {"label": "Periodicals", "href": "#/periodicals"}, {"label": "Maps and charts", "href": "#/maps"}]},
+            {"label": "Members", "items": [{"label": "Loans", "href": "#/loans"}, {"label": "Reservations", "href": "#/reservations"}]}
+        ]'
+    ></cape-nav-tree>
+
+    <h4 id="title">Books</h4>
+    <div id="shelves"></div>
+
+    <cape-page-footer slot="footer">
+        Fennick Public Library, Quay Street 4
+        <span slot="end">Open Tuesday to Saturday</span>
+    </cape-page-footer>
+</cape-app-shell>
+
+<script>
+    const nav = document.getElementById('catalogue');
+
+    function show(title) {
+        document.getElementById('title').textContent = title;
+        document.getElementById('shelves').innerHTML = Array.from(
+            { length: 9 },
+            (_, shelf) => `<p>Shelf ${shelf + 1} of ${title.toLowerCase()}: the header stays in place while this column scrolls past it, and the navigation keeps its own position beside it.</p>`,
+        ).join('');
+    }
+
+    nav.addEventListener('navigate', (event) => {
+        const [item, click] = event.detail;
+
+        click.preventDefault();
+        nav.current = item.href;
+        document.getElementById('library').navigationOpen = false;
+        show(item.label);
+    });
+
+    show('Books');
+</script>

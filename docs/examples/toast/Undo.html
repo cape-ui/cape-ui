@@ -1,0 +1,50 @@
+<ul id="berths" style="display: flex; flex-direction: column; gap: 8px; list-style: none; padding: 0"></ul>
+
+<cape-toast-host></cape-toast-host>
+
+<script>
+    const berths = ['Berth 2 · Heron', 'Berth 4 · Low Tide', 'Berth 7 · Saltmarsh'];
+    const list = document.getElementById('berths');
+
+    function draw() {
+        list.replaceChildren(
+            ...berths.map((berth) => {
+                const row = document.createElement('li');
+                const name = document.createElement('span');
+                const release = document.createElement('cape-button');
+
+                row.style.cssText = 'display: flex; align-items: center; gap: 12px';
+                name.textContent = berth;
+                release.setAttribute('variant', 'ghost');
+                release.setAttribute('size', 'sm');
+                release.textContent = 'Release';
+                release.addEventListener('click', () => {
+                    const at = berths.indexOf(berth);
+
+                    berths.splice(at, 1);
+                    draw();
+                    Cape.toast({
+                        variant: 'success',
+                        message: `${berth} released.`,
+                        action: {
+                            label: 'Undo',
+                            run: () => {
+                                berths.splice(at, 0, berth);
+                                draw();
+                            },
+                        },
+                    });
+                });
+                row.append(name, release);
+
+                return row;
+            }),
+        );
+
+        if (berths.length === 0) {
+            list.textContent = 'No berths taken.';
+        }
+    }
+
+    draw();
+</script>

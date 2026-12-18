@@ -1,0 +1,19 @@
+<cape-button variant="secondary">Export bookings</cape-button>
+
+<cape-toast-host></cape-toast-host>
+
+<script>
+    const button = document.querySelector('cape-button');
+
+    button.addEventListener('click', async () => {
+        button.loading = true;
+
+        const waiting = Cape.toast({ title: 'Preparing export', message: '8,240 bookings are being written to a spreadsheet.', duration: 0 });
+
+        await new Promise((resolve) => setTimeout(resolve, 2500));
+
+        Cape.toast.dismiss(waiting);
+        Cape.toast.success('Bookings 2026.xlsx is in your downloads.', 'Export ready');
+        button.loading = false;
+    });
+</script>

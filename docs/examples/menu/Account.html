@@ -1,0 +1,28 @@
+<cape-menu width="content" min-width="240" label="Account">
+    <button slot="trigger" type="button" cape-click="toggle" style="display: flex; align-items: center; gap: 8px">
+        <cape-avatar name="Ines Varga" size="sm"></cape-avatar>
+        Ines Varga
+    </button>
+
+    <cape-menu-item id="profile" description="ines@pinecrest-labs.example">Profile</cape-menu-item>
+    <cape-menu-item id="billing" description="Plan, seats and invoices">Billing</cape-menu-item>
+    <cape-menu-item href="#api" target="_self" description="Opens the API section of this page">Documentation</cape-menu-item>
+    <cape-menu-item disabled description="Only owners can switch">Switch workspace</cape-menu-item>
+    <cape-menu-separator></cape-menu-separator>
+    <cape-menu-item id="sign-out">Sign out</cape-menu-item>
+</cape-menu>
+<span id="last">Nothing chosen yet</span>
+
+<script>
+    const last = document.getElementById('last');
+
+    document.getElementById('profile').addEventListener('click', () => {
+        last.textContent = 'Opened the profile';
+    });
+    document.getElementById('billing').addEventListener('click', () => {
+        last.textContent = 'Opened billing';
+    });
+    document.getElementById('sign-out').addEventListener('click', () => {
+        last.textContent = 'Signed out';
+    });
+</script>

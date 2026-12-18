@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Cape elements in plain HTML</title>
+    </head>
+    <body class="bg-gray-50 p-6 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+        <main class="mx-auto grid max-w-3xl gap-6">
+            <h1 class="text-2xl font-bold tracking-tight">Harbour office</h1>
+
+            <section id="booking-section">
+                <form id="booking" class="grid gap-4">
+                    <cape-form-field label="Boat name" hint="As painted on the hull">
+                        <cape-text-field name="boat" placeholder="Heron"></cape-text-field>
+                    </cape-form-field>
+
+                    <cape-form-field label="Quay">
+                        <cape-combobox name="quay" placeholder="Quay" empty-value="">
+                            <option value="north">North quay</option>
+                            <option value="south" selected>South quay</option>
+                            <optgroup label="Workshops">
+                                <option value="slipway">Slipway</option>
+                            </optgroup>
+                        </cape-combobox>
+                    </cape-form-field>
+
+                    <cape-form-field label="Services">
+                        <cape-multi-select name="services" placeholder="Services" multiple>
+                            <option value="water" selected>Fresh water</option>
+                            <option value="power" selected>Shore power</option>
+                            <option value="crane">Crane</option>
+                        </cape-multi-select>
+                    </cape-form-field>
+
+                    <cape-radio-group name="stay" value="night" aria-label="Length of stay">
+                        <label class="flex items-center gap-2"><cape-radio value="night"></cape-radio> One night</label>
+                        <label class="flex items-center gap-2"><cape-radio value="week"></cape-radio> A week</label>
+                    </cape-radio-group>
+
+                    <label class="flex items-center gap-2"><cape-switch id="pilot" name="pilot" aria-label="Pilot on arrival"></cape-switch> Pilot on arrival</label>
+
+                    <div class="flex gap-3">
+                        <cape-button type="reset" variant="secondary">Reset</cape-button>
+                        <cape-button type="submit" variant="cta">Book berth</cape-button>
+                    </div>
+                </form>
+                <output id="sent" class="mt-3 block text-sm"></output>
+            </section>
+
+            <section id="overlays" class="flex flex-wrap items-center gap-3">
+                <cape-button id="open-details" variant="outlined">Berth details</cape-button>
+
+                <cape-modal id="details" size="sm">
+                    <p id="details-text" class="text-sm">Berth 4 lies at the north quay and takes boats up to twelve metres.</p>
+                    <template slot="footer">
+                        <cape-button id="details-done" variant="cta">Done</cape-button>
+                    </template>
+                </cape-modal>
+
+                <cape-menu id="actions" label="Actions">
+                    <cape-button slot="trigger" variant="secondary" cape-click="toggle">Actions</cape-button>
+                    <cape-menu-item id="action-move">Move to another berth</cape-menu-item>
+                    <cape-menu-item id="action-release" variant="danger">Release berth</cape-menu-item>
+                </cape-menu>
+
+                <cape-menu id="own-trigger" label="Harbour master">
+                    <button slot="trigger" id="master" type="button" cape-click="toggle" class="rounded-md px-3 py-2 text-sm ring-1 ring-gray-300 dark:ring-white/20">Harbour master</button>
+                    <cape-menu-item id="master-call">Call</cape-menu-item>
+                </cape-menu>
+
+                <cape-tooltip text="Tide tables are updated at six">
+                    <cape-badge id="tide" variant="success">High tide</cape-badge>
+                </cape-tooltip>
+
+                <cape-badge id="class" color="#db2777">Catamaran</cape-badge>
+                <cape-badge id="named-colour" color="harbour">Harbour</cape-badge>
+                <cape-progress id="season" value="50" color="linear-gradient(90deg, #0ea5e9, #db2777)" aria-label="Season"></cape-progress>
+                <cape-alert id="own-alert" color="#6366f1" title="Regatta on Sunday"></cape-alert>
+
+                <cape-button id="say" variant="ghost">Say it</cape-button>
+                <cape-button id="ask" variant="danger">Release all</cape-button>
+                <output id="answer" class="text-sm"></output>
+            </section>
+
+            <section id="display" class="grid gap-4">
+                <cape-tabs id="views" value="berths" items='[{"key":"berths","label":"Berths"},{"key":"boats","label":"Boats"},{"key":"tides","label":"Tides"}]'></cape-tabs>
+
+                <cape-collapsible id="rules" label="Harbour rules">
+                    <p id="rules-text" class="text-sm">Three knots inside the breakwater.</p>
+                </cape-collapsible>
+
+                <cape-alert id="storm" variant="warning" title="Storm warning" description="All boats stay in the harbour until further notice."></cape-alert>
+
+                <cape-card id="card">
+                    <h2 class="text-sm font-semibold">Berth 4</h2>
+                    <p class="text-sm">North quay</p>
+                    <template slot="footer"><span id="card-footer" class="text-xs">Free from Thursday</span></template>
+                </cape-card>
+
+                <cape-table id="plain-table">
+                    <table>
+                        <thead><tr><th class="text-left">Tide</th><th class="text-left">Time</th></tr></thead>
+                        <tbody>
+                            <tr><td>High</td><td>06:12</td></tr>
+                            <tr><td>Low</td><td>12:31</td></tr>
+                        </tbody>
+                    </table>
+                </cape-table>
+
+                <cape-data-table id="boats" per-page="2" search-placeholder="Search boats" empty-label="No boat matches this search.">
+                    <table>
+                        <thead><tr><th>Boat</th><th>Quay</th><th numeric>Length (m)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Heron</td><td>North quay</td><td>9.4</td></tr>
+                            <tr><td>Kittiwake</td><td>South quay</td><td>12.1</td></tr>
+                            <tr><td>Petrel</td><td>Fishing quay</td><td>7.8</td></tr>
+                        </tbody>
+                    </table>
+                </cape-data-table>
+            </section>
+
+            <cape-toast-host></cape-toast-host>
+            <cape-confirm-host></cape-confirm-host>
+        </main>
+
+        <script type="module" src="/src/elements/main.js"></script>
+        <script type="module">
+            const form = document.getElementById('booking');
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                document.getElementById('sent').textContent = JSON.stringify([...new FormData(form).entries()]);
+            });
+
+            document.getElementById('open-details').addEventListener('click', () => {
+                document.getElementById('details').open = true;
+            });
+            document.addEventListener('click', (event) => {
+                if (event.target.closest('#details-done')) {
+                    document.getElementById('details').open = false;
+                }
+            });
+            document.getElementById('say').addEventListener('click', () => window.Cape.toast.success('Berth 4 is free again'));
+            document.getElementById('ask').addEventListener('click', async () => {
+                const yes = await window.Cape.ask({ title: 'Release all berths?', message: 'Every boat loses its place.', confirmLabel: 'Release', variant: 'danger' });
+
+                document.getElementById('answer').textContent = yes ? 'Released' : 'Kept';
+            });
+            document.getElementById('action-release').addEventListener('click', () => {
+                document.getElementById('answer').textContent = 'Berth released';
+            });
+        </script>
+    </body>
+</html>

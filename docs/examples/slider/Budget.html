@@ -1,0 +1,15 @@
+<div style="display: flex; justify-content: space-between">
+    <span>Daily budget</span>
+    <span>€ <span id="amount">40</span></span>
+</div>
+<cape-slider id="budget" value="40" min="5" max="150" step="5" min-label="€ 5" max-label="€ 150" aria-label="Daily budget"></cape-slider>
+<div>Reaches about <span id="reach">7,200</span> people a day.</div>
+
+<script>
+    const budget = document.getElementById('budget');
+
+    budget.addEventListener('input', () => {
+        document.getElementById('amount').textContent = budget.value;
+        document.getElementById('reach').textContent = (budget.value * 180).toLocaleString('en-GB');
+    });
+</script>

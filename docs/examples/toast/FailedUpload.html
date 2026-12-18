@@ -1,0 +1,49 @@
+<div style="display: flex; align-items: center; gap: 12px">
+    <span>Site survey Elmfield Road.zip</span>
+    <cape-badge id="failed" variant="danger" hidden>Failed</cape-badge>
+    <cape-badge id="uploaded" variant="success" hidden>Uploaded</cape-badge>
+    <cape-button id="upload" variant="secondary" size="sm">Upload</cape-button>
+    <cape-button id="reset" variant="ghost" size="sm" hidden>Start over</cape-button>
+</div>
+
+<cape-toast-host></cape-toast-host>
+
+<script>
+    const file = 'Site survey Elmfield Road.zip';
+    const upload = document.getElementById('upload');
+    const reset = document.getElementById('reset');
+
+    let attempts = 0;
+    let failure = null;
+
+    function show(state) {
+        document.getElementById('failed').hidden = state !== 'failed';
+        document.getElementById('uploaded').hidden = state !== 'done';
+        reset.hidden = state !== 'done';
+        upload.hidden = state === 'done';
+        upload.loading = state === 'uploading';
+        upload.variant = state === 'failed' ? 'primary' : 'secondary';
+        upload.label = state === 'failed' ? 'Try again' : 'Upload';
+    }
+
+    upload.addEventListener('click', async () => {
+        Cape.toast.dismiss(failure);
+        show('uploading');
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        attempts++;
+
+        if (attempts === 1) {
+            show('failed');
+            failure = Cape.toast.danger(`${file} stopped at 64 %. The connection was lost.`, 'Upload failed');
+
+            return;
+        }
+
+        show('done');
+        Cape.toast.success(`${file} is in the project folder.`, 'Upload complete');
+    });
+    reset.addEventListener('click', () => {
+        attempts = 0;
+        show('idle');
+    });
+</script>

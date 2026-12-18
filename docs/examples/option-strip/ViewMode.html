@@ -1,0 +1,31 @@
+<style>
+    .rooms.list > div { display: flex; justify-content: space-between; padding: 8px 0; }
+    .rooms.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .rooms.cards > div { padding: 12px; border: 1px solid var(--color-cape-neutral-200); border-radius: var(--radius-cape-menu); }
+</style>
+
+<div style="max-width: 448px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+        <p>Meeting rooms</p>
+        <cape-option-strip value="list" size="sm" aria-label="View"></cape-option-strip>
+    </div>
+    <div class="rooms list" style="margin-top: 12px">
+        <div><p>Harbour room</p><p>12 seats</p></div>
+        <div><p>Lighthouse</p><p>6 seats</p></div>
+        <div><p>Boathouse</p><p>24 seats</p></div>
+        <div><p>Crow's nest</p><p>4 seats</p></div>
+    </div>
+</div>
+
+<script>
+    const strip = document.querySelector('cape-option-strip');
+
+    strip.options = [
+        { value: 'list', label: 'List', icon: 'cape:solid:mode-list', hideLabel: true },
+        { value: 'cards', label: 'Cards', icon: 'cape:solid:mode-cards', hideLabel: true },
+    ];
+
+    strip.addEventListener('change', () => {
+        document.querySelector('.rooms').className = `rooms ${strip.value}`;
+    });
+</script>

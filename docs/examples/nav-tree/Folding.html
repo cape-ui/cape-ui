@@ -1,0 +1,16 @@
+<cape-nav-tree id="tree" current="#/picking-lists" collapsible label="Main menu" groups='[
+    { "label": "Sales", "items": [{ "label": "Quotes", "href": "#/quotes" }, { "label": "Orders", "href": "#/orders" }, { "label": "Invoices", "href": "#/invoices" }] },
+    { "label": "Warehouse", "items": [{ "label": "Goods in", "href": "#/goods-in" }, { "label": "Picking lists", "href": "#/picking-lists" }, { "label": "Stocktaking", "href": "#/stocktaking" }] },
+    { "label": "Settings", "items": [{ "label": "Team", "href": "#/team" }, { "label": "Tax rates", "href": "#/tax-rates" }, { "label": "Printers", "href": "#/printers" }] }
+]'></cape-nav-tree>
+
+<script>
+    const tree = document.getElementById('tree');
+
+    tree.addEventListener('navigate', (event) => {
+        const [item, click] = event.detail;
+
+        click.preventDefault();
+        tree.current = item.href;
+    });
+</script>

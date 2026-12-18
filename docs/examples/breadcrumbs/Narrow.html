@@ -1,0 +1,11 @@
+<div style="max-width: 320px">
+    <cape-breadcrumbs id="trail" items='[
+        { "label": "Projects", "href": "#/projects" },
+        { "label": "Refurbishment of the Old Customs House", "href": "#/projects/customs-house" },
+        { "label": "Tender documents for the roof and the north façade" }
+    ]'></cape-breadcrumbs>
+</div>
+
+<script>
+    document.getElementById('trail').addEventListener('navigate', (event) => event.detail[1].preventDefault());
+</script>

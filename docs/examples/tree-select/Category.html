@@ -1,0 +1,37 @@
+<cape-form-field label="Category" description="Bypass loppers, 60 cm">
+    <cape-tree-select
+        id="category"
+        value="Garden » Tools » Pruning shears"
+        clearable
+        clear-label="No category"
+        placeholder="Choose a category"
+        search-placeholder="Search categories…"
+        empty-label="No category matches"
+        hint-label="Enter picks, Esc closes"
+    ></cape-tree-select>
+</cape-form-field>
+<p id="stored">Stored as “Garden » Tools » Pruning shears”</p>
+
+<script>
+    const outline = [
+        [0, 'Garden'], [1, 'Tools'], [2, 'Spades and forks'], [2, 'Pruning shears'], [2, 'Care and sharpening'],
+        [1, 'Plants'], [2, 'Seeds'], [2, 'Bulbs'], [2, 'Care and fertiliser'],
+        [0, 'Workshop'], [1, 'Hand tools'], [2, 'Hammers'], [2, 'Screwdrivers'], [2, 'Care and sharpening'],
+        [1, 'Workwear'], [2, 'Gloves'], [2, 'Boots'],
+    ];
+
+    const trail = [];
+    const category = document.getElementById('category');
+
+    category.options = outline.map(([depth, name], index) => {
+        trail.splice(depth, trail.length, name);
+        const path = trail.join(' » ');
+
+        return { id: path, name, path, depth, selectable: (outline[index + 1]?.[0] ?? 0) <= depth };
+    });
+    category.countLabelFor = (count) => `${count} categories`;
+
+    category.addEventListener('change', () => {
+        document.getElementById('stored').textContent = category.value ? `Stored as “${category.value}”` : 'Not listed in the shop';
+    });
+</script>

@@ -1,0 +1,27 @@
+<div id="settings" style="max-width: 28rem">
+    <cape-list>
+        <cape-list-item label="New orders" description="An email for every order that comes in">
+            <cape-switch value="true" aria-label="New orders"></cape-switch>
+        </cape-list-item>
+        <cape-list-item label="Low stock" description="When fewer than five pieces are left">
+            <cape-switch value="true" aria-label="Low stock"></cape-switch>
+        </cape-list-item>
+        <cape-list-item label="Weekly digest" description="Figures of the week, every Monday at 08:00">
+            <cape-switch aria-label="Weekly digest"></cape-switch>
+        </cape-list-item>
+        <cape-list-item label="Product news" description="What is new, about once a month">
+            <cape-switch aria-label="Product news"></cape-switch>
+        </cape-list-item>
+    </cape-list>
+    <div id="summary">2 of 4 notifications are on</div>
+</div>
+
+<script>
+    const switches = [...document.querySelectorAll('#settings cape-switch')];
+
+    switches.forEach((entry) => {
+        entry.addEventListener('change', () => {
+            document.getElementById('summary').textContent = `${switches.filter((other) => other.value).length} of ${switches.length} notifications are on`;
+        });
+    });
+</script>

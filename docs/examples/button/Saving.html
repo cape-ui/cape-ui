@@ -1,0 +1,15 @@
+<div style="display: flex; align-items: center; gap: 12px">
+    <cape-button id="save" variant="cta">Save changes</cape-button>
+    <span id="saved">Not saved yet</span>
+</div>
+
+<script>
+    const save = document.getElementById('save');
+
+    save.addEventListener('click', async () => {
+        save.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        save.loading = false;
+        document.getElementById('saved').textContent = `Saved at ${new Date().toLocaleTimeString()}`;
+    });
+</script>

@@ -1,0 +1,43 @@
+<div style="display: grid; gap: 8px; max-width: 28rem">
+    <div style="display: flex; justify-content: space-between">
+        <span>harvest-festival-film.mp4</span>
+        <span id="text">Ready to upload</span>
+    </div>
+    <cape-progress id="progress" value="0" variant="primary" size="md" aria-label="Upload of harvest-festival-film.mp4"></cape-progress>
+    <div>
+        <cape-button id="start" size="sm" variant="secondary">Start upload</cape-button>
+    </div>
+</div>
+
+<script>
+    const SIZE = 48.6;
+    const progress = document.getElementById('progress');
+    const start = document.getElementById('start');
+
+    let percent = 0;
+    let timer = null;
+
+    function show() {
+        const running = percent < 100;
+
+        progress.value = percent;
+        progress.variant = running ? 'primary' : 'success';
+        start.disabled = running;
+        start.label = running ? 'Start upload' : 'Upload again';
+        document.getElementById('text').textContent = running ? `${((SIZE * percent) / 100).toFixed(1)} of ${SIZE} MB` : 'Uploaded';
+    }
+
+    start.addEventListener('click', () => {
+        clearInterval(timer);
+        percent = 1;
+        show();
+        timer = setInterval(() => {
+            percent = Math.min(100, percent + 7);
+            show();
+
+            if (percent === 100) {
+                clearInterval(timer);
+            }
+        }, 250);
+    });
+</script>

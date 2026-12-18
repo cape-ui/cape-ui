@@ -1,0 +1,42 @@
+<cape-multi-select id="states" placeholder="Status" all-label="All statuses" menu-min-width="200" multiple>
+    <option value="new" selected>New</option>
+    <option value="packed" selected>Packed</option>
+    <option value="shipped">Shipped</option>
+    <option value="returned">Returned</option>
+</cape-multi-select>
+
+<div data-order="new" style="display: flex; gap: 12px">
+    <span>SO-7716</span>
+    <span style="flex: 1">Ines Kovalenko</span>
+    <span>New</span>
+</div>
+<div data-order="packed" style="display: flex; gap: 12px">
+    <span>SO-7715</span>
+    <span style="flex: 1">Jonah Whitlock</span>
+    <span>Packed</span>
+</div>
+<div data-order="shipped" style="display: flex; gap: 12px" hidden>
+    <span>SO-7712</span>
+    <span style="flex: 1">Mirela Stan</span>
+    <span>Shipped</span>
+</div>
+<div data-order="returned" style="display: flex; gap: 12px" hidden>
+    <span>SO-7709</span>
+    <span style="flex: 1">Dario Mendel</span>
+    <span>Returned</span>
+</div>
+<div data-order="shipped" style="display: flex; gap: 12px" hidden>
+    <span>SO-7704</span>
+    <span style="flex: 1">Cleo Varga</span>
+    <span>Shipped</span>
+</div>
+
+<script>
+    const states = document.getElementById('states');
+
+    states.addEventListener('change', () => {
+        document.querySelectorAll('[data-order]').forEach((order) => {
+            order.hidden = states.value.length > 0 && !states.value.includes(order.dataset.order);
+        });
+    });
+</script>

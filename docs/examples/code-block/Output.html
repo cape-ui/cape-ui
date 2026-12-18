@@ -1,0 +1,22 @@
+<cape-button id="run" variant="secondary" size="sm">Run the evening batch</cape-button>
+<cape-code-block id="output" code="Reading 214 orders from Northgate" copyable="false"></cape-code-block>
+
+<script>
+    const lines = ['Reading 214 orders from Northgate', 'Booking 198 parcels with Fleetwing', 'Booking 16 parcels with Postal Union', 'Printing 428 labels on packing-2', 'Done in 41 seconds'];
+    const run = document.getElementById('run');
+    const output = document.getElementById('output');
+
+    run.addEventListener('click', async () => {
+        run.loading = true;
+
+        for (let shown = 1; shown <= lines.length; shown++) {
+            output.code = lines.slice(0, shown).join('\n');
+
+            if (shown < lines.length) {
+                await new Promise((resolve) => setTimeout(resolve, 500));
+            }
+        }
+
+        run.loading = false;
+    });
+</script>

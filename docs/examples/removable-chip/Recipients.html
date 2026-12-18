@@ -1,0 +1,54 @@
+<div id="recipients" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
+<form id="add" style="display: flex; gap: 8px; margin: 12px 0">
+    <cape-text-field id="draft" type="email" placeholder="name@company.example"></cape-text-field>
+    <cape-button type="submit" variant="secondary">Add</cape-button>
+    <cape-button id="send" variant="cta">Send itinerary</cape-button>
+</form>
+<div id="status">Press Enter to add an address</div>
+
+<script>
+    const recipients = ['ada@larkspur-travel.example', 'joaquin@larkspur-travel.example'];
+
+    const draft = document.getElementById('draft');
+    const send = document.getElementById('send');
+
+    function show(sending = false) {
+        document.getElementById('recipients').replaceChildren(...recipients.map((address) => {
+            const chip = document.createElement('cape-removable-chip');
+
+            chip.textContent = address;
+            chip.removeLabel = `Remove ${address}`;
+            chip.disabled = sending;
+            chip.addEventListener('remove', () => {
+                recipients.splice(recipients.indexOf(address), 1);
+                show();
+            });
+
+            return chip;
+        }));
+
+        send.loading = sending;
+        send.disabled = !recipients.length;
+    }
+
+    document.getElementById('add').addEventListener('submit', (event) => {
+        const address = draft.value.trim();
+
+        event.preventDefault();
+
+        if (address.includes('@') && !recipients.includes(address)) {
+            recipients.push(address);
+            draft.value = '';
+            show();
+        }
+    });
+
+    send.addEventListener('click', async () => {
+        show(true);
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        show();
+        document.getElementById('status').textContent = `Itinerary sent to ${recipients.length} people`;
+    });
+
+    show();
+</script>

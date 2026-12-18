@@ -1,0 +1,54 @@
+<div style="display: flex; align-items: center; justify-content: space-between">
+    <span>Warehouse roster</span>
+    <cape-column-picker
+        id="fields"
+        label="Fields"
+        reset-label="Back to the usual fields"
+        columns='[{"key":"name","label":"Name","locked":true},{"key":"role","label":"Role"},{"key":"shift","label":"Shift"},{"key":"phone","label":"Extension"},{"key":"since","label":"With us since"}]'
+        visible='["name","role","shift"]'
+    ></cape-column-picker>
+</div>
+<div style="display: flex; gap: 24px">
+    <span data-field="name">Ines Calloway</span>
+    <span data-field="role">Dispatcher</span>
+    <span data-field="shift">Early</span>
+    <span data-field="phone" hidden>214</span>
+    <span data-field="since" hidden>2019</span>
+</div>
+<div style="display: flex; gap: 24px">
+    <span data-field="name">Tobias Renner</span>
+    <span data-field="role">Forklift driver</span>
+    <span data-field="shift">Late</span>
+    <span data-field="phone" hidden>231</span>
+    <span data-field="since" hidden>2022</span>
+</div>
+<div style="display: flex; gap: 24px">
+    <span data-field="name">Maud Okafor</span>
+    <span data-field="role">Shift lead</span>
+    <span data-field="shift">Early</span>
+    <span data-field="phone" hidden>200</span>
+    <span data-field="since" hidden>2016</span>
+</div>
+<div style="display: flex; gap: 24px">
+    <span data-field="name">Levi Strand</span>
+    <span data-field="role">Packer</span>
+    <span data-field="shift">Night</span>
+    <span data-field="phone" hidden>247</span>
+    <span data-field="since" hidden>2024</span>
+</div>
+
+<script>
+    const START = ['name', 'role', 'shift'];
+    const picker = document.getElementById('fields');
+
+    function show(visible) {
+        picker.visible = visible;
+        picker.changed = visible.join() !== START.join();
+        document.querySelectorAll('[data-field]').forEach((cell) => {
+            cell.hidden = !visible.includes(cell.dataset.field);
+        });
+    }
+
+    picker.addEventListener('update', (event) => show(event.detail));
+    picker.addEventListener('reset', () => show([...START]));
+</script>

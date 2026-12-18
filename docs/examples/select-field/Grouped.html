@@ -1,0 +1,32 @@
+<div style="max-width: 20rem">
+    <cape-form-field label="Delivery window">
+        <cape-select-field id="window" class="w-full">
+            <optgroup label="Thursday, 14 October">
+                <option value="thu-am" selected>Morning, 8:00 – 12:00</option>
+                <option value="thu-pm">Afternoon, 13:00 – 18:00</option>
+            </optgroup>
+            <optgroup label="Friday, 15 October">
+                <option value="fri-am">Morning, 8:00 – 12:00</option>
+                <option value="fri-pm" disabled>Afternoon, fully booked</option>
+            </optgroup>
+            <optgroup label="Saturday, 16 October">
+                <option value="sat-am">Morning, 9:00 – 13:00</option>
+            </optgroup>
+        </cape-select-field>
+    </cape-form-field>
+    <p id="arrival">The courier arrives Thursday between 8:00 and 12:00.</p>
+</div>
+
+<script>
+    const labels = {
+        'thu-am': 'Thursday between 8:00 and 12:00',
+        'thu-pm': 'Thursday between 13:00 and 18:00',
+        'fri-am': 'Friday between 8:00 and 12:00',
+        'fri-pm': 'Friday between 13:00 and 18:00',
+        'sat-am': 'Saturday between 9:00 and 13:00',
+    };
+
+    document.getElementById('window').addEventListener('change', (event) => {
+        document.getElementById('arrival').textContent = `The courier arrives ${labels[event.target.value]}.`;
+    });
+</script>

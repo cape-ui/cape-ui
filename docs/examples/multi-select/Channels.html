@@ -1,0 +1,21 @@
+<cape-form-field label="Notify me by">
+    <cape-multi-select id="channels" variant="field" placeholder="No notifications" all-label="Turn all off" multiple>
+        <option value="email" selected>Email</option>
+        <option value="sms">Text message</option>
+        <option value="push" selected>Push notification</option>
+        <option value="post">Letter</option>
+    </cape-multi-select>
+</cape-form-field>
+<p id="summary">We tell you about a delayed delivery by email, push notification.</p>
+
+<script>
+    const channels = document.getElementById('channels');
+
+    channels.addEventListener('change', () => {
+        const names = channels.value.map((key) => channels.options.find((option) => option.value === key).label.toLowerCase());
+
+        document.getElementById('summary').textContent = names.length
+            ? `We tell you about a delayed delivery by ${names.join(', ')}.`
+            : 'You will not hear from us about delayed deliveries.';
+    });
+</script>

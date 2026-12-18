@@ -1,0 +1,30 @@
+<div style="display: flex; justify-content: space-between">
+    <span>Greenhouse alert</span>
+    <span><span id="shown">18</span> °C</span>
+</div>
+<cape-slider id="threshold" value="18" min="5" max="30" min-label="5 °C" max-label="30 °C" aria-label="Alert temperature"></cape-slider>
+<div style="display: flex; justify-content: space-between">
+    <span id="saved">Saved: alert below 18 °C</span>
+    <span id="requests">0 requests sent</span>
+</div>
+
+<script>
+    const threshold = document.getElementById('threshold');
+    const saved = document.getElementById('saved');
+
+    let requests = 0;
+
+    threshold.addEventListener('input', () => {
+        document.getElementById('shown').textContent = threshold.value;
+    });
+
+    threshold.addEventListener('commit', async () => {
+        const value = threshold.value;
+
+        requests += 1;
+        document.getElementById('requests').textContent = `${requests} ${requests === 1 ? 'request' : 'requests'} sent`;
+        saved.textContent = 'Saving…';
+        await new Promise((resolve) => setTimeout(resolve, 700));
+        saved.textContent = `Saved: alert below ${value} °C`;
+    });
+</script>

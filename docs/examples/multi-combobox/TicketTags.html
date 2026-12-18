@@ -1,0 +1,35 @@
+<div style="max-width: 24rem">
+    <p>#4821 · Parcel arrived with a broken lid</p>
+    <cape-form-field label="Tags">
+        <cape-multi-combobox id="tags" value='["delivery", "refund"]' placeholder="Add tags" search-placeholder="Search tags…" all-label="Remove all tags"></cape-multi-combobox>
+    </cape-form-field>
+    <div id="picked" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px">
+        <span>Delivery</span>
+        <span>Refund</span>
+    </div>
+</div>
+
+<script>
+    const tags = {
+        billing: 'Billing', bug: 'Bug', checkout: 'Checkout', delivery: 'Delivery', feature: 'Feature request',
+        login: 'Login', mobile: 'Mobile app', newsletter: 'Newsletter', refund: 'Refund', returns: 'Returns',
+        urgent: 'Urgent', warranty: 'Warranty',
+    };
+
+    const picker = document.getElementById('tags');
+
+    picker.options = tags;
+    picker.addEventListener('change', () => {
+        document.getElementById('picked').replaceChildren(...picker.value.map((tag) => {
+            const chip = document.createElement('span');
+
+            chip.textContent = tags[tag];
+
+            return chip;
+        }));
+
+        if (!picker.value.length) {
+            document.getElementById('picked').textContent = 'No tags yet';
+        }
+    });
+</script>

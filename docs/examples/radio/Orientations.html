@@ -1,0 +1,29 @@
+<div id="sizes" style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px">
+    <cape-radio-group value="m" orientation="vertical" aria-label="Size, vertical">
+        <label style="display: flex; align-items: center; gap: 8px"><cape-radio value="s"></cape-radio>Small</label>
+        <label style="display: flex; align-items: center; gap: 8px"><cape-radio value="m"></cape-radio>Medium</label>
+        <label style="display: flex; align-items: center; gap: 8px"><cape-radio value="l"></cape-radio>Large</label>
+    </cape-radio-group>
+    <cape-radio-group value="m" orientation="horizontal" aria-label="Size, horizontal">
+        <label style="display: flex; align-items: center; gap: 8px"><cape-radio value="s"></cape-radio>Small</label>
+        <label style="display: flex; align-items: center; gap: 8px"><cape-radio value="m"></cape-radio>Medium</label>
+        <label style="display: flex; align-items: center; gap: 8px"><cape-radio value="l"></cape-radio>Large</label>
+    </cape-radio-group>
+    <cape-radio-group value="m" disabled aria-label="Size, locked">
+        <label style="display: flex; align-items: center; gap: 8px"><cape-radio value="s"></cape-radio>Small</label>
+        <label style="display: flex; align-items: center; gap: 8px"><cape-radio value="m"></cape-radio>Medium</label>
+        <label style="display: flex; align-items: center; gap: 8px"><cape-radio value="l"></cape-radio>Large</label>
+    </cape-radio-group>
+</div>
+
+<script>
+    const groups = document.querySelectorAll('#sizes cape-radio-group');
+
+    groups.forEach((group) => {
+        group.addEventListener('change', () => {
+            groups.forEach((other) => {
+                other.value = group.value;
+            });
+        });
+    });
+</script>

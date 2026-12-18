@@ -1,0 +1,34 @@
+<div style="display: flex; align-items: start; gap: 32px">
+    <cape-nav-tree id="tree" current="#/appointments" groups='[
+        { "label": "Clinic", "items": [{ "label": "Appointments", "href": "#/appointments" }, { "label": "Patients", "href": "#/patients" }, { "label": "Prescriptions", "href": "#/prescriptions" }] },
+        { "label": "Practice", "items": [{ "label": "Opening hours", "href": "#/opening-hours" }, { "label": "Staff rota", "href": "#/staff-rota" }] }
+    ]'></cape-nav-tree>
+    <div>
+        <p id="screen">Appointments</p>
+        <p>The handler received the item <code id="href">#/appointments</code> and the click event, kept the browser from following the link and loaded the screen itself.</p>
+    </div>
+</div>
+
+<script>
+    const tree = document.getElementById('tree');
+    const screen = document.getElementById('screen');
+    let loading = false;
+
+    tree.addEventListener('navigate', async (event) => {
+        const [item, click] = event.detail;
+
+        click.preventDefault();
+
+        if (loading || item.href === tree.current) {
+            return;
+        }
+
+        loading = true;
+        screen.textContent = 'Loading…';
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        tree.current = item.href;
+        screen.textContent = item.label;
+        document.getElementById('href').textContent = item.href;
+        loading = false;
+    });
+</script>

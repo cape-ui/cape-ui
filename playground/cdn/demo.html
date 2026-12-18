@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" class="dark">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Cape UI from two files</title>
+        <link rel="stylesheet" href="../../dist/cape.css" />
+        <style>
+            body { margin: 0; padding: 32px; font-family: system-ui, sans-serif; background: #0b1220; color: #e5e7eb; }
+            main { max-width: 760px; margin: 0 auto; display: grid; gap: 24px; }
+            h1 { margin: 0; font-size: 22px; }
+            form { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; }
+            output { font-size: 14px; color: #9ca3af; }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>Berth bookings</h1>
+
+            <form id="booking">
+                <cape-combobox name="quay" placeholder="Quay" search-placeholder="Search quays…" empty-label="No quay found">
+                    <option value="north">North quay</option>
+                    <option value="south">South quay</option>
+                    <option value="fishing">Fishing quay</option>
+                    <option value="slipway">Slipway</option>
+                </cape-combobox>
+                <cape-button variant="secondary" type="reset">Reset</cape-button>
+                <cape-button variant="cta" type="submit">Book berth</cape-button>
+            </form>
+
+            <output id="said">Nothing booked yet.</output>
+
+            <cape-data-table per-page="4" search-placeholder="Search boats" empty-label="No boat matches this search.">
+                <table>
+                    <thead>
+                        <tr><th>Boat</th><th>Quay</th><th>Skipper</th><th numeric>Length (m)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Heron</td><td>North quay</td><td>Marina Tide</td><td>9.4</td></tr>
+                        <tr><td>Kittiwake</td><td>South quay</td><td>Odd Bakken</td><td>12.1</td></tr>
+                        <tr><td>Petrel</td><td>Fishing quay</td><td>Ines Varga</td><td>7.8</td></tr>
+                        <tr><td>Curlew</td><td>North quay</td><td>Tomas Reed</td><td>10.6</td></tr>
+                        <tr><td>Gannet</td><td>Slipway</td><td>Lea Holm</td><td>6.2</td></tr>
+                        <tr><td>Avocet</td><td>South quay</td><td>Marina Tide</td><td>14.0</td></tr>
+                        <tr><td>Dunlin</td><td>Fishing quay</td><td>Odd Bakken</td><td>8.3</td></tr>
+                        <tr><td>Shearwater</td><td>North quay</td><td>Ines Varga</td><td>11.5</td></tr>
+                        <tr><td>Tern</td><td>Slipway</td><td>Tomas Reed</td><td>5.9</td></tr>
+                    </tbody>
+                </table>
+            </cape-data-table>
+        </main>
+
+        <script src="../../dist/html/cape.js"></script>
+        <script>
+            const form = document.getElementById('booking');
+            const said = document.getElementById('said');
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const quay = new FormData(form).get('quay');
+                said.textContent = quay ? `Booked a berth at: ${quay}` : 'Choose a quay first.';
+            });
+        </script>
+    </body>
+</html>

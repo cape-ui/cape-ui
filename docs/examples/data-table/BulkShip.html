@@ -1,0 +1,37 @@
+<cape-data-table id="shipping" src="/api/orders" sort="number" per-page="5" per-page-options="[5, 10]" selectable search-placeholder="Search orders…" empty-label="No orders match this search.">
+    <cape-button slot="selection" id="ship" variant="primary">Mark as shipped</cape-button>
+    <span slot="toolbar" id="report" class="text-sm text-cape-neutral-500 dark:text-cape-neutral-400"></span>
+
+    <table>
+        <thead>
+            <tr><th>Order</th><th>Carrier</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            <template>
+                <tr>
+                    <td><span class="font-medium">{number}</span> · {customer}</td>
+                    <td>{carrier}</td>
+                    <td><cape-badge variant="{status_variant}">{status_label}</cape-badge></td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</cape-data-table>
+
+<script>
+    const table = document.getElementById('shipping');
+    const ship = document.getElementById('ship');
+    const report = document.getElementById('report');
+    const http = Cape.createHttpClient();
+
+    ship.addEventListener('click', async () => {
+        ship.loading = true;
+
+        const { data } = await http.send('/api/orders/bulk', 'POST', { status: 'shipped', ...table.selection });
+
+        ship.loading = false;
+        report.textContent = `${data.data.changed} orders handed to the carrier`;
+        table.clearSelection();
+        table.reload();
+    });
+</script>

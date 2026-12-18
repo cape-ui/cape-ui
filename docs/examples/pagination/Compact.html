@@ -1,0 +1,20 @@
+<div style="display: grid; gap: 24px">
+    <cape-pagination per-page="20" per-page-options="[20]" meta='{"paginated":true,"total":240,"page":3,"perPage":20,"lastPage":12,"from":41,"to":60}'></cape-pagination>
+    <cape-pagination compact per-page="20" per-page-options="[20]" meta='{"paginated":true,"total":240,"page":3,"perPage":20,"lastPage":12,"from":41,"to":60}'></cape-pagination>
+</div>
+
+<script>
+    const PER_PAGE = 20;
+
+    const bars = document.querySelectorAll('cape-pagination');
+
+    bars.forEach((bar) => {
+        bar.addEventListener('page-change', (event) => {
+            const page = event.detail;
+
+            bars.forEach((each) => {
+                each.meta = { ...each.meta, page, from: (page - 1) * PER_PAGE + 1, to: page * PER_PAGE };
+            });
+        });
+    });
+</script>

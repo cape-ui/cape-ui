@@ -1,0 +1,28 @@
+<cape-field-group label="Shipment to Saltmarsh Ceramics">
+    <cape-field-segment label="Tracking no." value="TW-4471-2096-GB" mono copy></cape-field-segment>
+    <cape-field-segment label="Carrier" value="Tidewell Logistics"></cape-field-segment>
+    <cape-field-segment label="Parcels" value="3"></cape-field-segment>
+    <cape-field-segment id="status" label="Status" value="Held at customs" state="warning" emphasize></cape-field-segment>
+    <cape-field-segment id="customs" label="Customs" value="Invoice missing" state="danger"></cape-field-segment>
+</cape-field-group>
+<cape-button id="next" size="sm" variant="outlined">Next tracking event</cape-button>
+
+<script>
+    const steps = [
+        { status: 'Label printed', state: 'neutral', customs: 'Not needed yet', customsState: 'neutral' },
+        { status: 'Held at customs', state: 'warning', customs: 'Invoice missing', customsState: 'danger' },
+        { status: 'Out for delivery', state: 'success', customs: 'Cleared', customsState: 'success' },
+    ];
+
+    const status = document.getElementById('status');
+    const customs = document.getElementById('customs');
+    let at = 1;
+
+    document.getElementById('next').addEventListener('click', () => {
+        at = (at + 1) % steps.length;
+        status.value = steps[at].status;
+        status.state = steps[at].state;
+        customs.value = steps[at].customs;
+        customs.state = steps[at].customsState;
+    });
+</script>

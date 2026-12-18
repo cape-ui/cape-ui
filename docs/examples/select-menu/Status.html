@@ -1,0 +1,17 @@
+<div style="max-width: 20rem">
+    <cape-form-field label="Article status">
+        <cape-select-menu empty-value="" placeholder="No status" all-label="No status">
+            <option value="draft" data-tone="neutral-400">Draft</option>
+            <option value="review" data-tone="warning-500" selected>In review</option>
+            <option value="published" data-tone="success-500">Published</option>
+            <option value="archived" data-tone="danger-500">Archived</option>
+
+            <template slot="option">
+                <span style="display: flex; align-items: center; gap: 8px">
+                    <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--color-cape-{tone})"></span>
+                    <span>{label}</span>
+                </span>
+            </template>
+        </cape-select-menu>
+    </cape-form-field>
+</div>

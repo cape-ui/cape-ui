@@ -1,0 +1,29 @@
+<div>Closing the café</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0">
+    <cape-checkbox value="true" round aria-label="Count the till"></cape-checkbox>
+    <span style="text-decoration: line-through">Count the till</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0">
+    <cape-checkbox value="true" round aria-label="Switch off the espresso machine"></cape-checkbox>
+    <span style="text-decoration: line-through">Switch off the espresso machine</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0">
+    <cape-checkbox round aria-label="Put the bread order in for tomorrow"></cape-checkbox>
+    <span>Put the bread order in for tomorrow</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0">
+    <cape-checkbox round aria-label="Lock the terrace door"></cape-checkbox>
+    <span>Lock the terrace door</span>
+</div>
+<div id="left">2 still to do</div>
+
+<script>
+    const steps = [...document.querySelectorAll('cape-checkbox')];
+
+    steps.forEach((step) => step.addEventListener('change', () => {
+        const left = steps.filter((other) => !other.value).length;
+
+        step.nextElementSibling.style.textDecoration = step.value ? 'line-through' : '';
+        document.getElementById('left').textContent = left ? `${left} still to do` : 'All done, good night';
+    }));
+</script>

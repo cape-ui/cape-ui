@@ -1,0 +1,43 @@
+<div style="display: flex; align-items: center; gap: 12px">
+    <span>Parcel size</span>
+    <cape-inline-edit
+        id="size"
+        value='{"length":60,"width":40,"height":25}'
+        type="integer"
+        parts='[{"key":"length","label":"Length","placeholder":"L"},{"key":"width","label":"Width","placeholder":"W"},{"key":"height","label":"Height","placeholder":"H"}]'
+        separator="×"
+        suffix="cm"
+        show-previous
+        label="Edit parcel size"
+    >
+        <span slot="previous" id="previous"></span>
+    </cape-inline-edit>
+</div>
+
+<script>
+    const size = document.getElementById('size');
+
+    size.addEventListener('save', async (event) => {
+        const next = event.detail;
+        const before = size.value;
+
+        document.getElementById('previous').textContent = `was ${before.length} × ${before.width} × ${before.height} cm`;
+        size.saving = true;
+        size.error = '';
+        await new Promise((resolve) => setTimeout(resolve, 800));
+
+        if (Object.values(next).some((side) => side === null)) {
+            size.error = 'All three sides are needed.';
+        } else if (Math.max(...Object.values(next)) > 120) {
+            size.error = 'No side of a parcel may be longer than 120 cm.';
+        } else {
+            size.value = next;
+        }
+
+        size.saving = false;
+    });
+
+    size.addEventListener('cancel', () => {
+        size.error = '';
+    });
+</script>

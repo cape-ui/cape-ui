@@ -1,0 +1,54 @@
+<style>
+    .preview {
+        background: white;
+        color: var(--color-cape-neutral-900);
+        box-shadow: 0 0 0 1px var(--color-cape-neutral-200);
+    }
+
+    .preview.dark {
+        background: var(--color-cape-neutral-900);
+        color: white;
+        box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15);
+    }
+</style>
+
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 448px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%">
+        <span id="followed"></span>
+        <cape-theme-toggle></cape-theme-toggle>
+    </div>
+    <div class="preview" style="width: 100%; padding: 20px; border-radius: var(--radius-cape-card)">
+        <p>Appearance</p>
+        <p id="note"></p>
+    </div>
+    <cape-button variant="secondary" size="sm">Follow the system again</cape-button>
+</div>
+
+<script>
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const toggle = document.querySelector('cape-theme-toggle');
+    const button = document.querySelector('cape-button');
+
+    let choice = null;
+
+    function show() {
+        const dark = choice ?? system.matches;
+
+        toggle.value = dark;
+        button.disabled = choice === null;
+        document.querySelector('.preview').classList.toggle('dark', dark);
+        document.getElementById('followed').textContent = choice === null ? `Following your system, which asks for ${system.matches ? 'dark' : 'light'}` : `You chose ${choice ? 'dark' : 'light'}`;
+        document.getElementById('note').textContent = choice === null ? 'This box changes when the system does.' : 'The system is no longer followed.';
+    }
+
+    toggle.addEventListener('change', () => {
+        choice = toggle.value;
+        show();
+    });
+    button.addEventListener('click', () => {
+        choice = null;
+        show();
+    });
+    system.addEventListener('change', show);
+    customElements.whenDefined('cape-theme-toggle').then(show);
+</script>

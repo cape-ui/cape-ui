@@ -1,0 +1,38 @@
+<cape-button id="trigger" variant="secondary">Share board</cape-button>
+
+<cape-popover id="popover" width="320">
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px">
+        <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+            Anyone with the link can view
+            <cape-switch id="public" aria-label="Anyone with the link can view"></cape-switch>
+        </label>
+        <div style="display: flex; align-items: center; gap: 8px">
+            <cape-text-field id="link" value="https://boards.example/b/sprint-31" readonly disabled></cape-text-field>
+            <cape-button id="copy" variant="primary" disabled>Copy</cape-button>
+        </div>
+    </div>
+</cape-popover>
+
+<script>
+    const trigger = document.getElementById('trigger');
+    const popover = document.getElementById('popover');
+    const isPublic = document.getElementById('public');
+    const copy = document.getElementById('copy');
+
+    trigger.addEventListener('click', () => {
+        popover.anchor = trigger.querySelector('button');
+        popover.open = !popover.open;
+    });
+
+    isPublic.addEventListener('change', () => {
+        document.getElementById('link').disabled = !isPublic.value;
+        copy.disabled = !isPublic.value;
+    });
+
+    copy.addEventListener('click', () => {
+        copy.label = 'Copied';
+        setTimeout(() => {
+            copy.label = 'Copy';
+        }, 1500);
+    });
+</script>

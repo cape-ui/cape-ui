@@ -1,0 +1,28 @@
+<div style="display: flex; align-items: center; gap: 16px">
+    <cape-button id="build" variant="cta">Build the monthly report</cape-button>
+    <cape-shimmer-text id="step" text="" hidden></cape-shimmer-text>
+    <span id="ready" hidden>Report ready: 14 pages, 6 charts</span>
+</div>
+
+<script>
+    const STEPS = ['Collecting the orders of March …', 'Adding up revenue per region …', 'Drawing the charts …'];
+
+    const build = document.getElementById('build');
+    const step = document.getElementById('step');
+    const ready = document.getElementById('ready');
+
+    build.addEventListener('click', async () => {
+        ready.hidden = true;
+        build.disabled = true;
+        step.hidden = false;
+
+        for (const text of STEPS) {
+            step.text = text;
+            await new Promise((resolve) => setTimeout(resolve, 1400));
+        }
+
+        step.hidden = true;
+        build.disabled = false;
+        ready.hidden = false;
+    });
+</script>

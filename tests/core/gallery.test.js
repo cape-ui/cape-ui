@@ -1,0 +1,183 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createGallery } from '../../src/core/gallery/gallery.js';
+import { dominantAxis, distance, midpoint, speed } from '../../src/core/gallery/pointer.js';
+import { SLIDE_DURATION } from '../../src/core/gallery/slider.js';
+import { stageAmbient, stageFit } from '../../src/core/gallery/stageFit.js';
+
+const PORTRAIT = { left: '#336699', right: '#993366', top: '#222222', bottom: '#dddddd', width: 400, height: 900 };
+const NEAR_STAGE = { ...PORTRAIT, width: 1500, height: 1010 };
+
+const HARBOUR = [
+    { src: 'harbour/north-quay.jpg', caption: 'North quay at low tide', type: 'image' },
+    { src: 'harbour/lighthouse.jpg', caption: 'The lighthouse', type: 'image', ambient: PORTRAIT },
+    { src: 'harbour/ferry.mp4', type: 'video', poster: 'harbour/ferry.jpg' },
+    { src: 'harbour/slipway.jpg', type: 'image' },
+];
+
+function mount(overrides = {}) {
+    const settings = { images: HARBOUR, start: 0, aspect: '3 / 2', fit: 'ambient', loop: true, lightbox: true, captions: true, ...overrides };
+    const emitted = [];
+    const stage = { clientWidth: 600, captured: [], setPointerCapture(id) { this.captured.push(id); }, getBoundingClientRect: () => ({ left: 10, top: 20, width: 600, height: 400 }) };
+    const gallery = createGallery({ read: () => settings, emit: (name, index) => emitted.push(index), elements: { stage: () => stage, track: () => null } });
+
+    return { gallery, settings, emitted, stage };
+}
+
+function pointer(x, y = 0, overrides = {}) {
+    return { button: 0, pointerId: 1, clientX: x, clientY: y, ...overrides };
+}
+
+test('pointer geometry', () => {
+    assert.equal(distance({ x: 0, y: 0 }, { x: 3, y: 4 }), 5);
+    assert.deepEqual(midpoint({ x: 0, y: 10 }, { x: 4, y: 20 }), { x: 2, y: 15 });
+    assert.equal(dominantAxis(9, 4), 'x');
+    assert.equal(dominantAxis(4, 4), 'y');
+    assert.equal(speed(30, 60), 0.5);
+    assert.equal(speed(30, 0), 30);
+});
+
+test('a picture is cropped only when asked to or when it nearly has the shape of the stage', () => {
+    assert.equal(stageFit('cover', null, 1.5), 'cover');
+    assert.equal(stageFit('ambient', NEAR_STAGE, 1.5), 'cover');
+    assert.equal(stageFit('ambient', PORTRAIT, 1.5), 'contain');
+    assert.equal(stageFit('contain', NEAR_STAGE, 1.5), 'contain');
+});
+
+test('ambient bars stand beside a picture that leaves room, never beside a video', () => {
+    assert.equal(stageAmbient('ambient', HARBOUR[1], PORTRAIT, 1.5).axis, 'x');
+    assert.equal(stageAmbient('ambient', HARBOUR[1], NEAR_STAGE, 1.5), null);
+    assert.equal(stageAmbient('ambient', HARBOUR[2], PORTRAIT, 1.5), null);
+    assert.equal(stageAmbient('contain', HARBOUR[1], PORTRAIT, 1.5), null);
+});
+
+test('the view holds the current picture between its neighbours', () => {
+    const { gallery } = mount();
+    const view = gallery.view();
+
+    assert.deepEqual(view.slides.map((slide) => slide.image?.src), ['harbour/slipway.jpg', 'harbour/north-quay.jpg', 'harbour/lighthouse.jpg']);
+    assert.equal(view.caption, 'North quay at low tide');
+    assert.equal(view.slides[2].ambient.axis, 'x');
+    assert.equal(view.resting, true);
+    assert.equal(view.showPlayBadge, false);
+});
+
+test('without a loop the first picture has nothing before it', () => {
+    const { gallery } = mount({ loop: false });
+
+    assert.equal(gallery.view().prevIndex, null);
+    assert.equal(gallery.view().slides[0].image, null);
+});
+
+test('a step is reported once the slide has arrived', (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const { gallery, emitted } = mount();
+
+    gallery.step(1);
+    assert.equal(gallery.view().target, 1);
+    assert.equal(gallery.view().caption, 'The lighthouse');
+    gallery.sync();
+    assert.deepEqual(emitted, []);
+
+    t.mock.timers.tick(SLIDE_DURATION);
+    gallery.sync();
+    assert.deepEqual(emitted, [1]);
+});
+
+test('a new list starts from its first picture', (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const { gallery, settings } = mount({ start: 2 });
+
+    assert.equal(gallery.view().index, 2);
+    settings.images = HARBOUR.slice(0, 3);
+    gallery.sync();
+
+    assert.equal(gallery.view().index, 0);
+});
+
+test('a sideways drag follows the pointer and steps on release', (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const { gallery, stage } = mount();
+
+    gallery.pointerDown(pointer(300));
+    gallery.pointerMove(pointer(296));
+    assert.equal(gallery.view().trackStyle.transform, 'translate3d(0px, 0, 0)');
+
+    gallery.pointerMove(pointer(200, 3));
+    assert.deepEqual(stage.captured, [1]);
+    assert.equal(gallery.view().trackStyle.transform, 'translate3d(-100px, 0, 0)');
+    assert.equal(gallery.view().resting, false);
+
+    gallery.pointerUp(pointer(200, 3));
+    assert.equal(gallery.view().target, 1);
+});
+
+test('a tap opens the full-screen view on the shown picture, a vertical drag does nothing', () => {
+    const { gallery } = mount();
+
+    gallery.pointerDown(pointer(300));
+    gallery.pointerMove(pointer(302, 60));
+    gallery.pointerUp(pointer(302, 60));
+    assert.equal(gallery.view().lightboxIndex, null);
+
+    gallery.pointerDown(pointer(300));
+    gallery.pointerUp(pointer(300));
+    assert.equal(gallery.view().lightboxIndex, 0);
+});
+
+test('the full-screen view hands back the picture it closed on', () => {
+    const { gallery } = mount();
+
+    gallery.openLightbox();
+    gallery.lightboxChanged(3);
+    assert.equal(gallery.view().index, 3);
+
+    gallery.lightboxChanged(null);
+    assert.equal(gallery.view().lightboxIndex, null);
+    assert.equal(gallery.view().index, 3);
+    assert.deepEqual(gallery.originOf(), { left: 10, top: 20, width: 600, height: 400 });
+});
+
+test('with the full-screen view off a video plays on the stage and shows no caption badge', () => {
+    const { gallery } = mount({ lightbox: false, start: 2 });
+    const calls = [];
+
+    gallery.video.bind({ paused: true, play: () => (calls.push('play'), Promise.resolve()), pause: () => calls.push('pause') });
+    assert.equal(gallery.view().playsInline, true);
+    assert.equal(gallery.view().showPlayBadge, true);
+
+    gallery.pointerDown(pointer(300));
+    gallery.pointerUp(pointer(300));
+    assert.deepEqual(calls, ['play']);
+
+    gallery.video.listeners.play();
+    assert.equal(gallery.view().showPlayBadge, false);
+});
+
+test('a stage that appears with the first pictures is measured then', () => {
+    const watched = [];
+
+    globalThis.ResizeObserver = class {
+        observe(element) { watched.push(element); }
+        disconnect() {}
+    };
+
+    const settings = { images: [], start: 0, aspect: '3 / 2', fit: 'contain', loop: true, lightbox: true, captions: true };
+    const stage = { clientWidth: 600 };
+    let rendered = null;
+    const gallery = createGallery({ read: () => settings, emit() {}, elements: { stage: () => rendered, track: () => null }, afterRender: (callback) => callback() });
+
+    gallery.mount();
+    assert.deepEqual(watched, []);
+
+    settings.images = HARBOUR;
+    rendered = stage;
+    gallery.sync();
+    gallery.step(1);
+
+    assert.deepEqual(watched, [stage]);
+    assert.notEqual(gallery.view().trackStyle, undefined);
+
+    gallery.destroy();
+    delete globalThis.ResizeObserver;
+});

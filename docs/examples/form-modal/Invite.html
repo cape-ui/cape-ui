@@ -1,0 +1,44 @@
+<div style="display: flex; align-items: center; gap: 12px">
+    <cape-button id="open" variant="primary">Invite teammate</cape-button>
+    <span id="sent">Nobody invited yet</span>
+</div>
+
+<cape-form-modal id="invite" title="Invite to Harbour Coffee Roasters" size="sm" submit-label="Send invitation" submit-disabled>
+    <cape-form-field label="Email" description="They get a link that is valid for seven days.">
+        <cape-text-field id="email" type="email" placeholder="name@company.com"></cape-text-field>
+    </cape-form-field>
+    <cape-form-field label="Role">
+        <cape-option-strip id="role" variant="segmented" aria-label="Role">
+            <option value="viewer">Viewer</option>
+            <option value="editor" selected>Editor</option>
+            <option value="admin">Admin</option>
+        </cape-option-strip>
+    </cape-form-field>
+</cape-form-modal>
+
+<script>
+    const modal = document.getElementById('invite');
+    const email = document.getElementById('email');
+
+    document.getElementById('open').addEventListener('click', () => {
+        modal.open = true;
+    });
+
+    email.addEventListener('input', () => {
+        modal.submitDisabled = !/^\S+@\S+\.\S+$/.test(email.value);
+    });
+
+    modal.addEventListener('cancel', () => {
+        modal.open = false;
+    });
+
+    modal.addEventListener('submit', async () => {
+        modal.busy = true;
+        await new Promise((resolve) => setTimeout(resolve, 1100));
+        document.getElementById('sent').textContent = `Invitation sent to ${email.value} as ${document.getElementById('role').value}`;
+        modal.busy = false;
+        modal.open = false;
+        email.value = '';
+        modal.submitDisabled = true;
+    });
+</script>

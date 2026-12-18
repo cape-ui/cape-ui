@@ -1,0 +1,25 @@
+<div style="max-width: 20rem">
+    <cape-form-field id="counter" label="Pick-up counter open on" description="4 days a week">
+        <cape-multi-select id="days" variant="field" placeholder="Closed all week" all-label="Close all week" preview-limit="2" multiple>
+            <option value="mon" data-hours="9 – 18" selected>Monday</option>
+            <option value="tue" data-hours="9 – 18" selected>Tuesday</option>
+            <option value="wed" data-hours="9 – 13">Wednesday</option>
+            <option value="thu" data-hours="9 – 20" selected>Thursday</option>
+            <option value="fri" data-hours="9 – 18" selected>Friday</option>
+            <option value="sat" data-hours="10 – 14">Saturday</option>
+
+            <template slot="option">
+                <span style="flex: 1">{label}</span>
+                <span style="font-size: 12px; opacity: 0.6">{hours}</span>
+            </template>
+        </cape-multi-select>
+    </cape-form-field>
+</div>
+
+<script>
+    const days = document.getElementById('days');
+
+    days.addEventListener('change', () => {
+        document.getElementById('counter').description = `${days.value.length} days a week`;
+    });
+</script>

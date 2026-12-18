@@ -1,0 +1,35 @@
+<cape-form-field id="field" label="Workspace address" description="Try “harbour” or “atelier”, both are taken.">
+    <cape-text-field id="name" mono placeholder="your-team" autocomplete="off" spellcheck="false"></cape-text-field>
+</cape-form-field>
+<div id="free"></div>
+
+<script>
+    const taken = ['harbour', 'atelier', 'demo'];
+
+    const field = document.getElementById('field');
+    const name = document.getElementById('name');
+    const free = document.getElementById('free');
+    let timer;
+
+    name.addEventListener('input', () => {
+        const value = name.value;
+
+        clearTimeout(timer);
+        field.error = '';
+        free.textContent = '';
+        name.loading = false;
+
+        if (!value) return;
+        if (!/^[a-z0-9-]+$/.test(value)) {
+            field.error = 'Lowercase letters, digits and hyphens only.';
+            return;
+        }
+
+        name.loading = true;
+        timer = setTimeout(() => {
+            name.loading = false;
+            if (taken.includes(value)) field.error = `${value}.quillboard.example is already taken.`;
+            else free.textContent = `${value}.quillboard.example is free.`;
+        }, 800);
+    });
+</script>

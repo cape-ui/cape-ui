@@ -1,0 +1,36 @@
+<div style="display: flex; align-items: flex-end; gap: 12px">
+    <cape-form-field label="Opens">
+        <cape-date-time-field id="opens" value="09:00" mode="time" minute-step="15"></cape-date-time-field>
+    </cape-form-field>
+    <cape-form-field label="Closes">
+        <cape-date-time-field id="closes" value="18:30" mode="time" minute-step="15"></cape-date-time-field>
+    </cape-form-field>
+</div>
+<p id="summary" style="margin-top: 12px">Open for 9 h 30 min on Saturdays</p>
+
+<script>
+    const opens = document.getElementById('opens');
+    const closes = document.getElementById('closes');
+
+    function minutes(time) {
+        const [hours, rest] = time.split(':').map(Number);
+
+        return hours * 60 + rest;
+    }
+
+    function summary() {
+        if (!opens.value || !closes.value) {
+            return 'Closed on Saturdays';
+        }
+
+        const span = minutes(closes.value) - minutes(opens.value);
+
+        return span > 0 ? `Open for ${Math.floor(span / 60)} h ${span % 60} min on Saturdays` : 'The shop has to close after it opens';
+    }
+
+    [opens, closes].forEach((field) => {
+        field.addEventListener('change', () => {
+            document.getElementById('summary').textContent = summary();
+        });
+    });
+</script>

@@ -1,0 +1,39 @@
+<cape-menu id="view" width="220">
+    <cape-button slot="trigger" variant="secondary" cape-click="toggle">View options</cape-button>
+
+    <cape-menu-group label="Sort by">
+        <cape-menu-item data-sort checked>Due date</cape-menu-item>
+        <cape-menu-item data-sort>Priority</cape-menu-item>
+        <cape-menu-item data-sort>Last updated</cape-menu-item>
+    </cape-menu-group>
+    <cape-menu-separator></cape-menu-separator>
+    <cape-menu-group label="Show on cards">
+        <cape-menu-item data-field multiple checked>Assignee</cape-menu-item>
+        <cape-menu-item data-field multiple checked>Priority</cape-menu-item>
+        <cape-menu-item data-field multiple>Estimate</cape-menu-item>
+        <cape-menu-item data-field multiple>Labels</cape-menu-item>
+    </cape-menu-group>
+</cape-menu>
+<span id="summary">Sorted by due date, showing assignee, priority</span>
+
+<script>
+    const sorts = [...document.querySelectorAll('[data-sort]')];
+    const fields = [...document.querySelectorAll('[data-field]')];
+    const named = (items) => items.filter((item) => item.checked).map((item) => item.textContent.trim().toLowerCase());
+
+    function show() {
+        document.getElementById('summary').textContent = `Sorted by ${named(sorts)[0]}, showing ${named(fields).join(', ') || 'no fields'}`;
+    }
+
+    sorts.forEach((item) => item.addEventListener('click', () => {
+        sorts.forEach((other) => {
+            other.checked = other === item;
+        });
+        show();
+    }));
+
+    fields.forEach((item) => item.addEventListener('click', () => {
+        item.checked = !item.checked;
+        show();
+    }));
+</script>

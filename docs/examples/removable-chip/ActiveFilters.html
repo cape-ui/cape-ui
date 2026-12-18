@@ -1,0 +1,56 @@
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+    <cape-removable-chip data-key="colour" remove-label="Remove Colour: sage green">Colour: sage green</cape-removable-chip>
+    <cape-removable-chip data-key="size" remove-label="Remove Size: M">Size: M</cape-removable-chip>
+    <cape-removable-chip data-key="price" remove-label="Remove Under € 80">Under € 80</cape-removable-chip>
+    <cape-removable-chip data-key="stock" remove-label="Remove In stock">In stock</cape-removable-chip>
+    <cape-button id="reset" size="xs" variant="ghost" hidden>Reset filters</cape-button>
+</div>
+<div id="count">1 of 4 jackets</div>
+<div id="found">
+    <div>Heron rain jacket · sage green, M, € 74</div>
+</div>
+
+<script>
+    const jackets = [
+        { name: 'Heron rain jacket', colour: 'sage green', size: 'M', price: 74, stock: true },
+        { name: 'Alder field coat', colour: 'sage green', size: 'L', price: 129, stock: true },
+        { name: 'Skerry windbreaker', colour: 'navy', size: 'M', price: 59, stock: false },
+        { name: 'Moor quilted vest', colour: 'rust', size: 'M', price: 68, stock: true },
+    ];
+    const TESTS = {
+        colour: (jacket) => jacket.colour === 'sage green',
+        size: (jacket) => jacket.size === 'M',
+        price: (jacket) => jacket.price < 80,
+        stock: (jacket) => jacket.stock,
+    };
+
+    const chips = [...document.querySelectorAll('cape-removable-chip')];
+    const reset = document.getElementById('reset');
+
+    function show() {
+        const filters = chips.filter((chip) => !chip.hidden);
+        const found = jackets.filter((jacket) => filters.every((filter) => TESTS[filter.dataset.key](jacket)));
+
+        reset.hidden = filters.length === chips.length;
+        document.getElementById('count').textContent = `${found.length} of ${jackets.length} jackets`;
+        document.getElementById('found').replaceChildren(...found.map((jacket) => {
+            const line = document.createElement('div');
+
+            line.textContent = `${jacket.name} · ${jacket.colour}, ${jacket.size}, € ${jacket.price}`;
+
+            return line;
+        }));
+    }
+
+    chips.forEach((chip) => chip.addEventListener('remove', () => {
+        chip.hidden = true;
+        show();
+    }));
+
+    reset.addEventListener('click', () => {
+        chips.forEach((chip) => {
+            chip.hidden = false;
+        });
+        show();
+    });
+</script>

@@ -1,0 +1,59 @@
+<cape-table dividers>
+    <table>
+        <thead>
+            <tr>
+                <th data-key="name"><button type="button" style="text-transform: uppercase">Product <span></span></button></th>
+                <th data-key="sold" aria-sort="descending" style="text-align: right"><button type="button" style="text-transform: uppercase">Sold <span>↓</span></button></th>
+                <th data-key="revenue" style="text-align: right"><button type="button" style="text-transform: uppercase">Revenue <span></span></button></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Filter coffee</td><td style="text-align: right">530</td><td style="text-align: right">€ 1325.00</td></tr>
+            <tr><td>Oat flat white</td><td style="text-align: right">412</td><td style="text-align: right">€ 1689.20</td></tr>
+            <tr><td>Cardamom bun</td><td style="text-align: right">388</td><td style="text-align: right">€ 1241.60</td></tr>
+            <tr><td>Rye sandwich</td><td style="text-align: right">147</td><td style="text-align: right">€ 1014.30</td></tr>
+            <tr><td>Cold brew</td><td style="text-align: right">96</td><td style="text-align: right">€ 432.00</td></tr>
+        </tbody>
+    </table>
+</cape-table>
+
+<script>
+    const products = [
+        { name: 'Oat flat white', sold: 412, revenue: 1689.2 },
+        { name: 'Cardamom bun', sold: 388, revenue: 1241.6 },
+        { name: 'Filter coffee', sold: 530, revenue: 1325.0 },
+        { name: 'Rye sandwich', sold: 147, revenue: 1014.3 },
+        { name: 'Cold brew', sold: 96, revenue: 432.0 },
+    ];
+    const headings = document.querySelectorAll('th');
+
+    let sortBy = 'sold';
+    let descending = true;
+
+    function sort(key) {
+        descending = sortBy === key ? !descending : key !== 'name';
+        sortBy = key;
+
+        const rows = [...products].sort((a, b) => (a[sortBy] > b[sortBy] ? 1 : -1));
+
+        document.querySelector('tbody').innerHTML = (descending ? rows.reverse() : rows)
+            .map((product) => `<tr><td>${product.name}</td><td style="text-align: right">${product.sold}</td><td style="text-align: right">€ ${product.revenue.toFixed(2)}</td></tr>`)
+            .join('');
+
+        headings.forEach((heading) => {
+            const sorted = heading.dataset.key === sortBy;
+
+            heading.querySelector('span').textContent = sorted ? (descending ? '↓' : '↑') : '';
+
+            if (sorted) {
+                heading.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
+            } else {
+                heading.removeAttribute('aria-sort');
+            }
+        });
+    }
+
+    headings.forEach((heading) => {
+        heading.querySelector('button').addEventListener('click', () => sort(heading.dataset.key));
+    });
+</script>

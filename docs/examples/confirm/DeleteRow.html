@@ -1,0 +1,47 @@
+<div data-name="Weekly digest" style="display: flex; align-items: center; justify-content: space-between">
+    <span>Weekly digest</span>
+    <cape-button variant="ghost" size="sm">Delete</cape-button>
+</div>
+<div data-name="Low stock alert" style="display: flex; align-items: center; justify-content: space-between">
+    <span>Low stock alert</span>
+    <cape-button variant="ghost" size="sm">Delete</cape-button>
+</div>
+<div data-name="New customer welcome" style="display: flex; align-items: center; justify-content: space-between">
+    <span>New customer welcome</span>
+    <cape-button variant="ghost" size="sm">Delete</cape-button>
+</div>
+<div id="none" style="display: flex; align-items: center; justify-content: space-between" hidden>
+    No automations left
+    <cape-button id="restore" variant="outlined" size="sm">Restore</cape-button>
+</div>
+
+<cape-confirm-host></cape-confirm-host>
+
+<script>
+    const automations = [...document.querySelectorAll('[data-name]')];
+    const none = document.getElementById('none');
+
+    automations.forEach((automation) => {
+        automation.querySelector('cape-button').addEventListener('click', async () => {
+            const yes = await Cape.ask({
+                title: `Delete "${automation.dataset.name}"?`,
+                message: 'The automation stops at once and its run history is removed. This cannot be undone.',
+                confirmLabel: 'Delete automation',
+                cancelLabel: 'Keep it',
+                variant: 'danger',
+            });
+
+            if (yes) {
+                automation.hidden = true;
+                none.hidden = automations.some((entry) => !entry.hidden);
+            }
+        });
+    });
+
+    document.getElementById('restore').addEventListener('click', () => {
+        automations.forEach((automation) => {
+            automation.hidden = false;
+        });
+        none.hidden = true;
+    });
+</script>

@@ -1,0 +1,40 @@
+<cape-menu trigger="click">
+    <cape-button slot="trigger" variant="outlined" cape-click="toggle">Every kind of item</cape-button>
+    <cape-menu-group label="MenuGroup">
+        <cape-menu-item>MenuItem</cape-menu-item>
+        <cape-menu-item description="A second line under the label">description</cape-menu-item>
+        <cape-menu-item checked>checked</cape-menu-item>
+        <cape-menu-item id="price" multiple keep-open checked>multiple, keep-open</cape-menu-item>
+        <cape-menu-item disabled>disabled</cape-menu-item>
+        <cape-menu-item href="#api">href</cape-menu-item>
+    </cape-menu-group>
+    <cape-menu-sub label="MenuSub" value="value">
+        <cape-menu-item>Inside the sub menu</cape-menu-item>
+    </cape-menu-sub>
+    <cape-menu-separator></cape-menu-separator>
+    <cape-menu-item variant="danger">variant danger</cape-menu-item>
+</cape-menu>
+
+<cape-menu trigger="context">
+    <div slot="trigger">Right-click here</div>
+    <cape-menu-item>Rename</cape-menu-item>
+    <cape-menu-item variant="danger">Delete</cape-menu-item>
+</cape-menu>
+
+<cape-menu align="start">
+    <cape-button slot="trigger" variant="outlined" cape-click="toggle">Open</cape-button>
+    <cape-menu-item>Aligned start</cape-menu-item>
+</cape-menu>
+
+<cape-menu align="end">
+    <cape-button slot="trigger" variant="outlined" cape-click="toggle">Open</cape-button>
+    <cape-menu-item>Aligned end</cape-menu-item>
+</cape-menu>
+
+<script>
+    const price = document.getElementById('price');
+
+    price.addEventListener('click', () => {
+        price.checked = !price.checked;
+    });
+</script>

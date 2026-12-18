@@ -1,0 +1,26 @@
+<div>Which of our three warehouses had the fewest late shipments in February?</div>
+<div id="reply" style="display: flex; align-items: start; gap: 8px" hidden>
+    <cape-avatar name="Pilot" size="xs"></cape-avatar>
+    <cape-shimmer-text id="thinking" text="Looking through the shipments …"></cape-shimmer-text>
+    <div id="answer"></div>
+</div>
+<cape-button id="ask" variant="primary" size="sm">Ask the assistant</cape-button>
+
+<script>
+    const ask = document.getElementById('ask');
+    const thinking = document.getElementById('thinking');
+    const answer = document.getElementById('answer');
+
+    ask.addEventListener('click', async () => {
+        answer.textContent = '';
+        ask.label = 'Ask the assistant';
+        ask.disabled = true;
+        thinking.hidden = false;
+        document.getElementById('reply').hidden = false;
+        await new Promise((resolve) => setTimeout(resolve, 2600));
+        thinking.hidden = true;
+        answer.textContent = 'Malmö, with 9 late shipments out of 2,140. Tampere had 31 and Gdańsk 44.';
+        ask.label = 'Ask again';
+        ask.disabled = false;
+    });
+</script>

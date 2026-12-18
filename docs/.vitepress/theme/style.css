@@ -1,0 +1,507 @@
+@import 'tailwindcss';
+@import 'cape-ui/css/theme.css';
+
+@source '../../../src';
+@source '../../../playground/src';
+@source '../..';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root[data-accent='emerald'] {
+    --color-cape-primary-50: var(--color-emerald-50);
+    --color-cape-primary-100: var(--color-emerald-100);
+    --color-cape-primary-200: var(--color-emerald-200);
+    --color-cape-primary-300: var(--color-emerald-300);
+    --color-cape-primary-400: var(--color-emerald-400);
+    --color-cape-primary-500: var(--color-emerald-500);
+    --color-cape-primary-600: var(--color-emerald-600);
+    --color-cape-primary-700: var(--color-emerald-700);
+    --color-cape-primary-800: var(--color-emerald-800);
+    --color-cape-primary-900: var(--color-emerald-900);
+    --color-cape-primary-950: var(--color-emerald-950);
+}
+
+:root[data-accent='green'] {
+    --color-cape-primary-50: var(--color-green-50);
+    --color-cape-primary-100: var(--color-green-100);
+    --color-cape-primary-200: var(--color-green-200);
+    --color-cape-primary-300: var(--color-green-300);
+    --color-cape-primary-400: var(--color-green-400);
+    --color-cape-primary-500: var(--color-green-500);
+    --color-cape-primary-600: var(--color-green-600);
+    --color-cape-primary-700: var(--color-green-700);
+    --color-cape-primary-800: var(--color-green-800);
+    --color-cape-primary-900: var(--color-green-900);
+    --color-cape-primary-950: var(--color-green-950);
+}
+
+:root[data-accent='lime'] {
+    --color-cape-primary-50: var(--color-lime-50);
+    --color-cape-primary-100: var(--color-lime-100);
+    --color-cape-primary-200: var(--color-lime-200);
+    --color-cape-primary-300: var(--color-lime-300);
+    --color-cape-primary-400: var(--color-lime-400);
+    --color-cape-primary-500: var(--color-lime-500);
+    --color-cape-primary-600: var(--color-lime-600);
+    --color-cape-primary-700: var(--color-lime-700);
+    --color-cape-primary-800: var(--color-lime-800);
+    --color-cape-primary-900: var(--color-lime-900);
+    --color-cape-primary-950: var(--color-lime-950);
+}
+
+:root[data-accent='amber'] {
+    --color-cape-primary-50: var(--color-amber-50);
+    --color-cape-primary-100: var(--color-amber-100);
+    --color-cape-primary-200: var(--color-amber-200);
+    --color-cape-primary-300: var(--color-amber-300);
+    --color-cape-primary-400: var(--color-amber-400);
+    --color-cape-primary-500: var(--color-amber-500);
+    --color-cape-primary-600: var(--color-amber-600);
+    --color-cape-primary-700: var(--color-amber-700);
+    --color-cape-primary-800: var(--color-amber-800);
+    --color-cape-primary-900: var(--color-amber-900);
+    --color-cape-primary-950: var(--color-amber-950);
+}
+
+:root[data-accent='orange'] {
+    --color-cape-primary-50: var(--color-orange-50);
+    --color-cape-primary-100: var(--color-orange-100);
+    --color-cape-primary-200: var(--color-orange-200);
+    --color-cape-primary-300: var(--color-orange-300);
+    --color-cape-primary-400: var(--color-orange-400);
+    --color-cape-primary-500: var(--color-orange-500);
+    --color-cape-primary-600: var(--color-orange-600);
+    --color-cape-primary-700: var(--color-orange-700);
+    --color-cape-primary-800: var(--color-orange-800);
+    --color-cape-primary-900: var(--color-orange-900);
+    --color-cape-primary-950: var(--color-orange-950);
+}
+
+:root[data-accent='red'] {
+    --color-cape-primary-50: var(--color-red-50);
+    --color-cape-primary-100: var(--color-red-100);
+    --color-cape-primary-200: var(--color-red-200);
+    --color-cape-primary-300: var(--color-red-300);
+    --color-cape-primary-400: var(--color-red-400);
+    --color-cape-primary-500: var(--color-red-500);
+    --color-cape-primary-600: var(--color-red-600);
+    --color-cape-primary-700: var(--color-red-700);
+    --color-cape-primary-800: var(--color-red-800);
+    --color-cape-primary-900: var(--color-red-900);
+    --color-cape-primary-950: var(--color-red-950);
+}
+
+:root[data-accent='rose'] {
+    --color-cape-primary-50: var(--color-rose-50);
+    --color-cape-primary-100: var(--color-rose-100);
+    --color-cape-primary-200: var(--color-rose-200);
+    --color-cape-primary-300: var(--color-rose-300);
+    --color-cape-primary-400: var(--color-rose-400);
+    --color-cape-primary-500: var(--color-rose-500);
+    --color-cape-primary-600: var(--color-rose-600);
+    --color-cape-primary-700: var(--color-rose-700);
+    --color-cape-primary-800: var(--color-rose-800);
+    --color-cape-primary-900: var(--color-rose-900);
+    --color-cape-primary-950: var(--color-rose-950);
+}
+
+:root[data-accent='pink'] {
+    --color-cape-primary-50: var(--color-pink-50);
+    --color-cape-primary-100: var(--color-pink-100);
+    --color-cape-primary-200: var(--color-pink-200);
+    --color-cape-primary-300: var(--color-pink-300);
+    --color-cape-primary-400: var(--color-pink-400);
+    --color-cape-primary-500: var(--color-pink-500);
+    --color-cape-primary-600: var(--color-pink-600);
+    --color-cape-primary-700: var(--color-pink-700);
+    --color-cape-primary-800: var(--color-pink-800);
+    --color-cape-primary-900: var(--color-pink-900);
+    --color-cape-primary-950: var(--color-pink-950);
+}
+
+:root[data-accent='violet'] {
+    --color-cape-primary-50: var(--color-violet-50);
+    --color-cape-primary-100: var(--color-violet-100);
+    --color-cape-primary-200: var(--color-violet-200);
+    --color-cape-primary-300: var(--color-violet-300);
+    --color-cape-primary-400: var(--color-violet-400);
+    --color-cape-primary-500: var(--color-violet-500);
+    --color-cape-primary-600: var(--color-violet-600);
+    --color-cape-primary-700: var(--color-violet-700);
+    --color-cape-primary-800: var(--color-violet-800);
+    --color-cape-primary-900: var(--color-violet-900);
+    --color-cape-primary-950: var(--color-violet-950);
+}
+
+:root[data-accent='indigo'] {
+    --color-cape-primary-50: var(--color-indigo-50);
+    --color-cape-primary-100: var(--color-indigo-100);
+    --color-cape-primary-200: var(--color-indigo-200);
+    --color-cape-primary-300: var(--color-indigo-300);
+    --color-cape-primary-400: var(--color-indigo-400);
+    --color-cape-primary-500: var(--color-indigo-500);
+    --color-cape-primary-600: var(--color-indigo-600);
+    --color-cape-primary-700: var(--color-indigo-700);
+    --color-cape-primary-800: var(--color-indigo-800);
+    --color-cape-primary-900: var(--color-indigo-900);
+    --color-cape-primary-950: var(--color-indigo-950);
+}
+
+:root[data-accent='blue'] {
+    --color-cape-primary-50: var(--color-blue-50);
+    --color-cape-primary-100: var(--color-blue-100);
+    --color-cape-primary-200: var(--color-blue-200);
+    --color-cape-primary-300: var(--color-blue-300);
+    --color-cape-primary-400: var(--color-blue-400);
+    --color-cape-primary-500: var(--color-blue-500);
+    --color-cape-primary-600: var(--color-blue-600);
+    --color-cape-primary-700: var(--color-blue-700);
+    --color-cape-primary-800: var(--color-blue-800);
+    --color-cape-primary-900: var(--color-blue-900);
+    --color-cape-primary-950: var(--color-blue-950);
+}
+
+:root[data-accent='sky'] {
+    --color-cape-primary-50: var(--color-sky-50);
+    --color-cape-primary-100: var(--color-sky-100);
+    --color-cape-primary-200: var(--color-sky-200);
+    --color-cape-primary-300: var(--color-sky-300);
+    --color-cape-primary-400: var(--color-sky-400);
+    --color-cape-primary-500: var(--color-sky-500);
+    --color-cape-primary-600: var(--color-sky-600);
+    --color-cape-primary-700: var(--color-sky-700);
+    --color-cape-primary-800: var(--color-sky-800);
+    --color-cape-primary-900: var(--color-sky-900);
+    --color-cape-primary-950: var(--color-sky-950);
+}
+
+:root[data-accent='black'] {
+    --color-cape-primary-50: var(--color-cape-neutral-50);
+    --color-cape-primary-100: var(--color-cape-neutral-100);
+    --color-cape-primary-200: var(--color-cape-neutral-200);
+    --color-cape-primary-300: var(--color-cape-neutral-300);
+    --color-cape-primary-400: var(--color-cape-neutral-500);
+    --color-cape-primary-500: var(--color-cape-neutral-800);
+    --color-cape-primary-600: var(--color-cape-neutral-900);
+    --color-cape-primary-700: var(--color-cape-neutral-950);
+    --color-cape-primary-800: var(--color-cape-neutral-950);
+    --color-cape-primary-900: var(--color-cape-neutral-950);
+    --color-cape-primary-950: var(--color-cape-neutral-950);
+}
+
+:root.dark[data-accent='black'] {
+    --color-cape-primary-50: var(--color-cape-neutral-50);
+    --color-cape-primary-100: var(--color-cape-neutral-100);
+    --color-cape-primary-200: var(--color-cape-neutral-200);
+    --color-cape-primary-300: var(--color-cape-neutral-200);
+    --color-cape-primary-400: var(--color-cape-neutral-300);
+    --color-cape-primary-500: var(--color-cape-neutral-500);
+    --color-cape-primary-600: var(--color-cape-neutral-600);
+    --color-cape-primary-700: var(--color-cape-neutral-700);
+    --color-cape-primary-800: var(--color-cape-neutral-800);
+    --color-cape-primary-900: var(--color-cape-neutral-900);
+    --color-cape-primary-950: var(--color-cape-neutral-950);
+}
+
+.doc-design__swatches {
+    display: grid;
+    grid-template-columns: repeat(7, 2.25rem);
+    gap: 0.25rem;
+}
+
+.doc-design__swatch {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    border-radius: 9999px;
+    cursor: pointer;
+}
+
+.doc-design__swatch:hover {
+    background: var(--color-cape-neutral-100);
+}
+
+.dark .doc-design__swatch:hover {
+    background: rgb(255 255 255 / 0.1);
+}
+
+.doc-design__swatch:focus-visible {
+    outline: 2px solid var(--color-cape-primary-500);
+    outline-offset: 2px;
+}
+
+.doc-design__dot {
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 9999px;
+    background: var(--swatch);
+}
+
+.doc-design__swatch[aria-checked='true'] .doc-design__dot {
+    box-shadow: 0 0 0 2px var(--color-white), 0 0 0 4px var(--swatch);
+}
+
+.dark .doc-design__dot {
+    background: var(--swatch-dark, var(--swatch));
+}
+
+.dark .doc-design__swatch[aria-checked='true'] .doc-design__dot {
+    box-shadow: 0 0 0 2px var(--color-cape-neutral-800), 0 0 0 4px var(--swatch-dark, var(--swatch));
+}
+
+.doc-tabs__strip {
+    margin: 4rem 0 2rem;
+}
+
+.doc-example {
+    position: relative;
+    margin: 1.25rem 0;
+    overflow: hidden;
+    border-radius: var(--radius-cape-card);
+    border: 1px solid var(--color-cape-neutral-200);
+}
+
+.doc-example__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--color-cape-neutral-200);
+    padding: 0.75rem 1rem;
+}
+
+.doc-example__title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.doc-example__description {
+    margin-top: 0.125rem;
+    color: var(--color-cape-neutral-500);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+.doc-example__stage {
+    padding: 1.5rem 1rem;
+}
+
+.doc-example[data-hero] {
+    margin-top: 1.5rem;
+}
+
+.doc-named {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.doc-named[data-wide] {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+}
+
+.doc-named__caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+}
+
+.doc-named__off {
+    color: var(--color-cape-neutral-500);
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
+
+.doc-named__name {
+    color: var(--color-cape-neutral-500);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.01em;
+}
+
+.dark :is(.doc-named__off, .doc-named__name) {
+    color: var(--color-cape-neutral-400);
+}
+
+.doc-looks-explained {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 1.25rem 2.5rem;
+}
+
+.doc-looks-explained .doc-named {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+}
+
+.doc-looks-explained .doc-named__visual {
+    flex: none;
+    display: flex;
+    justify-content: center;
+    min-width: 9rem;
+    max-width: 100%;
+}
+
+.doc-looks-explained .doc-named__caption {
+    flex: 1 1 12rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.doc-named__caption:has(.doc-named__hint) .doc-named__name {
+    color: var(--color-cape-neutral-800);
+    font-weight: 600;
+}
+
+.dark .doc-named__caption:has(.doc-named__hint) .doc-named__name {
+    color: var(--color-cape-neutral-200);
+}
+
+.doc-named__hint {
+    flex-basis: 100%;
+    color: var(--color-cape-neutral-500);
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
+
+.dark .doc-named__hint {
+    color: var(--color-cape-neutral-400);
+}
+
+.doc-example__caption {
+    border-top: 1px solid var(--color-cape-neutral-200);
+    padding: 0.625rem 1rem;
+    color: var(--color-cape-neutral-600);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+.dark .doc-example__caption {
+    border-color: rgb(255 255 255 / 0.1);
+    color: var(--color-cape-neutral-400);
+}
+
+.doc-example__toggle {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    opacity: 0.55;
+    transition: opacity 500ms ease-out;
+}
+
+.doc-example:hover .doc-example__toggle,
+.doc-example__toggle:focus-within {
+    opacity: 1;
+}
+
+.doc-example__header {
+    padding-right: 3rem;
+}
+
+.doc-example__code {
+    border-top: 1px solid var(--color-cape-neutral-200);
+}
+
+.dark .doc-example,
+.dark .doc-example__header,
+.dark .doc-example__code {
+    border-color: rgb(255 255 255 / 0.1);
+}
+
+.dark .doc-example__description {
+    color: var(--color-cape-neutral-400);
+}
+
+:where(div[class*='language-']) > :where(button.copy, span.lang) {
+    display: none;
+}
+
+.shiki,
+.shiki span {
+    color: var(--shiki-dark);
+}
+
+.shiki span[style*='#6A737D'] {
+    color: var(--color-cape-neutral-400);
+}
+
+.doc-api__scroll {
+    overflow-x: auto;
+}
+
+.doc-api :where(table) {
+    width: 100%;
+    font-size: 0.8125rem;
+}
+
+.doc-api :where(td) {
+    vertical-align: top;
+}
+
+.doc-api :where(td:not(:last-child)) {
+    white-space: nowrap;
+}
+
+.doc-api :where(td:nth-child(3):not(:last-child)) :where(code) {
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.doc-api__required {
+    margin-left: 0.375rem;
+    color: var(--color-cape-danger-600, #dc2626);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.doc-api {
+    position: relative;
+    min-height: 2rem;
+}
+
+.doc-api__framework {
+    position: absolute;
+    top: -0.25rem;
+    right: 0;
+}
+
+.doc-api__hint {
+    margin-left: 0.375rem;
+    color: var(--color-cape-neutral-500);
+    font-size: 0.75rem;
+}
+
+.dark .doc-api__hint {
+    color: var(--color-cape-neutral-400);
+}
+
+.doc-code-tabs {
+    margin: 1rem 0;
+}
+
+.doc-code-tabs__flavours {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
+}
+
+.doc-example__code .doc-code-tabs {
+    margin: 0;
+}
+
+.doc-example__code .doc-code-tabs__flavours {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+}
+
+.doc-example__code .cape-code-block {
+    border-radius: 0;
+}

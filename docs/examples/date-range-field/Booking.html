@@ -1,0 +1,24 @@
+<cape-form-field label="Your stay" description="Dune cottage, sleeps four. Open from 1 May.">
+    <cape-date-range-field id="stay" value='{"from":"2027-07-10","to":"2027-07-17"}' min="2027-05-01" locale="en-GB" placeholder="Arrival – departure"></cape-date-range-field>
+</cape-form-field>
+<p id="price">7 nights × € 124.00 = € 868.00</p>
+
+<script>
+    const stay = document.getElementById('stay');
+    const rate = 124;
+
+    function day(value) {
+        const [year, month, date] = value.split('-').map(Number);
+
+        return Date.UTC(year, month - 1, date);
+    }
+
+    stay.addEventListener('change', () => {
+        const { from, to } = stay.value;
+        const nights = from && to ? Math.round((day(to) - day(from)) / 86400000) : 0;
+
+        document.getElementById('price').textContent = nights > 0
+            ? `${nights} nights × € ${rate}.00 = € ${(nights * rate).toLocaleString('en-GB')}.00`
+            : 'Choose arrival and departure to see the price.';
+    });
+</script>

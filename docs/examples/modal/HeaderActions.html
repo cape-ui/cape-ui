@@ -1,0 +1,56 @@
+<div style="display: flex; align-items: center; gap: 12px">
+    <cape-button id="show" variant="secondary">Open quote Q-2291</cape-button>
+    <cape-badge id="state" variant="warning"><span id="state-text">Waiting for approval</span></cape-badge>
+</div>
+
+<cape-modal id="quote" title="Quote Q-2291 · Nordlys Interiors">
+    <cape-button slot="actions" id="withdraw" variant="ghost" size="sm" disabled>Withdraw</cape-button>
+    <cape-button slot="actions" id="approve" variant="primary" size="sm">Approve</cape-button>
+
+    <table style="width: 100%">
+        <thead>
+            <tr>
+                <th style="text-align: left">Item</th>
+                <th style="text-align: right">Qty</th>
+                <th style="text-align: right">Amount (EUR)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Oak desk, 160 cm</td>
+                <td style="text-align: right">4</td>
+                <td style="text-align: right">1,596.00</td>
+            </tr>
+            <tr>
+                <td>Monitor arm, dual</td>
+                <td style="text-align: right">4</td>
+                <td style="text-align: right">316.00</td>
+            </tr>
+            <tr>
+                <td>Delivery and assembly</td>
+                <td style="text-align: right">1</td>
+                <td style="text-align: right">120.00</td>
+            </tr>
+        </tbody>
+    </table>
+    <p style="text-align: right">Total 2,032.00</p>
+</cape-modal>
+
+<script>
+    const withdraw = document.getElementById('withdraw');
+    const approve = document.getElementById('approve');
+
+    function show(approved) {
+        withdraw.disabled = !approved;
+        approve.disabled = approved;
+        document.getElementById('state').variant = approved ? 'success' : 'warning';
+        document.getElementById('state-text').textContent = approved ? 'Approved' : 'Waiting for approval';
+    }
+
+    document.getElementById('show').addEventListener('click', () => {
+        document.getElementById('quote').open = true;
+    });
+
+    withdraw.addEventListener('click', () => show(false));
+    approve.addEventListener('click', () => show(true));
+</script>

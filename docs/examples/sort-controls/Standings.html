@@ -1,0 +1,42 @@
+<table id="standings">
+    <thead>
+        <tr>
+            <th><cape-sort-button field="name" label="Crew" sort="wins" dir="desc"></cape-sort-button></th>
+            <th><cape-sort-button field="races" label="Races rowed" short="R" sort="wins" dir="desc"></cape-sort-button></th>
+            <th><cape-sort-button field="wins" label="Races won" short="W" sort="wins" dir="desc"></cape-sort-button></th>
+            <th><cape-sort-button field="best" label="Best time" sort="wins" dir="desc"></cape-sort-button></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr data-name="Greywater Eights" data-races="15" data-wins="11" data-best="405"><td>Greywater Eights</td><td>15</td><td>11</td><td>6:45</td></tr>
+        <tr data-name="Harbour Rowing Club" data-races="14" data-wins="9" data-best="412"><td>Harbour Rowing Club</td><td>14</td><td>9</td><td>6:52</td></tr>
+        <tr data-name="Osprey Boat Club" data-races="13" data-wins="7" data-best="419"><td>Osprey Boat Club</td><td>13</td><td>7</td><td>6:59</td></tr>
+        <tr data-name="Saltmarsh Scullers" data-races="12" data-wins="4" data-best="431"><td>Saltmarsh Scullers</td><td>12</td><td>4</td><td>7:11</td></tr>
+        <tr data-name="Lantern Quay Crew" data-races="9" data-wins="2" data-best="447"><td>Lantern Quay Crew</td><td>9</td><td>2</td><td>7:27</td></tr>
+    </tbody>
+</table>
+
+<script>
+    const buttons = [...document.querySelectorAll('#standings cape-sort-button')];
+    const crews = document.querySelector('#standings tbody');
+
+    let sort = 'wins';
+    let dir = 'desc';
+
+    buttons.forEach((button) => {
+        button.addEventListener('sort', (event) => {
+            dir = sort === event.detail && dir === 'desc' ? 'asc' : 'desc';
+            sort = event.detail;
+
+            buttons.forEach((each) => {
+                each.sort = sort;
+                each.dir = dir;
+            });
+
+            const direction = dir === 'asc' ? 1 : -1;
+            const value = (crew) => (sort === 'name' ? crew.dataset.name : Number(crew.dataset[sort]));
+
+            crews.append(...[...crews.children].sort((a, b) => (value(a) > value(b) ? 1 : -1) * direction));
+        });
+    });
+</script>

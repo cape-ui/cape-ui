@@ -1,0 +1,13 @@
+<cape-page-footer>
+    <span id="chosen">© 2026 Larchmont Cycle Works</span>
+    <a slot="end" href="#/legal">Imprint</a>
+    <a slot="end" href="#/legal">Privacy</a>
+    <a slot="end" href="#/legal">Terms of delivery</a>
+</cape-page-footer>
+
+<script>
+    document.querySelectorAll('a[href="#/legal"]').forEach((link) => link.addEventListener('click', (event) => {
+        event.preventDefault();
+        document.getElementById('chosen').textContent = `Would open “${link.textContent}”.`;
+    }));
+</script>

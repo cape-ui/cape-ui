@@ -1,0 +1,36 @@
+<div style="display: grid; gap: 16px; max-width: 28rem">
+    <div>
+        <div style="display: flex; justify-content: space-between">
+            <span>Storage</span>
+            <span>31 of 50 GB</span>
+        </div>
+        <cape-progress value="31" max="50" variant="primary" aria-label="Storage"></cape-progress>
+    </div>
+    <div>
+        <div style="display: flex; justify-content: space-between">
+            <span>Emails this month</span>
+            <span>8,600 of 10,000</span>
+        </div>
+        <cape-progress value="8600" max="10000" variant="warning" aria-label="Emails this month"></cape-progress>
+    </div>
+    <div>
+        <div style="display: flex; justify-content: space-between">
+            <span>Team seats</span>
+            <span>10 of <span id="limit">10</span></span>
+        </div>
+        <cape-progress id="seats" value="10" max="10" variant="danger" aria-label="Team seats"></cape-progress>
+    </div>
+    <div>
+        <cape-button id="add" size="sm" variant="secondary">Add five seats</cape-button>
+    </div>
+</div>
+
+<script>
+    const seats = document.getElementById('seats');
+
+    document.getElementById('add').addEventListener('click', () => {
+        seats.max += 5;
+        seats.variant = 'primary';
+        document.getElementById('limit').textContent = seats.max;
+    });
+</script>

@@ -1,0 +1,35 @@
+<div style="display: flex; align-items: center; gap: 12px">
+    <cape-search-input id="code" value="" placeholder="Scan or type a parcel code, then Enter" clear-label="Clear code"></cape-search-input>
+    <cape-button id="restart" variant="secondary">New pallet</cape-button>
+</div>
+<div id="pallet" style="margin-top: 12px">2 parcels on this pallet: PX-20417, PX-20388</div>
+
+<script>
+    const code = document.getElementById('code');
+
+    let parcels = ['PX-20417', 'PX-20388'];
+
+    function show() {
+        document.getElementById('pallet').textContent = `${parcels.length} parcels on this pallet${parcels.length ? ': ' : ''}${parcels.join(', ')}`;
+    }
+
+    code.addEventListener('keydown', (event) => {
+        const scanned = code.value.trim().toUpperCase();
+
+        if (event.key === 'Enter' && scanned && !parcels.includes(scanned)) {
+            parcels = [scanned, ...parcels];
+            show();
+        }
+    });
+
+    code.addEventListener('clear', () => {
+        code.value = '';
+    });
+
+    document.getElementById('restart').addEventListener('click', () => {
+        parcels = [];
+        code.value = '';
+        show();
+        code.querySelector('input').focus();
+    });
+</script>

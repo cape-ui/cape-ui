@@ -1,0 +1,41 @@
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+    <div>Hello, this is Pilar from Meadowlark Rentals. How can I help?</div>
+    <div id="typing" hidden>Pilar is typing…</div>
+</div>
+<cape-chat-prompt id="draft" value="" placeholder="Write a message">
+    <cape-icon-button id="send" label="Send" variant="primary" disabled>
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 17a.75.75 0 0 1-.75-.75V5.56L5.3 9.5a.75.75 0 1 1-1.06-1.06l5.23-5.22a.75.75 0 0 1 1.06 0l5.23 5.22a.75.75 0 1 1-1.06 1.06l-3.95-3.94v10.69A.75.75 0 0 1 10 17Z" /></svg>
+    </cape-icon-button>
+</cape-chat-prompt>
+
+<script>
+    const draft = document.getElementById('draft');
+    const button = document.getElementById('send');
+    const typing = document.getElementById('typing');
+
+    function say(text, mine) {
+        const message = document.createElement('div');
+
+        message.textContent = text;
+        message.style.alignSelf = mine ? 'flex-end' : '';
+        typing.before(message);
+    }
+
+    async function send() {
+        say(draft.value.trim(), true);
+        draft.value = '';
+        draft.disabled = true;
+        button.disabled = true;
+        typing.hidden = false;
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        say('Thanks, I have noted that on booking MR-1184. Anything else?', false);
+        typing.hidden = true;
+        draft.disabled = false;
+    }
+
+    draft.addEventListener('input', () => {
+        button.disabled = !draft.value.trim();
+    });
+    draft.addEventListener('submit', send);
+    button.addEventListener('click', send);
+</script>

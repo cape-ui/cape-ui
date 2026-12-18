@@ -1,0 +1,263 @@
+import { createReactions } from '../state/reactions.js';
+import { createStore, deferred } from '../state/store.js';
+import { knownSample, ratioOf, sampleImage } from './ambient.js';
+import { isVideo, stillOf } from './media.js';
+import { MIN_DRAG, dominantAxis, speed } from './pointer.js';
+import { markImageReady } from './preload.js';
+import { createSlider, trackStyle } from './slider.js';
+import { stageAmbient, stageFit } from './stageFit.js';
+import { createVideo } from './video.js';
+import { createWheelSwipe } from './wheelSwipe.js';
+
+/**
+ * The behaviour of a stage of pictures with a strip below and a full-screen view behind it.
+ *
+ * `read` returns the current settings: `images`, `start`, `aspect`, `fit`, `loop`, `lightbox`
+ * and `captions`. `emit` reports `change` with the position of a newly shown picture. `elements` returns the
+ * rendered `stage` and `track`. `afterRender` runs a callback once the framework has drawn the
+ * state it was called in. The `slider` and the `video` player it drives are its own.
+ *
+ * @param {{read: () => object, emit: (name: string, index: number) => void, elements?: {stage?: () => HTMLElement|null, track?: () => HTMLElement|null}, afterRender?: (callback: () => void) => void}} host
+ */
+export function createGallery({ read, emit, elements = {}, afterRender = deferred }) {
+    const store = createStore({ width: 0, lightboxIndex: null, sampled: {}, videoPlaying: false });
+    const reactions = createReactions();
+    const video = createVideo();
+    const slider = createSlider({
+        count: () => read().images.length,
+        loop: () => read().loop,
+        width: () => store.get().width,
+        start: read().start,
+    });
+
+    let resizeObserver = null;
+    let watchedStage = null;
+    let mounted = false;
+    let drag = null;
+
+    const stops = [
+        store.subscribe(reactions.schedule),
+        slider.store.subscribe(reactions.schedule),
+        video.store.subscribe((state) => store.set({ videoPlaying: state.playing })),
+    ];
+
+    reactions.on(() => slider.store.get().index, (index) => emit('change', index));
+    reactions.on(() => slider.store.get().target, () => video.pause());
+    reactions.onSetting(() => read().images, () => slider.reset(0));
+    reactions.onSetting(() => read().images.length > 0, () => afterRender(watchStage));
+
+    function current() {
+        return read().images[slider.store.get().index];
+    }
+
+    function playsInline() {
+        return isVideo(current()) && !read().lightbox;
+    }
+
+    function sampleOf(image) {
+        return store.get().sampled[stillOf(image)] ?? knownSample(image);
+    }
+
+    function slide(position, image, ratio) {
+        const { fit } = read();
+        const sample = image ? sampleOf(image) : null;
+
+        return { position, image, fit: stageFit(fit, sample, ratio), ambient: stageAmbient(fit, image, sample, ratio) };
+    }
+
+    function view() {
+        const settings = read();
+        const state = store.get();
+        const sliding = slider.store.get();
+        const ratio = ratioOf(settings.aspect);
+        const prevIndex = slider.prevIndex();
+        const nextIndex = slider.nextIndex();
+        const currentIsVideo = isVideo(current());
+        const inline = currentIsVideo && !settings.lightbox;
+
+        return {
+            index: sliding.index,
+            target: sliding.target,
+            animating: sliding.animating,
+            prevIndex,
+            nextIndex,
+            lightboxIndex: state.lightboxIndex,
+            slides: [
+                slide(-1, prevIndex === null ? null : settings.images[prevIndex], ratio),
+                slide(0, settings.images[sliding.index] ?? null, ratio),
+                slide(1, nextIndex === null ? null : settings.images[nextIndex], ratio),
+            ],
+            caption: settings.captions ? settings.images[sliding.target]?.caption ?? '' : '',
+            currentIsVideo,
+            playsInline: inline,
+            videoPlaying: state.videoPlaying,
+            showPlayBadge: currentIsVideo && !sliding.animating && !(inline && state.videoPlaying),
+            // A stage rarely starts on a whole pixel, so a neighbour standing exactly beside it would bleed a hairline of itself into the edge.
+            resting: sliding.offset === 0 && !sliding.animating,
+            trackStyle: trackStyle(sliding),
+        };
+    }
+
+    async function stillLoaded(image, event) {
+        if (!isVideo(image)) {
+            markImageReady(image.src);
+        }
+
+        if (read().fit !== 'ambient' || knownSample(image)) {
+            return;
+        }
+
+        const src = stillOf(image);
+        const sample = await sampleImage(src, event.target);
+
+        store.set({ sampled: { ...store.get().sampled, [src]: sample } });
+    }
+
+    function watchStage() {
+        const stage = elements.stage?.() ?? null;
+
+        if (!mounted || stage === watchedStage) {
+            return;
+        }
+
+        resizeObserver?.disconnect();
+        resizeObserver = null;
+        watchedStage = stage;
+        store.set({ width: stage?.clientWidth ?? 0 });
+
+        if (stage) {
+            resizeObserver = new ResizeObserver(([entry]) => store.set({ width: entry.contentRect.width }));
+            resizeObserver.observe(stage);
+        }
+    }
+
+    function mount() {
+        mounted = true;
+        watchStage();
+    }
+
+    function catchTrack() {
+        return slider.interruptAt(elements.track());
+    }
+
+    function pointerDown(event) {
+        if (event.button !== 0 || read().images.length === 0) {
+            return;
+        }
+
+        const base = catchTrack();
+
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, base, lastX: event.clientX, lastTime: performance.now(), velocity: 0, axis: base !== 0 ? 'x' : null };
+
+        if (base !== 0) {
+            elements.stage().setPointerCapture(event.pointerId);
+        }
+    }
+
+    function pointerMove(event) {
+        if (!drag || drag.id !== event.pointerId) {
+            return;
+        }
+
+        const dx = event.clientX - drag.x;
+        const dy = event.clientY - drag.y;
+
+        if (!drag.axis && Math.hypot(dx, dy) > MIN_DRAG) {
+            drag.axis = dominantAxis(dx, dy);
+
+            if (drag.axis === 'x') {
+                elements.stage().setPointerCapture(event.pointerId);
+            }
+        }
+
+        if (drag.axis !== 'x') {
+            return;
+        }
+
+        const now = performance.now();
+
+        drag.velocity = speed(event.clientX - drag.lastX, now - drag.lastTime);
+        drag.lastX = event.clientX;
+        drag.lastTime = now;
+        slider.drag(drag.base + dx);
+    }
+
+    function pointerUp(event) {
+        if (!drag || drag.id !== event.pointerId) {
+            return;
+        }
+
+        if (drag.axis === 'x') {
+            slider.release(drag.base + event.clientX - drag.x, drag.velocity);
+        } else if (!drag.axis && playsInline()) {
+            video.toggle();
+        } else if (!drag.axis && read().lightbox) {
+            openLightbox();
+        }
+
+        drag = null;
+    }
+
+    const wheel = createWheelSwipe({
+        start: catchTrack,
+        drag: (offset) => slider.drag(offset),
+        release: (offset, velocity) => slider.release(offset, velocity),
+        width: () => store.get().width,
+    });
+
+    function originOf() {
+        return elements.stage?.()?.getBoundingClientRect() ?? null;
+    }
+
+    function openLightbox() {
+        store.set({ lightboxIndex: slider.store.get().target });
+    }
+
+    function closeLightbox() {
+        store.set({ lightboxIndex: null });
+    }
+
+    function lightboxChanged(index) {
+        store.set({ lightboxIndex: index });
+
+        if (index !== null) {
+            slider.reset(index);
+        }
+    }
+
+    function subscribe(listener) {
+        const ends = [store.subscribe(listener), slider.store.subscribe(listener)];
+
+        return () => ends.forEach((end) => end());
+    }
+
+    function destroy() {
+        mounted = false;
+        resizeObserver?.disconnect();
+        reactions.stop();
+        stops.forEach((stop) => stop());
+        slider.destroy();
+        video.destroy();
+    }
+
+    return {
+        view,
+        subscribe,
+        mount,
+        destroy,
+        observed: reactions.observed,
+        sync: reactions.sync,
+        video,
+        step: slider.step,
+        goTo: slider.goTo,
+        stillLoaded,
+        pointerDown,
+        pointerMove,
+        pointerUp,
+        wheel,
+        originOf,
+        openLightbox,
+        closeLightbox,
+        lightboxChanged,
+    };
+}

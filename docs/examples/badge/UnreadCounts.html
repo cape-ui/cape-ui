@@ -1,0 +1,32 @@
+<div style="display: flex; justify-content: space-between">
+    Inbox
+    <cape-badge id="inbox" variant="primary" numeric><span id="inbox-unread">12</span></cape-badge>
+</div>
+<div style="display: flex; justify-content: space-between">
+    Support requests
+    <cape-badge variant="neutral" numeric>4</cape-badge>
+</div>
+<div style="display: flex; justify-content: space-between">
+    Newsletters
+    <cape-badge variant="neutral" numeric>128</cape-badge>
+</div>
+<div>Archive</div>
+
+<cape-button id="receive" size="sm" variant="secondary">Receive a message</cape-button>
+<cape-button id="read-all" size="sm" variant="ghost">Mark all as read</cape-button>
+
+<script>
+    const inbox = document.getElementById('inbox');
+    const unread = document.getElementById('inbox-unread');
+
+    document.getElementById('receive').addEventListener('click', () => {
+        unread.textContent = inbox.hidden ? 1 : Number(unread.textContent) + 1;
+        inbox.hidden = false;
+    });
+
+    document.getElementById('read-all').addEventListener('click', () => {
+        document.querySelectorAll('cape-badge').forEach((badge) => {
+            badge.hidden = true;
+        });
+    });
+</script>

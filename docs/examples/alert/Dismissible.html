@@ -1,0 +1,20 @@
+<cape-alert
+    id="notice"
+    title="Planned maintenance on Sunday"
+    description="Exports are unavailable between 02:00 and 03:30. Everything else keeps working."
+    close-label="Dismiss"
+></cape-alert>
+<cape-button id="again" variant="secondary" size="sm" hidden>Show the notice again</cape-button>
+
+<script>
+    const notice = document.getElementById('notice');
+    const again = document.getElementById('again');
+
+    function show(visible) {
+        notice.hidden = !visible;
+        again.hidden = visible;
+    }
+
+    notice.addEventListener('close', () => show(false));
+    again.addEventListener('click', () => show(true));
+</script>

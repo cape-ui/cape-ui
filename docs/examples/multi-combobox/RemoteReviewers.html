@@ -1,0 +1,39 @@
+<div style="max-width: 24rem">
+    <cape-form-field label="Reviewers" description="Your team is listed first; type to search the whole company.">
+        <cape-multi-combobox id="reviewers" placeholder="Choose reviewers" search-placeholder="Search people…" loading-label="Searching people…" all-label="Remove all reviewers"></cape-multi-combobox>
+    </cape-form-field>
+    <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px">
+        <cape-button id="request" variant="primary">Request review</cape-button>
+        <span id="message">Nobody asked yet</span>
+    </div>
+</div>
+
+<script>
+    const staff = [
+        { value: 11, label: 'Amara Lindqvist' },
+        { value: 12, label: 'Bastien Okoro' },
+        { value: 13, label: 'Cleo Varga' },
+        { value: 14, label: 'Dario Mendel' },
+        { value: 15, label: 'Edda Rasmussen' },
+        { value: 16, label: 'Felix Amundsen' },
+        { value: 17, label: 'Ines Kovalenko' },
+        { value: 18, label: 'Jonah Whitlock' },
+        { value: 19, label: 'Mirela Stan' },
+        { value: 20, label: 'Tobias Engel' },
+    ];
+
+    const reviewers = document.getElementById('reviewers');
+
+    reviewers.options = staff.slice(0, 3);
+    reviewers.fetchOptions = async (query) => {
+        await new Promise((resolve) => setTimeout(resolve, 600));
+
+        return staff.filter((person) => person.label.toLowerCase().includes(query.toLowerCase()));
+    };
+
+    document.getElementById('request').addEventListener('click', () => {
+        const count = reviewers.value?.length;
+
+        document.getElementById('message').textContent = count ? `Review requested from ${count} people` : 'Pick at least one reviewer';
+    });
+</script>

@@ -1,0 +1,38 @@
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+    <div>
+        <p>Call Brightwater Dental about the renewal</p>
+        <p id="due">Due today</p>
+    </div>
+    <cape-button id="trigger" variant="outlined" size="sm">Snooze</cape-button>
+</div>
+
+<cape-popover id="popover" width="220" align="end">
+    <div id="choices" style="padding: 4px 0">
+        <cape-menu-item>Later today, 16:00</cape-menu-item>
+        <cape-menu-item>Tomorrow, 09:00</cape-menu-item>
+        <cape-menu-item>Next Monday, 09:00</cape-menu-item>
+    </div>
+</cape-popover>
+
+<script>
+    const trigger = document.getElementById('trigger');
+    const popover = document.getElementById('popover');
+    const choices = [...document.getElementById('choices').children];
+
+    trigger.addEventListener('click', () => {
+        popover.anchor = trigger.querySelector('button');
+        popover.open = !popover.open;
+    });
+
+    choices.forEach((choice) => {
+        const time = choice.textContent;
+
+        choice.addEventListener('click', () => {
+            choices.forEach((other) => {
+                other.checked = other === choice;
+            });
+            document.getElementById('due').textContent = `Snoozed until ${time}`;
+            popover.open = false;
+        });
+    });
+</script>

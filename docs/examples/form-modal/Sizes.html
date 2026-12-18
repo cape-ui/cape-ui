@@ -1,0 +1,44 @@
+<div id="sizes" style="display: flex; flex-wrap: wrap; gap: 24px">
+    <cape-button variant="outlined">Open</cape-button>
+    <cape-button variant="outlined">Open</cape-button>
+    <cape-button variant="outlined">Open</cape-button>
+    <cape-button variant="outlined">Open</cape-button>
+    <cape-button variant="outlined">Open</cape-button>
+</div>
+<div id="variants" style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px">
+    <cape-button variant="outlined">Open</cape-button>
+    <cape-button variant="outlined">Open</cape-button>
+    <cape-button variant="outlined">Open</cape-button>
+</div>
+
+<cape-form-modal id="folder" title="New folder" submit-label="Create" cancel-label="Cancel">
+    <cape-form-field label="Name">
+        <cape-text-field placeholder="Contracts 2027"></cape-text-field>
+    </cape-form-field>
+</cape-form-modal>
+
+<script>
+    const modal = document.getElementById('folder');
+
+    function show(size, variant) {
+        modal.size = size;
+        modal.submitVariant = variant;
+        modal.open = true;
+    }
+
+    ['sm', 'md', 'lg', 'xl', 'full'].forEach((size, at) => {
+        document.getElementById('sizes').children[at].addEventListener('click', () => show(size, 'cta'));
+    });
+
+    ['cta', 'primary', 'danger'].forEach((variant, at) => {
+        document.getElementById('variants').children[at].addEventListener('click', () => show('sm', variant));
+    });
+
+    modal.addEventListener('cancel', () => {
+        modal.open = false;
+    });
+
+    modal.addEventListener('submit', () => {
+        modal.open = false;
+    });
+</script>

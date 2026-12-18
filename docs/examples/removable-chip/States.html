@@ -1,0 +1,14 @@
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+    <cape-removable-chip id="lisbon" remove-label="Remove Lisbon">Lisbon</cape-removable-chip>
+    <cape-removable-chip remove-label="Remove Lisbon" disabled>Lisbon</cape-removable-chip>
+    <span id="removed">Removed 0 times</span>
+</div>
+
+<script>
+    let removed = 0;
+
+    document.getElementById('lisbon').addEventListener('remove', () => {
+        removed += 1;
+        document.getElementById('removed').textContent = `Removed ${removed} times`;
+    });
+</script>

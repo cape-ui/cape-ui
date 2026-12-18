@@ -1,0 +1,58 @@
+<div id="documents"></div>
+<p id="none" hidden>No documents left</p>
+
+<template id="row">
+    <div style="display: flex; align-items: center; gap: 12px">
+        <span data-name style="flex: 1"></span>
+        <cape-badge variant="neutral"><span data-folder></span></cape-badge>
+        <cape-menu align="end">
+            <cape-icon-button slot="trigger" size="sm" variant="quiet" tooltip="false" cape-click="toggle">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="10" r="1.5" /><circle cx="10" cy="10" r="1.5" /><circle cx="16" cy="10" r="1.5" /></svg>
+            </cape-icon-button>
+
+            <cape-menu-item data-duplicate>Duplicate</cape-menu-item>
+            <cape-menu-sub label="Move to">
+                <cape-menu-item data-move="Inbox">Inbox</cape-menu-item>
+                <cape-menu-item data-move="Contracts">Contracts</cape-menu-item>
+                <cape-menu-item data-move="Receipts 2026">Receipts 2026</cape-menu-item>
+            </cape-menu-sub>
+            <cape-menu-separator></cape-menu-separator>
+            <cape-menu-item variant="danger" data-remove>Delete</cape-menu-item>
+        </cape-menu>
+    </div>
+</template>
+
+<script>
+    const documents = document.getElementById('documents');
+
+    function add(name, folder) {
+        const row = document.getElementById('row').content.firstElementChild.cloneNode(true);
+        const badge = row.querySelector('[data-folder]');
+        const sub = row.querySelector('cape-menu-sub');
+        const targets = [...row.querySelectorAll('[data-move]')];
+
+        function move(to) {
+            folder = to;
+            badge.textContent = folder;
+            sub.value = folder;
+            targets.forEach((target) => {
+                target.checked = target.dataset.move === folder;
+            });
+        }
+
+        row.querySelector('[data-name]').textContent = name;
+        row.querySelector('cape-icon-button').label = `Actions for ${name}`;
+        targets.forEach((target) => target.addEventListener('click', () => move(target.dataset.move)));
+        row.querySelector('[data-duplicate]').addEventListener('click', () => add(name.replace('.pdf', ' (copy).pdf'), folder));
+        row.querySelector('[data-remove]').addEventListener('click', () => {
+            row.remove();
+            document.getElementById('none').hidden = documents.children.length > 0;
+        });
+        move(folder);
+        documents.append(row);
+    }
+
+    add('Lease agreement Hafenstrasse.pdf', 'Inbox');
+    add('Insurance policy 2026.pdf', 'Inbox');
+    add('Parking permit.pdf', 'Contracts');
+</script>

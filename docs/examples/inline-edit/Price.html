@@ -1,0 +1,34 @@
+<p>Enamel teapot, 1.2 l, sage</p>
+<p>Article TP-1204 · 38 in stock</p>
+<div style="display: flex; align-items: center; gap: 12px">
+    <span>Shop price</span>
+    <cape-inline-edit id="price" value="49.9" type="decimal" prefix="€" label="Edit shop price">
+        <span slot="display" id="shown">€ 49.90</span>
+    </cape-inline-edit>
+</div>
+
+<script>
+    const cost = 31.4;
+    const price = document.getElementById('price');
+
+    price.addEventListener('save', async (event) => {
+        const next = event.detail;
+
+        price.saving = true;
+        price.error = '';
+        await new Promise((resolve) => setTimeout(resolve, 900));
+
+        if (next === null || next < cost) {
+            price.error = `Not saved: below the purchase cost of € ${cost.toFixed(2)}.`;
+        } else {
+            price.value = next;
+            document.getElementById('shown').textContent = `€ ${next.toFixed(2)}`;
+        }
+
+        price.saving = false;
+    });
+
+    price.addEventListener('cancel', () => {
+        price.error = '';
+    });
+</script>

@@ -1,0 +1,40 @@
+<div id="tasks">
+    <div style="display: flex; align-items: center; gap: 12px">
+        <span style="flex: 1">Photograph the spring collection</span>
+        <span>
+            <cape-person-chip name="Emre Aydin"></cape-person-chip>
+            <cape-person-chip name="Lucía Paredes"></cape-person-chip>
+        </span>
+        <cape-button size="xs" variant="secondary">Take over</cape-button>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+        <span style="flex: 1">Check the returns of week 11</span>
+        <span>
+            <cape-person-chip name="Kofi Mensah"></cape-person-chip>
+        </span>
+        <cape-button size="xs" variant="secondary">Take over</cape-button>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+        <span style="flex: 1">Write the care instructions for wool</span>
+        <span>
+            <small>Nobody yet</small>
+        </span>
+        <cape-button size="xs" variant="secondary">Take over</cape-button>
+    </div>
+</div>
+
+<script>
+    const me = 'Tove Sandvik';
+
+    document.querySelectorAll('#tasks cape-button').forEach((button) => {
+        button.addEventListener('click', () => {
+            const people = button.previousElementSibling;
+            const chip = document.createElement('cape-person-chip');
+
+            chip.name = me;
+            people.querySelector('small')?.remove();
+            people.append(chip);
+            button.disabled = true;
+        });
+    });
+</script>

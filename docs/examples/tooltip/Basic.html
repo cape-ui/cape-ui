@@ -1,0 +1,12 @@
+<cape-tooltip id="status" text="Last synchronised 2 minutes ago">
+    <cape-badge variant="success">In sync</cape-badge>
+</cape-tooltip>
+<cape-tooltip text="Fetches new orders from all three shops">
+    <cape-button id="sync" variant="secondary">Sync now</cape-button>
+</cape-tooltip>
+
+<script>
+    document.getElementById('sync').addEventListener('click', () => {
+        document.getElementById('status').text = 'Last synchronised just now';
+    });
+</script>

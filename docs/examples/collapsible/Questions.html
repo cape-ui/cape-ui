@@ -1,0 +1,19 @@
+<div id="questions" style="display: grid; gap: 12px">
+    <cape-collapsible label="Can I cancel at any time?" open>Yes. The subscription runs until the end of the month you paid for and does not renew after that.</cape-collapsible>
+    <cape-collapsible label="What happens when I add a seat mid-month?">The new seat is charged for the remaining days only. From the next invoice on it costs the full price.</cape-collapsible>
+    <cape-collapsible label="Can I take my data with me?">Every list exports to CSV, and a full archive of the workspace can be requested under Settings.</cape-collapsible>
+</div>
+
+<script>
+    const questions = [...document.querySelectorAll('#questions cape-collapsible')];
+
+    questions.forEach((question) => {
+        question.addEventListener('update:open', (event) => {
+            if (event.detail) {
+                questions.filter((other) => other !== question).forEach((other) => {
+                    other.open = false;
+                });
+            }
+        });
+    });
+</script>

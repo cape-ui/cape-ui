@@ -1,0 +1,89 @@
+<cape-app-shell id="back-office">
+    <div slot="header" style="display: flex; align-items: center; gap: 12px">
+        <span style="font-weight: 600">Marrowby Freight</span>
+        <cape-badge variant="neutral">Depot Halden</cape-badge>
+        <span style="margin-left: auto; display: flex; align-items: center; gap: 8px">
+            <span>Ines Varga</span>
+            <cape-avatar name="Ines Varga" size="sm"></cape-avatar>
+        </span>
+    </div>
+
+    <cape-nav-tree id="dispatch" slot="sidebar" label="Back office" current="#/on-the-road"></cape-nav-tree>
+
+    <cape-breadcrumbs id="trail"></cape-breadcrumbs>
+    <h4 id="heading"></h4>
+    <div id="shipments"></div>
+
+    <cape-page-footer slot="footer">
+        Marrowby Freight back office
+        <span slot="end">Release 8.3</span>
+    </cape-page-footer>
+</cape-app-shell>
+
+<script>
+    const shipments = [
+        { number: 'MF-20418', to: 'Brightwater Ceramics', pallets: 4, state: 'loading' },
+        { number: 'MF-20419', to: 'Osk & Thistle Furniture', pallets: 11, state: 'loading' },
+        { number: 'MF-20420', to: 'Calloway Seed Company', pallets: 2, state: 'on-the-road' },
+        { number: 'MF-20421', to: 'Pendrell Instruments', pallets: 1, state: 'on-the-road' },
+        { number: 'MF-20422', to: 'Harrowgate Paper Mill', pallets: 18, state: 'on-the-road' },
+        { number: 'MF-20423', to: 'Lumen & Wren Lighting', pallets: 6, state: 'delivered' },
+    ];
+
+    const count = (state) => String(shipments.filter((shipment) => shipment.state === state).length);
+
+    const groups = [
+        {
+            label: 'Dispatch',
+            items: [
+                { label: 'Loading', href: '#/loading', badge: count('loading') },
+                { label: 'On the road', href: '#/on-the-road', badge: count('on-the-road') },
+                { label: 'Delivered', href: '#/delivered' },
+            ],
+        },
+        {
+            label: 'Depot',
+            items: [
+                { label: 'Drivers', href: '#/drivers' },
+                { label: 'Vehicles', href: '#/vehicles' },
+            ],
+        },
+    ];
+
+    const nav = document.getElementById('dispatch');
+
+    function show(href) {
+        const group = groups.find((entry) => entry.items.some((item) => item.href === href));
+        const page = group.items.find((item) => item.href === href);
+        const rows = shipments.filter((shipment) => `#/${shipment.state}` === href);
+        const list = document.getElementById('shipments');
+
+        nav.current = href;
+        document.getElementById('trail').items = [{ label: group.label }, { label: page.label }];
+        document.getElementById('heading').textContent = page.label;
+        list.replaceChildren(
+            ...rows.map((shipment) => {
+                const row = document.createElement('p');
+
+                row.textContent = `${shipment.number}  ${shipment.to}  ${shipment.pallets} ${shipment.pallets === 1 ? 'pallet' : 'pallets'}`;
+
+                return row;
+            }),
+        );
+
+        if (rows.length === 0) {
+            list.textContent = `Nothing to show under ${page.label.toLowerCase()} yet.`;
+        }
+    }
+
+    nav.groups = groups;
+    nav.addEventListener('navigate', (event) => {
+        const [item, click] = event.detail;
+
+        click.preventDefault();
+        document.getElementById('back-office').navigationOpen = false;
+        show(item.href);
+    });
+
+    show('#/on-the-road');
+</script>

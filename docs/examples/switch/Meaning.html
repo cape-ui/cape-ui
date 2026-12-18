@@ -1,0 +1,25 @@
+<cape-form-field variant="label" label="Maintenance mode" description="Visitors see a notice instead of the shop.">
+    <div style="display: flex; align-items: center; gap: 12px">
+        <cape-switch id="maintenance" variant="danger"></cape-switch>
+        <span id="maintenance-state">Off</span>
+    </div>
+</cape-form-field>
+<cape-form-field variant="label" label="Accepting orders" description="Switch off while you are away.">
+    <div style="display: flex; align-items: center; gap: 12px">
+        <cape-switch id="open" value="true" variant="success"></cape-switch>
+        <span id="open-state">Orders come in</span>
+    </div>
+</cape-form-field>
+
+<script>
+    const maintenance = document.getElementById('maintenance');
+    const open = document.getElementById('open');
+
+    maintenance.addEventListener('change', () => {
+        document.getElementById('maintenance-state').textContent = maintenance.value ? 'The shop is closed to visitors' : 'Off';
+    });
+
+    open.addEventListener('change', () => {
+        document.getElementById('open-state').textContent = open.value ? 'Orders come in' : 'Paused';
+    });
+</script>

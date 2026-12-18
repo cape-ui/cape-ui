@@ -1,0 +1,35 @@
+<cape-radio-group id="period" value="yearly" orientation="horizontal" aria-label="Billing period">
+    <label style="display: flex; align-items: center; gap: 10px">
+        <cape-radio value="monthly"></cape-radio>
+        <span>Monthly</span>
+    </label>
+    <label style="display: flex; align-items: center; gap: 10px">
+        <cape-radio value="yearly"></cape-radio>
+        <span>Yearly</span>
+    </label>
+    <label style="display: flex; align-items: center; gap: 10px">
+        <cape-radio value="biennial"></cape-radio>
+        <span>Every two years</span>
+    </label>
+</cape-radio-group>
+<div style="margin-top: 16px">
+    <strong>€ <span id="price">66</span></strong>
+    per month for 6 seats. <span id="note">Billed once a year, two months free.</span>
+</div>
+
+<script>
+    const SEATS = 6;
+    const periods = {
+        monthly: { perSeat: 14, note: 'Billed every month, cancel any time.' },
+        yearly: { perSeat: 11, note: 'Billed once a year, two months free.' },
+        biennial: { perSeat: 9, note: 'Billed every 24 months, the lowest price.' },
+    };
+    const period = document.getElementById('period');
+
+    period.addEventListener('change', () => {
+        const chosen = periods[period.value];
+
+        document.getElementById('price').textContent = chosen.perSeat * SEATS;
+        document.getElementById('note').textContent = chosen.note;
+    });
+</script>

@@ -1,0 +1,43 @@
+<div id="steps" style="display: grid; gap: 12px; max-width: 24rem">
+    <div style="display: flex; justify-content: space-between">
+        <span>Getting started</span>
+        <span><span id="done">2</span> of 5</span>
+    </div>
+    <cape-progress id="progress" value="2" max="5" variant="primary" aria-label="Getting started"></cape-progress>
+    <label style="display: flex; align-items: center; gap: 8px">
+        <cape-checkbox value="true" round></cape-checkbox>
+        <span style="text-decoration: line-through">Add your shop logo</span>
+    </label>
+    <label style="display: flex; align-items: center; gap: 8px">
+        <cape-checkbox value="true" round></cape-checkbox>
+        <span style="text-decoration: line-through">Create the first product</span>
+    </label>
+    <label style="display: flex; align-items: center; gap: 8px">
+        <cape-checkbox round></cape-checkbox>
+        <span>Set the shipping rates</span>
+    </label>
+    <label style="display: flex; align-items: center; gap: 8px">
+        <cape-checkbox round></cape-checkbox>
+        <span>Connect a payment provider</span>
+    </label>
+    <label style="display: flex; align-items: center; gap: 8px">
+        <cape-checkbox round></cape-checkbox>
+        <span>Place a test order</span>
+    </label>
+</div>
+
+<script>
+    const progress = document.getElementById('progress');
+    const steps = [...document.querySelectorAll('#steps cape-checkbox')];
+
+    steps.forEach((step) => {
+        step.addEventListener('change', () => {
+            const done = steps.filter((other) => other.value).length;
+
+            step.nextElementSibling.style.textDecoration = step.value ? 'line-through' : '';
+            progress.value = done;
+            progress.variant = done === steps.length ? 'success' : 'primary';
+            document.getElementById('done').textContent = done;
+        });
+    });
+</script>

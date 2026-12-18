@@ -1,0 +1,23 @@
+<form style="display: flex; align-items: center; gap: 8px; max-width: 448px">
+    <cape-text-field value="Juniper Street Clinic"></cape-text-field>
+    <cape-button variant="cta" type="submit">Save</cape-button>
+</form>
+
+<cape-toast-host></cape-toast-host>
+
+<script>
+    const form = document.querySelector('form');
+    const field = form.querySelector('cape-text-field');
+    const button = form.querySelector('cape-button');
+
+    field.addEventListener('input', () => {
+        button.disabled = !field.value.trim();
+    });
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        button.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        button.loading = false;
+        Cape.toast.success(`"${field.value}" is now the name on all invoices.`, 'Practice name saved');
+    });
+</script>

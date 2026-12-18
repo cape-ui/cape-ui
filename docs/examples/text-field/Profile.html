@@ -1,0 +1,24 @@
+<form id="profile">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+        <cape-form-field label="Full name"><cape-text-field id="name" value="Anselm Corrigan" autocomplete="name"></cape-text-field></cape-form-field>
+        <cape-form-field label="Email"><cape-text-field value="anselm@larkspur-studio.example" type="email" autocomplete="email"></cape-text-field></cape-form-field>
+        <cape-form-field label="Phone" hint="Optional"><cape-text-field type="tel" placeholder="+44 20 5550 0188"></cape-text-field></cape-form-field>
+        <cape-form-field label="Website"><cape-text-field value="https://larkspur-studio.example" type="url"></cape-text-field></cape-form-field>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+        <cape-button id="save" type="submit" variant="primary">Save profile</cape-button>
+        <span id="status"></span>
+    </div>
+</form>
+
+<script>
+    const save = document.getElementById('save');
+
+    document.getElementById('profile').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        save.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 900));
+        save.loading = false;
+        document.getElementById('status').textContent = `Saved for ${document.getElementById('name').value}`;
+    });
+</script>

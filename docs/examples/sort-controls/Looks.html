@@ -1,0 +1,18 @@
+<div id="looks" style="display: flex; flex-wrap: wrap; gap: 40px">
+    <cape-sort-button field="wins" label="Races won" sort="" dir="desc"></cape-sort-button>
+    <cape-sort-button field="wins" label="Races won" short="W" sort="" dir="desc"></cape-sort-button>
+    <cape-sort-button field="wins" label="Races won" sort="wins" dir="desc"></cape-sort-button>
+    <cape-sort-button field="wins" label="Races won" sort="wins" dir="asc"></cape-sort-button>
+</div>
+
+<script>
+    const buttons = [...document.getElementById('looks').children];
+
+    buttons.forEach((button) => {
+        button.addEventListener('sort', () => {
+            buttons.slice(0, 2).forEach((unsorted) => {
+                unsorted.dir = unsorted.dir === 'desc' ? 'asc' : 'desc';
+            });
+        });
+    });
+</script>

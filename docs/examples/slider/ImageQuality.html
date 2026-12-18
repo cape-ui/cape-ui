@@ -1,0 +1,22 @@
+<div>Export quality</div>
+<cape-slider id="quality" value="web" aria-label="Export quality"></cape-slider>
+<div><span id="size">1.1 MB</span> per photo. <span id="use">Sharp on screens, loads fast.</span></div>
+
+<script>
+    const stops = [
+        { value: 'draft', label: 'Draft', size: '0.4 MB', use: 'Good for a quick look by email.' },
+        { value: 'web', label: 'Web', size: '1.1 MB', use: 'Sharp on screens, loads fast.' },
+        { value: 'print', label: 'Print', size: '6.8 MB', use: 'For prints up to A3.' },
+        { value: 'original', label: 'Original', size: '24 MB', use: 'Untouched, as it left the camera.' },
+    ];
+    const quality = document.getElementById('quality');
+
+    quality.options = stops;
+
+    quality.addEventListener('input', () => {
+        const chosen = stops.find((stop) => stop.value === quality.value);
+
+        document.getElementById('size').textContent = chosen.size;
+        document.getElementById('use').textContent = chosen.use;
+    });
+</script>

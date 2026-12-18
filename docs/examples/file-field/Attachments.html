@@ -1,0 +1,33 @@
+<div style="max-width: 448px">
+    <cape-file-field multiple accept="image/*,.pdf" label="Add photos of the damage and the receipt" hint="Images or PDF, as many as you need"></cape-file-field>
+    <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px">
+        <cape-button variant="primary" disabled>Attach to claim</cape-button>
+        <span id="result">Nothing chosen yet</span>
+    </div>
+</div>
+
+<script>
+    const field = document.querySelector('cape-file-field');
+    const button = document.querySelector('cape-button');
+    const result = document.getElementById('result');
+
+    function chosen() {
+        return field.value ? Array.from(field.value) : [];
+    }
+
+    field.addEventListener('change', () => {
+        const list = chosen();
+        const megabytes = (list.reduce((sum, file) => sum + file.size, 0) / 1048576).toFixed(1);
+
+        button.disabled = !list.length;
+        result.textContent = list.length ? `${list.length} chosen, ${megabytes} MB in total` : 'Nothing chosen yet';
+    });
+    button.addEventListener('click', async () => {
+        const list = chosen();
+
+        button.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 1400));
+        button.loading = false;
+        result.textContent = `${list.length} ${list.length === 1 ? 'file' : 'files'} attached to claim CL-3077`;
+    });
+</script>

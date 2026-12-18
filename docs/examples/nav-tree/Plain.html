@@ -1,0 +1,15 @@
+<cape-nav-tree id="tree" current="#/suppliers" groups='[
+    { "label": "Kitchen", "items": [{ "label": "Recipes", "href": "#/recipes" }, { "label": "Suppliers", "href": "#/suppliers" }, { "label": "Stock", "href": "#/stock" }] },
+    { "label": "Front of house", "items": [{ "label": "Reservations", "href": "#/reservations" }, { "label": "Menu cards", "href": "#/menu-cards" }] }
+]'></cape-nav-tree>
+
+<script>
+    const tree = document.getElementById('tree');
+
+    tree.addEventListener('navigate', (event) => {
+        const [item, click] = event.detail;
+
+        click.preventDefault();
+        tree.current = item.href;
+    });
+</script>

@@ -1,0 +1,28 @@
+/* What an application writes of its own beside the package: plain rules on the class hooks. */
+.cape-button[data-variant='cta'] {
+    letter-spacing: 3px;
+}
+
+.cape-badge {
+    padding-inline: 33px;
+}
+
+.cape-combobox__option[data-state='selected'] {
+    font-weight: 800;
+}
+
+.cape-modal__panel {
+    box-shadow: none;
+}
+
+.cape-gallery-inline-arrow {
+    background-color: rgb(9 9 9);
+}
+
+.cape-shimmer-text__band {
+    animation-duration: 7s;
+}
+
+.cape-sheet[data-side='right'] {
+    transition-duration: 3s;
+}

@@ -1,0 +1,52 @@
+<div style="display: flex; align-items: center; gap: 12px">
+    <span>Lighthouse relaunch</span>
+    <cape-badge id="badge" variant="success"><span id="state">Active</span></cape-badge>
+    <cape-button id="start" variant="outlined" size="sm">Archive project</cape-button>
+    <cape-button id="restore" variant="ghost" size="sm" hidden>Restore</cape-button>
+</div>
+
+<cape-form-modal id="archive" title="Archive project" size="sm" submit-label="Archive" submit-variant="danger" cancel-label="Keep active" submit-disabled>
+    <p>All 38 open tasks are closed and the six members lose write access.</p>
+    <cape-form-field label='Type "Lighthouse relaunch" to confirm'>
+        <cape-text-field id="typed" placeholder="Lighthouse relaunch"></cape-text-field>
+    </cape-form-field>
+</cape-form-modal>
+
+<script>
+    const project = 'Lighthouse relaunch';
+    const modal = document.getElementById('archive');
+    const typed = document.getElementById('typed');
+    const start = document.getElementById('start');
+    const restore = document.getElementById('restore');
+
+    function show(archived) {
+        document.getElementById('badge').variant = archived ? 'neutral' : 'success';
+        document.getElementById('state').textContent = archived ? 'Archived' : 'Active';
+        start.hidden = archived;
+        restore.hidden = !archived;
+    }
+
+    start.addEventListener('click', () => {
+        typed.value = '';
+        modal.submitDisabled = true;
+        modal.open = true;
+    });
+
+    typed.addEventListener('input', () => {
+        modal.submitDisabled = typed.value !== project;
+    });
+
+    modal.addEventListener('cancel', () => {
+        modal.open = false;
+    });
+
+    modal.addEventListener('submit', async () => {
+        modal.busy = true;
+        await new Promise((resolve) => setTimeout(resolve, 900));
+        show(true);
+        modal.busy = false;
+        modal.open = false;
+    });
+
+    restore.addEventListener('click', () => show(false));
+</script>

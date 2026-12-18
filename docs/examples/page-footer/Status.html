@@ -1,0 +1,24 @@
+<cape-page-footer>
+    <cape-badge id="state" variant="success"><span id="state-label">Up to date</span></cape-badge>
+    <span>Stock of the Quillon Street shop, last synced at <span id="synced-at">08:15</span></span>
+    <span slot="end">Tillbook 5.2</span>
+    <cape-button slot="end" id="sync" variant="ghost" size="sm">Sync now</cape-button>
+</cape-page-footer>
+
+<script>
+    const state = document.getElementById('state');
+    const sync = document.getElementById('sync');
+
+    function show(syncing) {
+        state.variant = syncing ? 'warning' : 'success';
+        document.getElementById('state-label').textContent = syncing ? 'Syncing' : 'Up to date';
+        sync.loading = syncing;
+    }
+
+    sync.addEventListener('click', async () => {
+        show(true);
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        document.getElementById('synced-at').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        show(false);
+    });
+</script>

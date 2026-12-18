@@ -1,0 +1,24 @@
+<div style="max-width: 448px">
+    <cape-file-field accept="application/pdf" label="Click to add the supplier invoice or drop it here" hint="PDF, one file, up to 10 MB"></cape-file-field>
+    <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px">
+        <cape-button variant="primary" disabled>Send to accounting</cape-button>
+        <span id="result">No invoice chosen yet</span>
+    </div>
+</div>
+
+<script>
+    const field = document.querySelector('cape-file-field');
+    const button = document.querySelector('cape-button');
+    const result = document.getElementById('result');
+
+    field.addEventListener('change', () => {
+        button.disabled = !field.value;
+        result.textContent = field.value ? '' : 'No invoice chosen yet';
+    });
+    button.addEventListener('click', async () => {
+        button.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        button.loading = false;
+        result.textContent = `${field.value.name} is with accounting`;
+    });
+</script>

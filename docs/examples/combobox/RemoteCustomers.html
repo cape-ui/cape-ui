@@ -1,0 +1,48 @@
+<div style="max-width: 20rem">
+    <cape-form-field label="Invoice to" description="Type to search all customers.">
+        <cape-combobox
+            id="customer"
+            fetch-delay="250"
+            placeholder="Choose a customer"
+            search-placeholder="Search customers…"
+            loading-label="Searching customers…"
+            empty-label="No customer with that name"
+            all-label="No customer"
+        ></cape-combobox>
+    </cape-form-field>
+    <p><span id="chosen">No customer chosen</span> · <span id="requests">0</span> requests sent</p>
+</div>
+
+<script>
+    const database = [
+        { value: 1041, label: 'Alder & Finch Interiors' },
+        { value: 1042, label: 'Brightwater Studio' },
+        { value: 1057, label: 'Calder Outfitters' },
+        { value: 1063, label: 'Fennick & Lowe' },
+        { value: 1078, label: 'Harlow Print Works' },
+        { value: 1080, label: 'Juniper Lane Florists' },
+        { value: 1094, label: 'Marrow Street Coffee' },
+        { value: 1102, label: 'Northgate Bakery' },
+        { value: 1115, label: 'Pellham Cycles' },
+        { value: 1127, label: 'Quillon Books' },
+        { value: 1133, label: 'Saltmarsh Ceramics' },
+        { value: 1140, label: 'Tidewell Logistics' },
+    ];
+
+    const customer = document.getElementById('customer');
+
+    let requests = 0;
+
+    customer.options = database.slice(1, 4);
+    customer.fetchOptions = async (query) => {
+        requests += 1;
+        document.getElementById('requests').textContent = requests;
+        await new Promise((resolve) => setTimeout(resolve, 700));
+
+        return database.filter((entry) => entry.label.toLowerCase().includes(query.toLowerCase()));
+    };
+
+    customer.addEventListener('change', () => {
+        document.getElementById('chosen').textContent = customer.value ? `Customer no. ${customer.value}` : 'No customer chosen';
+    });
+</script>

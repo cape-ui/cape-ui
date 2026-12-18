@@ -1,0 +1,32 @@
+<cape-button id="show" variant="secondary">What's new</cape-button>
+
+<cape-modal id="news" title="What's new in Studio Planner" size="sm">
+    <ul>
+        <li style="display: flex; gap: 12px">
+            <span>4.2</span>
+            <span>Recurring bookings can now skip public holidays.</span>
+        </li>
+        <li style="display: flex; gap: 12px">
+            <span>4.1</span>
+            <span>Room plans export to PDF with one page per floor.</span>
+        </li>
+        <li style="display: flex; gap: 12px">
+            <span>4.0</span>
+            <span>New calendar with a week view for every instructor.</span>
+        </li>
+    </ul>
+
+    <cape-button slot="footer" id="got-it" variant="primary" size="sm">Got it</cape-button>
+</cape-modal>
+
+<script>
+    const news = document.getElementById('news');
+
+    document.getElementById('show').addEventListener('click', () => {
+        news.open = true;
+    });
+
+    document.getElementById('got-it').addEventListener('click', () => {
+        news.open = false;
+    });
+</script>

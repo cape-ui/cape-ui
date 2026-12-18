@@ -1,0 +1,30 @@
+<p>Project</p>
+<cape-inline-edit id="project" value="Autumn campaign" parts='[{"key":"","width":"w-64"}]' size="lg" label="Rename project"></cape-inline-edit>
+<p>12 tasks · led by Amara Lindqvist · due in October</p>
+
+<script>
+    const taken = ['atlas', 'harbour relaunch', 'spring catalogue'];
+    const project = document.getElementById('project');
+
+    project.addEventListener('save', async (event) => {
+        const next = event.detail;
+
+        project.saving = true;
+        project.error = '';
+        await new Promise((resolve) => setTimeout(resolve, 800));
+
+        if (next === null) {
+            project.error = 'A project needs a name.';
+        } else if (taken.includes(next.toLowerCase())) {
+            project.error = `There already is a project called “${next}”.`;
+        } else {
+            project.value = next;
+        }
+
+        project.saving = false;
+    });
+
+    project.addEventListener('cancel', () => {
+        project.error = '';
+    });
+</script>

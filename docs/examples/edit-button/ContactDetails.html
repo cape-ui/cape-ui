@@ -1,0 +1,63 @@
+<dl>
+    <div class="group/edit" style="display: flex; align-items: center; gap: 12px; height: 44px">
+        <dt style="width: 80px">Email</dt>
+        <dd style="display: flex; align-items: center; gap: 6px">
+            <span>ilse.marchetti@northquay.example</span>
+            <cape-edit-button label="Edit email" size="md"></cape-edit-button>
+            <cape-text-field size="sm" aria-label="Email" hidden></cape-text-field>
+        </dd>
+    </div>
+    <div class="group/edit" style="display: flex; align-items: center; gap: 12px; height: 44px">
+        <dt style="width: 80px">Phone</dt>
+        <dd style="display: flex; align-items: center; gap: 6px">
+            <span>+43 660 555 0142</span>
+            <cape-edit-button label="Edit phone" size="md"></cape-edit-button>
+            <cape-text-field size="sm" aria-label="Phone" hidden></cape-text-field>
+        </dd>
+    </div>
+    <div class="group/edit" style="display: flex; align-items: center; gap: 12px; height: 44px">
+        <dt style="width: 80px">Office</dt>
+        <dd style="display: flex; align-items: center; gap: 6px">
+            <span>Pier 7, second floor</span>
+            <cape-edit-button label="Edit office" size="md"></cape-edit-button>
+            <cape-text-field size="sm" aria-label="Office" hidden></cape-text-field>
+        </dd>
+    </div>
+</dl>
+
+<script>
+    document.querySelectorAll('dd').forEach((row) => {
+        const text = row.querySelector('span');
+        const button = row.querySelector('cape-edit-button');
+        const field = row.querySelector('cape-text-field');
+
+        function edit(editing) {
+            text.hidden = editing;
+            button.hidden = editing;
+            field.hidden = !editing;
+        }
+
+        function save() {
+            if (!field.hidden) {
+                text.textContent = field.value.trim() || text.textContent;
+                edit(false);
+            }
+        }
+
+        button.addEventListener('click', () => {
+            field.value = text.textContent;
+            edit(true);
+            setTimeout(() => field.querySelector('input').select());
+        });
+        field.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                save();
+            }
+
+            if (event.key === 'Escape') {
+                edit(false);
+            }
+        });
+        field.addEventListener('focusout', save);
+    });
+</script>

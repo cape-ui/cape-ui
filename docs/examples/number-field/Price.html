@@ -1,0 +1,26 @@
+<div style="display: flex; align-items: end; gap: 16px">
+    <cape-form-field label="Net price">
+        <cape-number-field id="net" value="64.5" prefix="€" min="0" step="0.5"></cape-number-field>
+    </cape-form-field>
+    <cape-form-field label="Discount">
+        <cape-number-field id="discount" value="5" suffix="%" min="0" max="100"></cape-number-field>
+    </cape-form-field>
+    <cape-form-field label="VAT">
+        <cape-number-field id="vat" value="20" suffix="%" min="0" max="30"></cape-number-field>
+    </cape-form-field>
+    <div>Customer pays <span id="gross">€73.53</span></div>
+</div>
+
+<script>
+    const net = document.getElementById('net');
+    const discount = document.getElementById('discount');
+    const vat = document.getElementById('vat');
+
+    function show() {
+        const value = (Number(net.value) || 0) * (1 - (Number(discount.value) || 0) / 100) * (1 + (Number(vat.value) || 0) / 100);
+
+        document.getElementById('gross').textContent = value.toLocaleString('en-GB', { style: 'currency', currency: 'EUR' });
+    }
+
+    [net, discount, vat].forEach((field) => field.addEventListener('change', show));
+</script>

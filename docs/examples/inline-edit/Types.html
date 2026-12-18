@@ -1,0 +1,23 @@
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px">
+    <cape-inline-edit data-saves="text" data-shows="text" value="Harbour office" type="text" label="Edit, text"></cape-inline-edit>
+    <cape-inline-edit data-saves="decimal" data-shows="decimal" value="12.5" type="decimal" label="Edit, decimal"></cape-inline-edit>
+    <cape-inline-edit data-saves="integer" data-shows="integer" value="3" type="integer" label="Edit, integer"></cape-inline-edit>
+    <cape-inline-edit data-saves="textarea" data-shows="textarea" value="Ring twice.
+The bell is quiet." type="textarea" label="Edit, textarea"></cape-inline-edit>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px">
+    <cape-inline-edit data-saves="text" data-shows="text" value="Harbour office" size="sm" label="Edit, small"></cape-inline-edit>
+    <cape-inline-edit data-saves="text" data-shows="text" value="Harbour office" size="lg" label="Edit, large"></cape-inline-edit>
+    <cape-inline-edit data-saves="text" empty-label="No name yet" label="Add a name"></cape-inline-edit>
+    <cape-inline-edit data-saves="decimal" data-shows="decimal" value="12.5" type="decimal" prefix="€" suffix="per day" label="Edit the rate"></cape-inline-edit>
+</div>
+
+<script>
+    document.querySelectorAll('cape-inline-edit').forEach((edit) => {
+        edit.addEventListener('save', (event) => {
+            document.querySelectorAll(`[data-shows="${edit.dataset.saves}"]`).forEach((shown) => {
+                shown.value = event.detail;
+            });
+        });
+    });
+</script>

@@ -1,0 +1,16 @@
+<cape-breadcrumbs id="trail" items='[
+    { "label": "Customers", "href": "#/customers" },
+    { "label": "Wholesale" },
+    { "label": "Aldermoor Tea Merchants", "href": "#/customers/aldermoor" },
+    { "label": "Order 60214" }
+]'></cape-breadcrumbs>
+<p id="chosen">Entries with an href are links; “Wholesale” has none and the last entry is the page itself.</p>
+
+<script>
+    document.getElementById('trail').addEventListener('navigate', (event) => {
+        const [item, click] = event.detail;
+
+        click.preventDefault();
+        document.getElementById('chosen').textContent = `Would open “${item.label}”.`;
+    });
+</script>

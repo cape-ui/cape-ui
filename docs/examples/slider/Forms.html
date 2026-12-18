@@ -1,0 +1,11 @@
+<cape-slider id="volume" value="40" min="0" max="100" step="5" aria-label="Volume"></cape-slider>
+<cape-slider value="medium" options='[{"value":"light","label":"Light"},{"value":"medium","label":"Medium"},{"value":"dark","label":"Dark"}]' aria-label="Roast"></cape-slider>
+<cape-slider id="locked" value="40" disabled aria-label="Volume, locked"></cape-slider>
+
+<script>
+    const volume = document.getElementById('volume');
+
+    volume.addEventListener('input', () => {
+        document.getElementById('locked').value = volume.value;
+    });
+</script>

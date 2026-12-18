@@ -1,0 +1,58 @@
+<label style="display: flex; align-items: center; gap: 12px">
+    <cape-checkbox id="all" indeterminate></cape-checkbox>
+    <span id="count">2 of 4 shipments selected</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px">
+    <cape-checkbox name="shipment" value="true"></cape-checkbox>
+    <span>SH-5521</span>
+    <span>Ravensholt Books, Aarhus</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px">
+    <cape-checkbox name="shipment"></cape-checkbox>
+    <span>SH-5522</span>
+    <span>Pellinor Ceramics, Porto</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px">
+    <cape-checkbox name="shipment" value="true"></cape-checkbox>
+    <span>SH-5523</span>
+    <span>Quince & Rye, Ghent</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px">
+    <cape-checkbox name="shipment"></cape-checkbox>
+    <span>SH-5524</span>
+    <span>Tallis Outfitters, Bergen</span>
+</label>
+<div style="display: flex; align-items: center; gap: 12px">
+    <cape-button id="print" variant="primary">Print labels</cape-button>
+    <span id="printed"></span>
+</div>
+
+<script>
+    const all = document.getElementById('all');
+    const print = document.getElementById('print');
+    const shipments = [...document.querySelectorAll('cape-checkbox[name="shipment"]')];
+
+    const count = () => shipments.filter((shipment) => shipment.value).length;
+
+    function show() {
+        all.value = count() === shipments.length;
+        all.indeterminate = count() > 0 && !all.value;
+        print.disabled = count() === 0;
+        document.getElementById('count').textContent = `${count()} of ${shipments.length} shipments selected`;
+    }
+
+    all.addEventListener('change', () => {
+        const picked = all.value;
+
+        shipments.forEach((shipment) => {
+            shipment.value = picked;
+        });
+        show();
+    });
+
+    shipments.forEach((shipment) => shipment.addEventListener('change', show));
+
+    print.addEventListener('click', () => {
+        document.getElementById('printed').textContent = `${count()} labels sent to the printer`;
+    });
+</script>

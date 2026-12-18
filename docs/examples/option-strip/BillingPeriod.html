@@ -1,0 +1,24 @@
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+    <cape-option-strip aria-label="Billing period">
+        <option value="monthly">Monthly</option>
+        <option value="yearly" selected>Yearly</option>
+        <option value="biennial">Two years</option>
+    </cape-option-strip>
+    <p><span id="amount">€ 15.00</span> per month</p>
+    <p id="note">Billed as € 180.00 a year. You save € 48.00.</p>
+</div>
+
+<script>
+    const prices = {
+        monthly: { amount: '€ 19.00', note: 'Billed every month, cancel any time.' },
+        yearly: { amount: '€ 15.00', note: 'Billed as € 180.00 a year. You save € 48.00.' },
+        biennial: { amount: '€ 12.50', note: 'Billed as € 300.00 every two years. You save € 156.00.' },
+    };
+
+    document.querySelector('cape-option-strip').addEventListener('update:modelValue', (event) => {
+        const price = prices[event.detail];
+
+        document.getElementById('amount').textContent = price.amount;
+        document.getElementById('note').textContent = price.note;
+    });
+</script>

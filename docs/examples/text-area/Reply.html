@@ -1,0 +1,36 @@
+<div id="replies">
+    <div>
+        <div>Ottilie Brandt</div>
+        <div>The second proof still has the old opening hours on page 3.</div>
+    </div>
+</div>
+<cape-text-area id="draft" rows="1" autoresize max-rows="6" placeholder="Write a reply, it grows as you type" aria-label="Reply"></cape-text-area>
+<cape-button id="send" variant="primary" size="sm" disabled>Reply</cape-button>
+
+<script>
+    const draft = document.getElementById('draft');
+    const send = document.getElementById('send');
+
+    draft.addEventListener('input', () => {
+        send.disabled = !draft.value.trim();
+    });
+
+    send.addEventListener('click', async () => {
+        send.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 700));
+
+        const reply = document.createElement('div');
+        const author = document.createElement('div');
+        const text = document.createElement('div');
+
+        author.textContent = 'You';
+        text.textContent = draft.value.trim();
+        text.style.whiteSpace = 'pre-line';
+        reply.append(author, text);
+        document.getElementById('replies').append(reply);
+
+        draft.value = '';
+        send.loading = false;
+        send.disabled = true;
+    });
+</script>

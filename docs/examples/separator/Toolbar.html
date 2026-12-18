@@ -1,0 +1,20 @@
+<div id="toolbar" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+    <cape-button variant="ghost" size="sm" data-done="Undone">Undo</cape-button>
+    <cape-button variant="ghost" size="sm" data-done="Redone">Redo</cape-button>
+    <cape-separator orientation="vertical"></cape-separator>
+    <cape-button variant="ghost" size="sm" data-done="Duplicated">Duplicate</cape-button>
+    <cape-button variant="ghost" size="sm" data-done="Moved to the archive">Archive</cape-button>
+    <cape-separator orientation="vertical"></cape-separator>
+    <cape-button variant="ghost" size="sm" data-done="Shared with the team">Share</cape-button>
+</div>
+<div id="last">Nothing done yet</div>
+
+<script>
+    document.getElementById('toolbar').addEventListener('click', (event) => {
+        const button = event.target.closest('[data-done]');
+
+        if (button) {
+            document.getElementById('last').textContent = button.dataset.done;
+        }
+    });
+</script>

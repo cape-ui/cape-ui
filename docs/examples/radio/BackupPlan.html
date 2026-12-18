@@ -1,0 +1,54 @@
+<div id="plans" role="radiogroup" aria-label="Backup plan" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px">
+    <label style="display: flex; align-items: flex-start; gap: 12px">
+        <cape-radio model-value="daily" value="daily" name="backup-plan"></cape-radio>
+        <span>
+            Daily
+            <span style="display: block">Every night at 02:00, kept for 14 days.</span>
+        </span>
+    </label>
+    <label style="display: flex; align-items: flex-start; gap: 12px">
+        <cape-radio model-value="daily" value="hourly" name="backup-plan"></cape-radio>
+        <span>
+            Hourly
+            <span style="display: block">On the hour, kept for 7 days.</span>
+        </span>
+    </label>
+    <label style="display: flex; align-items: flex-start; gap: 12px">
+        <cape-radio model-value="daily" value="off" name="backup-plan"></cape-radio>
+        <span>
+            Off
+            <span style="display: block">No copies. Restoring will not be possible.</span>
+        </span>
+    </label>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 16px">
+    <cape-button id="save" variant="primary" disabled>Save plan</cape-button>
+    <span>Current plan: <span id="saved">daily</span></span>
+</div>
+
+<script>
+    const radios = document.querySelectorAll('#plans cape-radio');
+    const save = document.getElementById('save');
+
+    let plan = 'daily';
+    let saved = 'daily';
+
+    radios.forEach((radio) => {
+        radio.addEventListener('change', () => {
+            plan = radio.value;
+            radios.forEach((other) => {
+                other.modelValue = plan;
+            });
+            save.disabled = plan === saved;
+        });
+    });
+
+    save.addEventListener('click', async () => {
+        save.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 900));
+        saved = plan;
+        save.loading = false;
+        save.disabled = true;
+        document.getElementById('saved').textContent = saved;
+    });
+</script>

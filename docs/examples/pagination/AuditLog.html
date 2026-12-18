@@ -1,0 +1,47 @@
+<div id="entries">
+    <div>1 Ines Calloway changed the delivery address of order SO-4100</div>
+    <div>2 Tobias Renner reopened order SO-4111</div>
+    <div>3 Maud Okafor added a note to order SO-4122</div>
+    <div>4 Levi Strand approved the refund for order SO-4133</div>
+    <div>5 Ines Calloway changed the delivery address of order SO-4144</div>
+</div>
+<cape-pagination per-page="5" per-page-options="[5, 10, 20]" meta='{"paginated":true,"total":137,"page":1,"perPage":5,"lastPage":28,"from":1,"to":5}'></cape-pagination>
+
+<script>
+    const PEOPLE = ['Ines Calloway', 'Tobias Renner', 'Maud Okafor', 'Levi Strand'];
+    const ACTIONS = ['changed the delivery address of', 'approved the refund for', 'added a note to', 'reopened'];
+
+    const entries = Array.from({ length: 137 }, (_, index) => ({
+        id: index + 1,
+        text: `${PEOPLE[index % PEOPLE.length]} ${ACTIONS[(index * 3) % ACTIONS.length]} order SO-${4100 + ((index * 11) % 64)}`,
+    }));
+    const pagination = document.querySelector('cape-pagination');
+
+    let page = 1;
+    let perPage = 5;
+
+    function show() {
+        const from = (page - 1) * perPage;
+        const to = Math.min(from + perPage, entries.length);
+
+        pagination.perPage = perPage;
+        pagination.meta = { paginated: true, total: entries.length, page, perPage, lastPage: Math.ceil(entries.length / perPage), from: from + 1, to };
+        document.getElementById('entries').replaceChildren(...entries.slice(from, to).map((entry) => {
+            const row = document.createElement('div');
+
+            row.textContent = `${entry.id} ${entry.text}`;
+
+            return row;
+        }));
+    }
+
+    pagination.addEventListener('page-change', (event) => {
+        page = event.detail;
+        show();
+    });
+    pagination.addEventListener('per-page-change', (event) => {
+        perPage = Number(event.detail);
+        page = 1;
+        show();
+    });
+</script>

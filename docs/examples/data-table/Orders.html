@@ -1,0 +1,33 @@
+<cape-data-table src="/api/orders" sort="placed_at" dir="desc" per-page="5" search-placeholder="Search number, customer or city…" empty-label="No orders match this search." error-message="Could not load orders">
+    <div slot="toolbar" class="w-44">
+        <cape-combobox name="status" placeholder="Status" variant="filter">
+            <option value="open">Open</option>
+            <option value="packed">Packed</option>
+            <option value="shipped">Shipped</option>
+            <option value="returned">Returned</option>
+        </cape-combobox>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th sort="number">Order</th>
+                <th sort="customer">Customer</th>
+                <th sort="placed_at">Placed</th>
+                <th>Status</th>
+                <th sort="total" numeric>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <template>
+                <tr>
+                    <td class="font-medium">{number}</td>
+                    <td>{customer} <span class="text-cape-neutral-500 dark:text-cape-neutral-400">· {city}</span></td>
+                    <td class="tabular-nums">{placed_at}</td>
+                    <td><cape-badge variant="{status_variant}">{status_label}</cape-badge></td>
+                    <td>{total} €</td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</cape-data-table>

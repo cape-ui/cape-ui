@@ -1,0 +1,29 @@
+<div id="recipes">
+    <div style="display: flex; align-items: center; gap: 12px">
+        <cape-icon-button label="Remove from favourites" variant="active" aria-pressed="true"><cape-icon name="cape:solid:star"></cape-icon></cape-icon-button>
+        <span style="flex: 1">Smoked beetroot soup</span>
+        <span>35 min</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+        <cape-icon-button label="Add to favourites" variant="quiet" aria-pressed="false"><cape-icon name="cape:solid:star"></cape-icon></cape-icon-button>
+        <span style="flex: 1">Barley risotto with chard</span>
+        <span>50 min</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+        <cape-icon-button label="Add to favourites" variant="quiet" aria-pressed="false"><cape-icon name="cape:solid:star"></cape-icon></cape-icon-button>
+        <span style="flex: 1">Plum and cardamom galette</span>
+        <span>75 min</span>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('#recipes cape-icon-button').forEach((button) => {
+        button.addEventListener('click', () => {
+            const starred = button.variant !== 'active';
+
+            button.label = starred ? 'Remove from favourites' : 'Add to favourites';
+            button.variant = starred ? 'active' : 'quiet';
+            button.setAttribute('aria-pressed', starred);
+        });
+    });
+</script>

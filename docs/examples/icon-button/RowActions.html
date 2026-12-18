@@ -1,0 +1,49 @@
+<div id="invoices">
+    <div style="display: flex; align-items: center; gap: 12px">
+        <span>INV-2041</span>
+        <span style="flex: 1">Brightwater Pottery</span>
+        <span>€ 1,284.00</span>
+        <cape-icon-button label="Copy number"><cape-icon name="cape:solid:copy"></cape-icon></cape-icon-button>
+        <cape-icon-button label="Download PDF"><cape-icon name="cape:solid:download"></cape-icon></cape-icon-button>
+        <cape-icon-button label="Remove" variant="danger"><cape-icon name="cape:solid:x-mark"></cape-icon></cape-icon-button>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+        <span>INV-2042</span>
+        <span style="flex: 1">Kessler &amp; Voss Roofing</span>
+        <span>€ 367.50</span>
+        <cape-icon-button label="Copy number"><cape-icon name="cape:solid:copy"></cape-icon></cape-icon-button>
+        <cape-icon-button label="Download PDF"><cape-icon name="cape:solid:download"></cape-icon></cape-icon-button>
+        <cape-icon-button label="Remove" variant="danger"><cape-icon name="cape:solid:x-mark"></cape-icon></cape-icon-button>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+        <span>INV-2043</span>
+        <span style="flex: 1">Lindqvist Cycles</span>
+        <span>€ 2,910.20</span>
+        <cape-icon-button label="Copy number"><cape-icon name="cape:solid:copy"></cape-icon></cape-icon-button>
+        <cape-icon-button label="Download PDF"><cape-icon name="cape:solid:download"></cape-icon></cape-icon-button>
+        <cape-icon-button label="Remove" variant="danger"><cape-icon name="cape:solid:x-mark"></cape-icon></cape-icon-button>
+    </div>
+</div>
+<div id="note">Three open invoices</div>
+
+<script>
+    const note = document.getElementById('note');
+
+    [...document.getElementById('invoices').children].forEach((invoice) => {
+        const number = invoice.firstElementChild.textContent;
+        const [copy, download, remove] = invoice.querySelectorAll('cape-icon-button');
+
+        copy.addEventListener('click', () => {
+            note.textContent = `${number} copied`;
+        });
+
+        download.addEventListener('click', () => {
+            note.textContent = `${number}.pdf downloaded`;
+        });
+
+        remove.addEventListener('click', () => {
+            invoice.remove();
+            note.textContent = `${number} removed`;
+        });
+    });
+</script>

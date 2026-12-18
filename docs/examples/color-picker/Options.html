@@ -1,0 +1,13 @@
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px">
+    <cape-color-picker value="#0d948880" alpha></cape-color-picker>
+    <cape-color-picker id="colour" value="#0d9488" copyable="false"></cape-color-picker>
+    <cape-color-picker id="locked" value="#0d9488" disabled></cape-color-picker>
+</div>
+
+<script>
+    const colour = document.getElementById('colour');
+
+    colour.addEventListener('change', () => {
+        document.getElementById('locked').value = colour.value;
+    });
+</script>

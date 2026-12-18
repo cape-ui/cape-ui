@@ -1,0 +1,38 @@
+<div id="lamps" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 42rem">
+    <cape-card label="Fjord table lamp">
+        <cape-card-media slot="media" ratio="3 / 2">
+            <div style="height: 100%; background: linear-gradient(to bottom right, #7dd3fc, #6366f1)"></div>
+        </cape-card-media>
+        <h4>Fjord table lamp</h4>
+        <div>€ 89</div>
+        <cape-badge slot="footer" variant="success">In stock</cape-badge>
+    </cape-card>
+    <cape-card label="Ember floor lamp" active>
+        <cape-card-media slot="media" ratio="3 / 2">
+            <div style="height: 100%; background: linear-gradient(to bottom right, #fcd34d, #f43f5e)"></div>
+        </cape-card-media>
+        <h4>Ember floor lamp</h4>
+        <div>€ 149</div>
+        <cape-badge slot="footer" variant="success">In stock</cape-badge>
+    </cape-card>
+    <cape-card label="Moss pendant">
+        <cape-card-media slot="media" ratio="3 / 2">
+            <div style="height: 100%; background: linear-gradient(to bottom right, #6ee7b7, #0d9488)"></div>
+        </cape-card-media>
+        <h4>Moss pendant</h4>
+        <div>€ 119</div>
+        <cape-badge slot="footer" variant="neutral">3 weeks</cape-badge>
+    </cape-card>
+</div>
+
+<script>
+    const lamps = document.querySelectorAll('#lamps > cape-card');
+
+    lamps.forEach((lamp) => {
+        lamp.addEventListener('click', () => {
+            lamps.forEach((other) => {
+                other.active = other === lamp;
+            });
+        });
+    });
+</script>

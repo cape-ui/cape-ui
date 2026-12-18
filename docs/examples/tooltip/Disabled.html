@@ -1,0 +1,30 @@
+<cape-tooltip id="reason" text="All 5 seats of the Starter plan are taken" delay="0">
+    <cape-button id="add" variant="primary" disabled>Add member</cape-button>
+</cape-tooltip>
+<cape-button id="fill" variant="ghost">Free two seats</cape-button>
+<span id="count">5 of 5 seats</span>
+
+<script>
+    const limit = 5;
+    const add = document.getElementById('add');
+    const fill = document.getElementById('fill');
+
+    let seats = 5;
+
+    function show() {
+        document.getElementById('reason').text = seats >= limit ? 'All 5 seats of the Starter plan are taken' : '';
+        add.disabled = seats >= limit;
+        fill.label = seats >= limit ? 'Free two seats' : 'Fill all seats';
+        document.getElementById('count').textContent = `${seats} of ${limit} seats`;
+    }
+
+    add.addEventListener('click', () => {
+        seats++;
+        show();
+    });
+
+    fill.addEventListener('click', () => {
+        seats = seats >= limit ? 3 : limit;
+        show();
+    });
+</script>

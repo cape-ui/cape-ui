@@ -1,0 +1,29 @@
+<cape-data-table src="/api/shipments" sort="number" search="false" empty-label="No shipment matches these filters.">
+    <div slot="filters" class="grid gap-4">
+        <cape-form-field label="Carrier">
+            <cape-combobox name="carrier" placeholder="Any carrier">
+                <option>Kestrel Parcel</option>
+                <option>Northway Freight</option>
+                <option>Tidewater Express</option>
+            </cape-combobox>
+        </cape-form-field>
+        <cape-form-field label="Weight from">
+            <cape-number-field name="min_weight" min="0" suffix="kg"></cape-number-field>
+        </cape-form-field>
+        <label class="flex items-center justify-between text-sm">Running late only <cape-switch name="late" aria-label="Running late only"></cape-switch></label>
+    </div>
+
+    <table>
+        <thead>
+            <tr><th>Shipment</th><th numeric>Weight</th></tr>
+        </thead>
+        <tbody>
+            <template>
+                <tr>
+                    <td><span class="font-medium">{number}</span> · {to}</td>
+                    <td>{weight} kg</td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</cape-data-table>

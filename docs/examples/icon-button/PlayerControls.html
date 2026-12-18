@@ -1,0 +1,55 @@
+<div style="display: flex; align-items: center; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 4px">
+        <cape-icon-button id="previous" label="Previous episode"><cape-icon name="cape:solid:chevron-left"></cape-icon></cape-icon-button>
+        <cape-icon-button id="play" label="Play" size="xl" variant="primary"><cape-icon name="cape:solid:play"></cape-icon></cape-icon-button>
+        <cape-icon-button id="next" label="Next episode"><cape-icon name="cape:solid:chevron-right"></cape-icon></cape-icon-button>
+    </div>
+    <div style="flex: 1">
+        <div id="title">13 · Salt roads</div>
+        <div id="state">Paused</div>
+    </div>
+    <cape-icon-button id="mute" label="Mute" variant="outlined" size="lg"><cape-icon name="cape:solid:speaker-wave"></cape-icon></cape-icon-button>
+</div>
+
+<script>
+    const episodes = ['12 · The lighthouse ledger', '13 · Salt roads', '14 · A map of small harbours'];
+    const previous = document.getElementById('previous');
+    const play = document.getElementById('play');
+    const next = document.getElementById('next');
+    const mute = document.getElementById('mute');
+
+    let index = 1;
+    let playing = false;
+    let muted = false;
+
+    function show() {
+        previous.disabled = index === 0;
+        next.disabled = index === episodes.length - 1;
+        play.label = playing ? 'Pause' : 'Play';
+        play.querySelector('cape-icon').name = playing ? 'cape:solid:pause' : 'cape:solid:play';
+        mute.label = muted ? 'Unmute' : 'Mute';
+        mute.querySelector('cape-icon').name = muted ? 'cape:solid:speaker-x-mark' : 'cape:solid:speaker-wave';
+        document.getElementById('title').textContent = episodes[index];
+        document.getElementById('state').textContent = `${playing ? 'Playing' : 'Paused'}${muted ? ', muted' : ''}`;
+    }
+
+    previous.addEventListener('click', () => {
+        index--;
+        show();
+    });
+
+    next.addEventListener('click', () => {
+        index++;
+        show();
+    });
+
+    play.addEventListener('click', () => {
+        playing = !playing;
+        show();
+    });
+
+    mute.addEventListener('click', () => {
+        muted = !muted;
+        show();
+    });
+</script>

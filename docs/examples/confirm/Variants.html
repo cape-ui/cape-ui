@@ -1,0 +1,24 @@
+<div style="display: flex; align-items: center; gap: 24px">
+    <cape-button id="primary" variant="outlined">Ask</cape-button>
+    <cape-button id="danger" variant="outlined">Ask</cape-button>
+    <span id="answer">No answer yet</span>
+</div>
+
+<cape-confirm-host></cape-confirm-host>
+
+<script>
+    async function ask(variant) {
+        const yes = await Cape.ask({
+            title: variant === 'danger' ? 'Delete the price list?' : 'Send the price list?',
+            message: variant === 'danger' ? 'All 214 prices are removed. This cannot be undone.' : 'It goes to 38 retailers by email.',
+            confirmLabel: variant === 'danger' ? 'Delete' : 'Send',
+            cancelLabel: 'Not now',
+            variant,
+        });
+
+        document.getElementById('answer').textContent = yes ? 'Confirmed' : 'Cancelled';
+    }
+
+    document.getElementById('primary').addEventListener('click', () => ask('primary'));
+    document.getElementById('danger').addEventListener('click', () => ask('danger'));
+</script>

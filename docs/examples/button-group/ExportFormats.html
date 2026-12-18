@@ -1,0 +1,28 @@
+<div style="display: flex; align-items: center; gap: 16px">
+    <cape-button-group class="radius-pill" aria-label="Export format">
+        <cape-button variant="outlined">CSV</cape-button>
+        <cape-button variant="outlined">XLSX</cape-button>
+        <cape-button variant="outlined">PDF</cape-button>
+    </cape-button-group>
+    <span id="result">Quarterly report, 248 rows</span>
+</div>
+
+<script>
+    const buttons = [...document.querySelectorAll('cape-button')];
+
+    function mark(busy) {
+        buttons.forEach((button) => {
+            button.loading = button === busy;
+            button.disabled = busy !== null && button !== busy;
+        });
+    }
+
+    buttons.forEach((button) => {
+        button.addEventListener('click', async () => {
+            mark(button);
+            await new Promise((resolve) => setTimeout(resolve, 900));
+            mark(null);
+            document.getElementById('result').textContent = `quarterly-report.${button.label.toLowerCase()} is ready`;
+        });
+    });
+</script>

@@ -1,0 +1,25 @@
+<cape-text-field id="term" type="search" icon="cape:solid:search" placeholder="Search customers by name or city" aria-label="Search customers"></cape-text-field>
+<table id="customers">
+    <tr><td>Alderney Glassworks</td><td>Bristol</td></tr>
+    <tr><td>Bramwell &amp; Finch Tailors</td><td>York</td></tr>
+    <tr><td>Calloway Marine Supply</td><td>Plymouth</td></tr>
+    <tr><td>Dunmore Print House</td><td>Bristol</td></tr>
+    <tr><td>Eastcliff Bakery</td><td>Whitby</td></tr>
+</table>
+<div id="none" hidden></div>
+
+<script>
+    const term = document.getElementById('term');
+    const customers = [...document.querySelectorAll('#customers tr')];
+    const none = document.getElementById('none');
+
+    term.addEventListener('input', () => {
+        const needle = term.value.trim().toLowerCase();
+
+        customers.forEach((customer) => {
+            customer.hidden = !`${customer.cells[0].textContent} ${customer.cells[1].textContent}`.toLowerCase().includes(needle);
+        });
+        none.hidden = customers.some((customer) => !customer.hidden);
+        none.textContent = `No customer matches “${term.value}”.`;
+    });
+</script>

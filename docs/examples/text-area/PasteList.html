@@ -1,0 +1,27 @@
+<cape-form-field id="field" label="Invite colleagues" description="One email address per line." error="Not an email address: not-an-address">
+    <cape-text-area id="pasted" value="wren.halloway@mossgate.example&#10;idris.fenn@mossgate.example&#10;not-an-address&#10;coralie.vance@mossgate.example" mono rows="5" spellcheck="false"></cape-text-area>
+</cape-form-field>
+<div style="display: flex; align-items: center; gap: 12px">
+    <cape-button id="send" variant="primary" disabled>Send 4 invitations</cape-button>
+    <span id="sent"></span>
+</div>
+
+<script>
+    const field = document.getElementById('field');
+    const pasted = document.getElementById('pasted');
+    const send = document.getElementById('send');
+
+    const lines = () => pasted.value.split('\n').map((line) => line.trim()).filter(Boolean);
+
+    pasted.addEventListener('input', () => {
+        const invalid = lines().filter((line) => !/^\S+@\S+\.\S+$/.test(line));
+
+        field.error = invalid.length ? `Not an email address: ${invalid.join(', ')}` : '';
+        send.label = `Send ${lines().length} ${lines().length === 1 ? 'invitation' : 'invitations'}`;
+        send.disabled = !lines().length || Boolean(field.error);
+    });
+
+    send.addEventListener('click', () => {
+        document.getElementById('sent').textContent = `${lines().length} invitations sent`;
+    });
+</script>

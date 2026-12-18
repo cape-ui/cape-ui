@@ -1,0 +1,54 @@
+<div style="display: flex; align-items: center; justify-content: space-between">
+    <span id="summary">6 cabins, by guest rating</span>
+    <cape-sort-menu id="sort" sort="rating" dir="desc" options='[{"field":"price","label":"Price per night"},{"field":"rating","label":"Guest rating"},{"field":"sleeps","label":"Beds"},{"field":"name","label":"Name"}]'></cape-sort-menu>
+</div>
+<div id="cabins" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px">
+    <div data-name="Ravens Ledge" data-sleeps="2" data-price="96" data-rating="4.9">
+        <div>Ravens Ledge</div>
+        <div>Sleeps 2 · 4.9 ★</div>
+        <div>96 € per night</div>
+    </div>
+    <div data-name="Fellside Barn" data-sleeps="6" data-price="210" data-rating="4.8">
+        <div>Fellside Barn</div>
+        <div>Sleeps 6 · 4.8 ★</div>
+        <div>210 € per night</div>
+    </div>
+    <div data-name="Birchwater" data-sleeps="4" data-price="148" data-rating="4.7">
+        <div>Birchwater</div>
+        <div>Sleeps 4 · 4.7 ★</div>
+        <div>148 € per night</div>
+    </div>
+    <div data-name="Mosslight" data-sleeps="3" data-price="119" data-rating="4.6">
+        <div>Mosslight</div>
+        <div>Sleeps 3 · 4.6 ★</div>
+        <div>119 € per night</div>
+    </div>
+    <div data-name="Tarn House" data-sleeps="8" data-price="265" data-rating="4.4">
+        <div>Tarn House</div>
+        <div>Sleeps 8 · 4.4 ★</div>
+        <div>265 € per night</div>
+    </div>
+    <div data-name="Otter Holt" data-sleeps="2" data-price="84" data-rating="4.2">
+        <div>Otter Holt</div>
+        <div>Sleeps 2 · 4.2 ★</div>
+        <div>84 € per night</div>
+    </div>
+</div>
+
+<script>
+    const menu = document.getElementById('sort');
+    const cabins = document.getElementById('cabins');
+
+    menu.addEventListener('sort', (event) => {
+        const field = event.detail;
+
+        menu.dir = menu.sort === field && menu.dir === 'desc' ? 'asc' : 'desc';
+        menu.sort = field;
+
+        const direction = menu.dir === 'asc' ? 1 : -1;
+        const value = (cabin) => (field === 'name' ? cabin.dataset.name : Number(cabin.dataset[field]));
+
+        cabins.append(...[...cabins.children].sort((a, b) => (value(a) > value(b) ? 1 : -1) * direction));
+        document.getElementById('summary').textContent = `6 cabins, by ${menu.options.find((option) => option.field === field).label.toLowerCase()}`;
+    });
+</script>

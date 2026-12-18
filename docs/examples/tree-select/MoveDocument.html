@@ -1,0 +1,29 @@
+<p>Framework agreement, Tidewell Logistics.pdf</p>
+<cape-tree-select id="folder" value="7" width="320" search-placeholder="Search folders…" empty-label="No folder matches">
+    <div slot="trigger" style="display: flex; align-items: center; gap: 8px">
+        <p id="place" style="flex: 1">In Inbox</p>
+        <cape-button size="sm" variant="outlined" cape-click="open">Move…</cape-button>
+    </div>
+</cape-tree-select>
+
+<script>
+    const folders = [
+        { id: 1, name: 'Contracts', path: 'Contracts', depth: 0, selectable: true },
+        { id: 2, name: 'Suppliers', path: 'Contracts » Suppliers', depth: 1, selectable: true },
+        { id: 3, name: 'Customers', path: 'Contracts » Customers', depth: 1, selectable: true },
+        { id: 4, name: 'Finance', path: 'Finance', depth: 0, selectable: true },
+        { id: 5, name: 'Invoices 2027', path: 'Finance » Invoices 2027', depth: 1, selectable: true },
+        { id: 6, name: 'Tax office', path: 'Finance » Tax office', depth: 1, selectable: true },
+        { id: 7, name: 'Inbox', path: 'Inbox', depth: 0, selectable: true },
+    ];
+
+    const folder = document.getElementById('folder');
+
+    folder.options = folders;
+
+    folder.addEventListener('change', () => {
+        const path = folders.find((entry) => entry.id === folder.value).path;
+
+        document.getElementById('place').textContent = `In ${path.split(' » ').join(' / ')}`;
+    });
+</script>

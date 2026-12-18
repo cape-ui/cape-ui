@@ -1,0 +1,40 @@
+<cape-tabs id="tabs" value="members" items='[{"key":"members","label":"Members","count":3},{"key":"invitations","label":"Invitations","count":0,"disabled":true},{"key":"roles","label":"Roles"}]'>
+    <cape-button slot="end" id="invite" variant="secondary" size="sm" style="display: block; margin-left: auto">Invite someone</cape-button>
+</cape-tabs>
+<div id="panel">Ingrid Solheim, Tomasz Wrona and Beatriz Nogueira have access.</div>
+
+<script>
+    const TEXT = {
+        members: 'Ingrid Solheim, Tomasz Wrona and Beatriz Nogueira have access.',
+        roles: 'Owner, editor and viewer. Editors may invite, viewers may not.',
+    };
+    const tabs = document.getElementById('tabs');
+    const panel = document.getElementById('panel');
+    const invitations = [];
+
+    function show() {
+        panel.textContent = TEXT[tabs.value] ?? '';
+
+        if (tabs.value === 'invitations') {
+            panel.append(...invitations.map((address) => {
+                const line = document.createElement('div');
+
+                line.textContent = `${address} · sent just now`;
+
+                return line;
+            }));
+        }
+    }
+
+    tabs.addEventListener('change', show);
+
+    document.getElementById('invite').addEventListener('click', () => {
+        invitations.push(`guest${invitations.length + 1}@juniper-works.example`);
+        tabs.items = [
+            { key: 'members', label: 'Members', count: 3 },
+            { key: 'invitations', label: 'Invitations', count: invitations.length, disabled: false },
+            { key: 'roles', label: 'Roles' },
+        ];
+        show();
+    });
+</script>

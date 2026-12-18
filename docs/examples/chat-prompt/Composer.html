@@ -1,0 +1,47 @@
+<cape-chat-prompt id="composer" value="" submit-on-enter="false" max-rows="6" placeholder="Reply to Corvin Ashdown">
+    <template slot="header">
+        <cape-badge>Ticket 2291</cape-badge>
+        <span>Kettle arrived with a cracked lid</span>
+    </template>
+    <cape-button slot="footer" id="internal" size="xs" variant="ghost" aria-pressed="false">Internal note</cape-button>
+    <span slot="footer" style="display: flex; align-items: center; gap: 8px">
+        <span>Ctrl + Enter to send</span>
+        <cape-button id="send" type="submit" size="sm" variant="primary" disabled>Send reply</cape-button>
+    </span>
+</cape-chat-prompt>
+<div id="log"></div>
+
+<script>
+    const composer = document.getElementById('composer');
+    const toggle = document.getElementById('internal');
+    const send = document.getElementById('send');
+
+    let internal = false;
+
+    toggle.addEventListener('click', () => {
+        internal = !internal;
+        composer.placeholder = internal ? 'Note for the team, the customer will not see it' : 'Reply to Corvin Ashdown';
+        toggle.variant = internal ? 'secondary' : 'ghost';
+        toggle.setAttribute('aria-pressed', internal);
+        send.label = internal ? 'Add note' : 'Send reply';
+    });
+
+    composer.addEventListener('input', () => {
+        send.disabled = !composer.value.trim();
+    });
+
+    composer.addEventListener('submit', () => {
+        const text = composer.value.trim();
+
+        if (!text) {
+            return;
+        }
+
+        const entry = document.createElement('div');
+
+        entry.textContent = `${internal ? 'Note' : 'Reply'}: ${text}`;
+        document.getElementById('log').prepend(entry);
+        composer.value = '';
+        send.disabled = true;
+    });
+</script>

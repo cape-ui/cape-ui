@@ -1,0 +1,28 @@
+<div id="calendars" style="display: grid; gap: 12px; max-width: 28rem">
+    <div style="display: flex; align-items: center; gap: 16px">
+        <span style="width: 10px; height: 10px; border-radius: 50%; background-color: #0e7490"></span>
+        <span style="flex: 1">Workshop bookings</span>
+        <cape-color-picker value="#0e7490" formats='["hex"]' copyable="false" labels='{"open":"Colour of Workshop bookings"}'></cape-color-picker>
+    </div>
+    <div style="display: flex; align-items: center; gap: 16px">
+        <span style="width: 10px; height: 10px; border-radius: 50%; background-color: #b45309"></span>
+        <span style="flex: 1">Deliveries</span>
+        <cape-color-picker value="#b45309" formats='["hex"]' copyable="false" labels='{"open":"Colour of Deliveries"}'></cape-color-picker>
+    </div>
+    <div style="display: flex; align-items: center; gap: 16px">
+        <span style="width: 10px; height: 10px; border-radius: 50%; background-color: #6d28d9"></span>
+        <span style="flex: 1">Staff holidays</span>
+        <cape-color-picker value="#6d28d9" formats='["hex"]' copyable="false" labels='{"open":"Colour of Staff holidays"}'></cape-color-picker>
+    </div>
+</div>
+
+<script>
+    const palette = ['#0e7490', '#15803d', '#b45309', '#be123c', '#6d28d9', '#475569', '#0f766e'];
+
+    document.querySelectorAll('#calendars cape-color-picker').forEach((picker) => {
+        picker.presets = palette;
+        picker.addEventListener('change', () => {
+            picker.parentElement.firstElementChild.style.backgroundColor = picker.value;
+        });
+    });
+</script>

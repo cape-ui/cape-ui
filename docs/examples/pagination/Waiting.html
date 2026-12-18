@@ -1,0 +1,22 @@
+<div>Invoices <span id="from">1</span> to <span id="to">20</span> of the archive<span id="fetching" hidden> · fetching…</span></div>
+<cape-pagination per-page="20" per-page-options="[20]" page-count="5" meta='{"paginated":true,"total":480,"page":1,"perPage":20,"lastPage":24,"from":1,"to":20}'></cape-pagination>
+
+<script>
+    const PER_PAGE = 20;
+
+    const pagination = document.querySelector('cape-pagination');
+    const fetching = document.getElementById('fetching');
+
+    pagination.addEventListener('page-change', async (event) => {
+        const page = event.detail;
+
+        pagination.loading = true;
+        fetching.hidden = false;
+        await new Promise((resolve) => setTimeout(resolve, 900));
+        pagination.meta = { ...pagination.meta, page, from: (page - 1) * PER_PAGE + 1, to: page * PER_PAGE };
+        document.getElementById('from').textContent = pagination.meta.from;
+        document.getElementById('to').textContent = pagination.meta.to;
+        pagination.loading = false;
+        fetching.hidden = true;
+    });
+</script>

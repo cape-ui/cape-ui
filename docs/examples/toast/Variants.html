@@ -1,0 +1,19 @@
+<div style="display: flex; gap: 24px">
+    <cape-button id="neutral" variant="secondary">Show</cape-button>
+    <cape-button id="info" variant="secondary">Show</cape-button>
+    <cape-button id="success" variant="secondary">Show</cape-button>
+    <cape-button id="warning" variant="secondary">Show</cape-button>
+    <cape-button id="danger" variant="secondary">Show</cape-button>
+    <cape-button id="clear" variant="ghost">Clear all</cape-button>
+</div>
+
+<cape-toast-host close-label="Dismiss"></cape-toast-host>
+
+<script>
+    document.getElementById('neutral').addEventListener('click', () => Cape.toast.neutral('Your export is being prepared.'));
+    document.getElementById('info').addEventListener('click', () => Cape.toast.info('Maintenance starts tonight at 23:00 and takes about ten minutes.'));
+    document.getElementById('success').addEventListener('click', () => Cape.toast.success('Invoice 2026-0417 was sent to Larkspur Hotels.', 'Invoice sent'));
+    document.getElementById('warning').addEventListener('click', () => Cape.toast.warning('Three of 48 rows had no postcode and were skipped.', 'Import finished with gaps'));
+    document.getElementById('danger').addEventListener('click', () => Cape.toast.danger('The card ending in 4471 was declined.', 'Payment failed'));
+    document.getElementById('clear').addEventListener('click', () => Cape.toast.clear());
+</script>

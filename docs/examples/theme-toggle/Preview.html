@@ -1,0 +1,36 @@
+<style>
+    .preview {
+        background: white;
+        color: var(--color-cape-neutral-900);
+        box-shadow: 0 0 0 1px var(--color-cape-neutral-200);
+    }
+
+    .preview.dark {
+        background: var(--color-cape-neutral-900);
+        color: white;
+        box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15);
+    }
+</style>
+
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 448px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+        <span>Scheme of the preview: <span id="scheme">light</span></span>
+        <cape-theme-toggle></cape-theme-toggle>
+    </div>
+    <div class="preview" style="padding: 20px; border-radius: var(--radius-cape-card)">
+        <p>Delivery note 7731</p>
+        <p>Twelve crates of glassware for Okonjo &amp; Reyes, leaving the Ashby depot on Thursday.</p>
+        <p>The box carries the class <code id="classes">preview</code>.</p>
+    </div>
+</div>
+
+<script>
+    const toggle = document.querySelector('cape-theme-toggle');
+    const preview = document.querySelector('.preview');
+
+    toggle.addEventListener('change', () => {
+        preview.classList.toggle('dark', toggle.value);
+        document.getElementById('scheme').textContent = toggle.value ? 'dark' : 'light';
+        document.getElementById('classes').textContent = preview.className;
+    });
+</script>

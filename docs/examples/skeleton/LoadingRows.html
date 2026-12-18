@@ -1,0 +1,61 @@
+<div style="display: grid; gap: 12px; max-width: 512px">
+    <cape-table dividers aria-busy="true">
+        <table>
+            <thead>
+                <tr><th>SKU</th><th>Product</th><th>In stock</th></tr>
+            </thead>
+            <tbody id="rows" hidden>
+                <tr><td>TR-4410</td><td>Trail runner, size 42</td><td>18</td></tr>
+                <tr><td>TR-4412</td><td>Trail runner, size 44</td><td>3</td></tr>
+                <tr><td>GT-2051</td><td>Gaiter, pair</td><td>64</td></tr>
+                <tr><td>SK-0907</td><td>Merino sock, 3 pack</td><td>41</td></tr>
+            </tbody>
+            <tbody id="waiting">
+                <tr>
+                    <td><cape-skeleton width="56" height="20"></cape-skeleton></td>
+                    <td><cape-skeleton width="160" height="20"></cape-skeleton></td>
+                    <td><cape-skeleton width="24" height="20"></cape-skeleton></td>
+                </tr>
+                <tr>
+                    <td><cape-skeleton width="56" height="20"></cape-skeleton></td>
+                    <td><cape-skeleton width="120" height="20"></cape-skeleton></td>
+                    <td><cape-skeleton width="24" height="20"></cape-skeleton></td>
+                </tr>
+                <tr>
+                    <td><cape-skeleton width="56" height="20"></cape-skeleton></td>
+                    <td><cape-skeleton width="160" height="20"></cape-skeleton></td>
+                    <td><cape-skeleton width="24" height="20"></cape-skeleton></td>
+                </tr>
+                <tr>
+                    <td><cape-skeleton width="56" height="20"></cape-skeleton></td>
+                    <td><cape-skeleton width="120" height="20"></cape-skeleton></td>
+                    <td><cape-skeleton width="24" height="20"></cape-skeleton></td>
+                </tr>
+            </tbody>
+        </table>
+    </cape-table>
+    <div><cape-button variant="secondary" size="sm" disabled>Refresh</cape-button></div>
+</div>
+
+<script>
+    const table = document.querySelector('cape-table');
+    const rows = document.getElementById('rows');
+    const waiting = document.getElementById('waiting');
+    const button = document.querySelector('cape-button');
+
+    function show(loaded) {
+        rows.hidden = !loaded;
+        waiting.hidden = loaded;
+        button.disabled = !loaded;
+        table.setAttribute('aria-busy', String(!loaded));
+    }
+
+    async function load() {
+        show(false);
+        await new Promise((resolve) => setTimeout(resolve, 1600));
+        show(true);
+    }
+
+    button.addEventListener('click', load);
+    load();
+</script>

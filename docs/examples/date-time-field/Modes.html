@@ -1,0 +1,24 @@
+<div id="modes" style="display: grid; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px">
+        <cape-date-time-field value="2027-06-16T14:30" mode="datetime" locale="en-GB"></cape-date-time-field>
+        <cape-date-time-field value="2027-06-16" mode="date" locale="en-GB"></cape-date-time-field>
+        <cape-date-time-field value="14:30" mode="time" locale="en-GB"></cape-date-time-field>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px">
+        <cape-date-time-field value="2027-06-16" mode="date" variant="field" locale="en-GB"></cape-date-time-field>
+        <cape-date-time-field value="2027-06-16" mode="date" variant="button" locale="en-GB" labels='{"open":"Change the day"}'></cape-date-time-field>
+        <cape-date-time-field value="2027-06-16" mode="date" disabled locale="en-GB"></cape-date-time-field>
+    </div>
+</div>
+
+<script>
+    const days = document.querySelectorAll('#modes cape-date-time-field[mode="date"]');
+
+    days.forEach((day) => {
+        day.addEventListener('change', () => {
+            days.forEach((other) => {
+                other.value = day.value;
+            });
+        });
+    });
+</script>

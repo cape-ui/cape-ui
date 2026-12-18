@@ -1,0 +1,88 @@
+{
+    "name": "cape-ui",
+    "version": "0.1.1",
+    "description": "Composable by nature. A UI library with a framework-free core, as components and as HTML elements, styled with Tailwind CSS 4.",
+    "keywords": [
+        "ui",
+        "ui-library",
+        "components",
+        "custom-elements",
+        "headless",
+        "html",
+        "vue",
+        "tailwindcss",
+        "datagrid",
+        "combobox"
+    ],
+    "author": "Jonas Gnioui",
+    "homepage": "https://cape-ui.github.io/cape-ui/",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/cape-ui/cape-ui.git"
+    },
+    "bugs": "https://github.com/cape-ui/cape-ui/issues",
+    "type": "module",
+    "license": "MIT",
+    "scripts": {
+        "test:core": "node --test \"tests/core/*.test.js\"",
+        "usage": "node scripts/usage.mjs",
+        "theming": "node scripts/theming.mjs",
+        "prepack": "npm --prefix playground run build:cdn"
+    },
+    "unpkg": "./dist/html/cape.js",
+    "jsdelivr": "./dist/html/cape.js",
+    "files": [
+        "src",
+        "dist",
+        "docs/components",
+        "docs/contracts",
+        "docs/examples",
+        "docs/introduction.md",
+        "docs/installation.md",
+        "docs/core.md",
+        "docs/elements.md",
+        "docs/vue-list-views.md",
+        "docs/html-list-views.md",
+        "docs/composables.md",
+        "docs/styling.md",
+        "docs/theming.md",
+        "AGENTS.md",
+        "CHANGELOG.md"
+    ],
+    "exports": {
+        ".": "./src/core/index.js",
+        "./vue": "./src/vue/index.js",
+        "./elements": "./src/elements/index.js",
+        "./vue/wysiwyg": "./src/vue/wysiwyg.js",
+        "./vue/heroicons": "./src/vue/heroicons.js",
+        "./css/theme.css": "./src/css/theme.css",
+        "./dist/html/cape.js": "./dist/html/cape.js",
+        "./dist/vue/cape.js": "./dist/vue/cape.js",
+        "./dist/cape.css": "./dist/cape.css",
+        "./package.json": "./package.json"
+    },
+    "peerDependencies": {
+        "@heroicons/vue": "^2.0.0",
+        "@tiptap/pm": "^2.0.0 || ^3.0.0",
+        "@tiptap/starter-kit": "^2.0.0 || ^3.0.0",
+        "@tiptap/vue-3": "^2.0.0 || ^3.0.0",
+        "vue": "^3.4"
+    },
+    "peerDependenciesMeta": {
+        "@heroicons/vue": {
+            "optional": true
+        },
+        "@tiptap/pm": {
+            "optional": true
+        },
+        "@tiptap/starter-kit": {
+            "optional": true
+        },
+        "@tiptap/vue-3": {
+            "optional": true
+        },
+        "vue": {
+            "optional": true
+        }
+    }
+}

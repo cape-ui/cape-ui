@@ -1,0 +1,30 @@
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+    <cape-hover-card id="preview" side="top" align="center" width="240">
+        <span>Pricing 2027.xlsx</span>
+        <div slot="content" style="padding: 12px">
+            <p><strong>Pricing 2027.xlsx</strong></p>
+            <p>3 sheets, 412 rows. Edited by Kofi Sandberg on 2 December.</p>
+        </div>
+    </cape-hover-card>
+    <label style="display: flex; align-items: center; gap: 8px">
+        <cape-switch id="previews" value="true" aria-label="Show previews"></cape-switch>
+        Show previews
+    </label>
+    <span id="state">Preview closed, shown 0 times</span>
+</div>
+
+<script>
+    const preview = document.getElementById('preview');
+    const previews = document.getElementById('previews');
+
+    let seen = 0;
+
+    preview.addEventListener('update:open', (event) => {
+        seen += event.detail ? 1 : 0;
+        document.getElementById('state').textContent = `Preview ${event.detail ? 'open' : 'closed'}, shown ${seen} ${seen === 1 ? 'time' : 'times'}`;
+    });
+
+    previews.addEventListener('change', () => {
+        preview.disabled = !previews.value;
+    });
+</script>

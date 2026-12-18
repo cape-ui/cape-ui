@@ -1,0 +1,42 @@
+<cape-tabs id="tabs" value="open" items='[{"key":"open","label":"Open","count":3},{"key":"shipped","label":"Shipped","count":2},{"key":"returned","label":"Returned","count":1},{"key":"all","label":"All orders","count":6}]'></cape-tabs>
+
+<div data-order="open" style="display: flex; gap: 16px">
+    <span>31007</span>
+    <span style="flex: 1">Bramble &amp; Co.</span>
+    <span>€ 214.00</span>
+</div>
+<div data-order="shipped" style="display: flex; gap: 16px" hidden>
+    <span>31008</span>
+    <span style="flex: 1">Odalys Ferreira</span>
+    <span>€ 58.40</span>
+</div>
+<div data-order="open" style="display: flex; gap: 16px">
+    <span>31009</span>
+    <span style="flex: 1">Tannhaus Optik</span>
+    <span>€ 1,090.00</span>
+</div>
+<div data-order="returned" style="display: flex; gap: 16px" hidden>
+    <span>31010</span>
+    <span style="flex: 1">Mirela Kovač</span>
+    <span>€ 76.90</span>
+</div>
+<div data-order="shipped" style="display: flex; gap: 16px" hidden>
+    <span>31011</span>
+    <span style="flex: 1">Quillfeather Press</span>
+    <span>€ 342.15</span>
+</div>
+<div data-order="open" style="display: flex; gap: 16px">
+    <span>31012</span>
+    <span style="flex: 1">Jonte Åkesson</span>
+    <span>€ 19.90</span>
+</div>
+
+<script>
+    const tabs = document.getElementById('tabs');
+
+    tabs.addEventListener('change', () => {
+        document.querySelectorAll('[data-order]').forEach((order) => {
+            order.hidden = tabs.value !== 'all' && order.dataset.order !== tabs.value;
+        });
+    });
+</script>

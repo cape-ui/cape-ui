@@ -1,0 +1,27 @@
+<cape-chat-prompt id="draft" value="" placeholder="Ask about your order">
+    <div slot="header"><code>#header</code> Order 20418</div>
+    <span slot="leading"><code>#leading</code></span>
+    <cape-button id="send" variant="cta" size="sm">Send</cape-button>
+    <div slot="footer"><code>#footer</code> <span id="sent">Nothing sent yet</span></div>
+</cape-chat-prompt>
+
+<cape-chat-prompt value="" placeholder="The assistant is answering" disabled>
+    <cape-button variant="cta" size="sm" disabled>Send</cape-button>
+</cape-chat-prompt>
+
+<script>
+    const draft = document.getElementById('draft');
+
+    function send() {
+        const text = draft.value.trim();
+
+        if (text) {
+            document.getElementById('sent').textContent = `Sent: ${text}`;
+        }
+
+        draft.value = '';
+    }
+
+    draft.addEventListener('submit', send);
+    document.getElementById('send').addEventListener('click', send);
+</script>

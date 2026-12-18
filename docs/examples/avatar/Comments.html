@@ -1,0 +1,51 @@
+<div id="comments" style="display: grid; gap: 16px; max-width: 32rem">
+    <div style="display: flex; gap: 12px">
+        <cape-avatar name="Ines Carvalho" size="sm"></cape-avatar>
+        <div>
+            <div><strong>Ines Carvalho</strong> <small>09:12</small></div>
+            <div>The new label size fits the small boxes. Can we order 500?</div>
+        </div>
+    </div>
+    <div style="display: flex; gap: 12px">
+        <cape-avatar name="Bastian Krüger" size="sm"></cape-avatar>
+        <div>
+            <div><strong>Bastian Krüger</strong> <small>09:40</small></div>
+            <div>Yes. The printer needs the artwork by Thursday.</div>
+        </div>
+    </div>
+    <form id="reply" style="display: flex; align-items: center; gap: 12px">
+        <cape-avatar name="Wren Ashdown" size="sm"></cape-avatar>
+        <cape-text-field id="draft" placeholder="Write a reply"></cape-text-field>
+        <cape-button id="post" type="submit" variant="primary" disabled>Reply</cape-button>
+    </form>
+</div>
+
+<template id="comment">
+    <div style="display: flex; gap: 12px">
+        <cape-avatar name="Wren Ashdown" size="sm"></cape-avatar>
+        <div>
+            <div><strong>Wren Ashdown</strong> <small>now</small></div>
+            <div></div>
+        </div>
+    </div>
+</template>
+
+<script>
+    const reply = document.getElementById('reply');
+    const draft = document.getElementById('draft');
+    const post = document.getElementById('post');
+
+    draft.addEventListener('input', () => {
+        post.disabled = !draft.value.trim();
+    });
+
+    reply.addEventListener('submit', (event) => {
+        const comment = document.getElementById('comment').content.cloneNode(true);
+
+        event.preventDefault();
+        comment.querySelector('div > div > div:last-child').textContent = draft.value.trim();
+        reply.before(comment);
+        draft.value = '';
+        post.disabled = true;
+    });
+</script>

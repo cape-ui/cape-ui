@@ -1,0 +1,42 @@
+<div id="levels" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px">
+    <cape-card shape="sharp">
+        <div style="display: grid; gap: 12px">
+            <cape-text-field value="Ines Okafor" aria-label="Guest, sharp"></cape-text-field>
+            <cape-button variant="cta" full-width>Check in</cape-button>
+            <cape-button variant="secondary" full-width shape="pill">Print pass</cape-button>
+        </div>
+    </cape-card>
+    <cape-card shape="compact">
+        <div style="display: grid; gap: 12px">
+            <cape-text-field value="Ines Okafor" aria-label="Guest, compact"></cape-text-field>
+            <cape-button variant="cta" full-width>Check in</cape-button>
+            <cape-button variant="secondary" full-width shape="pill">Print pass</cape-button>
+        </div>
+    </cape-card>
+    <cape-card shape="rounded">
+        <div style="display: grid; gap: 12px">
+            <cape-text-field value="Ines Okafor" aria-label="Guest, rounded"></cape-text-field>
+            <cape-button variant="cta" full-width>Check in</cape-button>
+            <cape-button variant="secondary" full-width shape="pill">Print pass</cape-button>
+        </div>
+    </cape-card>
+    <cape-card shape="pill">
+        <div style="display: grid; gap: 12px">
+            <cape-text-field value="Ines Okafor" aria-label="Guest, pill"></cape-text-field>
+            <cape-button variant="cta" full-width>Check in</cape-button>
+            <cape-button variant="secondary" full-width shape="pill">Print pass</cape-button>
+        </div>
+    </cape-card>
+</div>
+
+<script>
+    const guests = [...document.querySelectorAll('#levels cape-text-field')];
+
+    guests.forEach((guest) => {
+        guest.addEventListener('input', () => {
+            guests.forEach((other) => {
+                other.value = guest.value;
+            });
+        });
+    });
+</script>

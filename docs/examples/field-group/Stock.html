@@ -1,0 +1,42 @@
+<cape-field-group id="beanie" label="Wool beanie, charcoal" variant="success">
+    <cape-field-segment id="in-stock" label="In stock" value="14 pieces" state="success" emphasize></cape-field-segment>
+    <cape-field-segment label="Reorder at" value="10 pieces"></cape-field-segment>
+    <cape-field-segment id="advice" label="Advice" value="Enough in stock"></cape-field-segment>
+</cape-field-group>
+<cape-field-group label="Supplier" muted>
+    <cape-field-segment label="Name" value="Halden Knitwear"></cape-field-segment>
+    <cape-field-segment label="Lead time" value="12 days"></cape-field-segment>
+    <cape-field-segment label="Last order"></cape-field-segment>
+</cape-field-group>
+<div style="display: flex; gap: 8px">
+    <cape-button id="sell" size="sm" variant="outlined">Sell 7</cape-button>
+    <cape-button id="receive" size="sm" variant="outlined">Receive 20</cape-button>
+</div>
+
+<script>
+    const beanie = document.getElementById('beanie');
+    const inStock = document.getElementById('in-stock');
+    const sell = document.getElementById('sell');
+    const reorderAt = 10;
+    let stock = 14;
+
+    function show() {
+        const variant = stock === 0 ? 'danger' : stock <= reorderAt ? 'warning' : 'success';
+
+        beanie.variant = variant;
+        inStock.value = `${stock} pieces`;
+        inStock.state = variant;
+        document.getElementById('advice').value = { success: 'Enough in stock', warning: 'Reorder now', danger: 'Sold out' }[variant];
+        sell.disabled = stock === 0;
+    }
+
+    sell.addEventListener('click', () => {
+        stock = Math.max(0, stock - 7);
+        show();
+    });
+
+    document.getElementById('receive').addEventListener('click', () => {
+        stock += 20;
+        show();
+    });
+</script>

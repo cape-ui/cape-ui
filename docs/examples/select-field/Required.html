@@ -1,0 +1,32 @@
+<form id="request">
+    <cape-form-field id="field" label="Topic" required>
+        <cape-select-field id="topic" placeholder="Choose a topic…">
+            <option value="delivery">Delivery is late</option>
+            <option value="damaged">Item arrived damaged</option>
+            <option value="invoice">Question about an invoice</option>
+            <option value="other">Something else</option>
+        </cape-select-field>
+    </cape-form-field>
+    <cape-button type="submit" variant="cta">Send request</cape-button>
+    <p id="sent" hidden></p>
+</form>
+
+<script>
+    const field = document.getElementById('field');
+    const topic = document.getElementById('topic');
+    const sent = document.getElementById('sent');
+
+    topic.addEventListener('change', () => {
+        field.error = '';
+    });
+
+    document.getElementById('request').addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const chosen = topic.options.find((entry) => entry.value === topic.value);
+
+        field.error = chosen ? '' : 'Choose what your request is about.';
+        sent.hidden = !chosen;
+        sent.textContent = chosen ? `Request sent: ${chosen.label}` : '';
+    });
+</script>

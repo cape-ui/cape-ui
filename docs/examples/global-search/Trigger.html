@@ -1,0 +1,48 @@
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+    <div style="width: 14rem">
+        <cape-search-trigger id="trigger" label="Run a command" shortcut="⇧P"></cape-search-trigger>
+    </div>
+    <span id="last">Nothing run yet</span>
+</div>
+
+<cape-modal id="commands" title="Commands" size="sm" align="top">
+    <cape-text-field id="term" placeholder="Type a command" aria-label="Command"></cape-text-field>
+    <div id="found" style="display: flex; flex-direction: column; align-items: flex-start; margin-top: 12px">
+        <button type="button">Create an order</button>
+        <button type="button">Print today’s packing lists</button>
+        <button type="button">Invite a colleague</button>
+        <button type="button">Export customers as CSV</button>
+        <button type="button">Switch warehouse</button>
+        <span id="none" hidden>No command matches.</span>
+    </div>
+</cape-modal>
+
+<script>
+    const commands = document.getElementById('commands');
+    const term = document.getElementById('term');
+    const buttons = [...document.querySelectorAll('#found button')];
+
+    function find() {
+        const needle = term.value.trim().toLowerCase();
+
+        buttons.forEach((button) => {
+            button.hidden = !button.textContent.toLowerCase().includes(needle);
+        });
+        document.getElementById('none').hidden = buttons.some((button) => !button.hidden);
+    }
+
+    document.getElementById('trigger').addEventListener('open', () => {
+        commands.open = true;
+    });
+
+    term.addEventListener('input', find);
+
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+            document.getElementById('last').textContent = `Ran “${button.textContent}”`;
+            term.value = '';
+            find();
+            commands.open = false;
+        });
+    });
+</script>

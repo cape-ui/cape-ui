@@ -1,0 +1,44 @@
+<cape-text-area id="text" rows="3" value="Thank you for your order. Your parcel leaves our warehouse within two working days."></cape-text-area>
+<div style="display: flex; align-items: center; gap: 8px">
+    <cape-button id="save" variant="primary" disabled>Save</cape-button>
+    <cape-button id="discard" variant="ghost" disabled>Discard</cape-button>
+    <span id="state" style="margin-left: auto">Saved</span>
+</div>
+
+<cape-confirm-host></cape-confirm-host>
+
+<script>
+    const text = document.getElementById('text');
+    const save = document.getElementById('save');
+    const discard = document.getElementById('discard');
+
+    let saved = text.getAttribute('value');
+
+    function show() {
+        const dirty = text.value !== saved;
+
+        save.disabled = !dirty;
+        discard.disabled = !dirty;
+        document.getElementById('state').textContent = dirty ? 'Unsaved changes' : 'Saved';
+    }
+
+    text.addEventListener('input', show);
+
+    save.addEventListener('click', () => {
+        saved = text.value;
+        show();
+    });
+
+    discard.addEventListener('click', async () => {
+        const yes = await Cape.ask({
+            message: 'Discard your changes to the confirmation email?\nThe saved version stays as it is.',
+            confirmLabel: 'Discard changes',
+            cancelLabel: 'Keep editing',
+        });
+
+        if (yes) {
+            text.value = saved;
+            show();
+        }
+    });
+</script>

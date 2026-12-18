@@ -1,0 +1,22 @@
+<div style="display: grid; gap: 16px; max-width: 448px">
+    <label style="display: flex; align-items: center; gap: 8px"><cape-switch value></cape-switch> Still loading</label>
+    <div id="loading" style="display: grid; gap: 16px">
+        <cape-skeleton height="160" rounded="rounded-cape-card"></cape-skeleton>
+        <cape-skeleton width="60%" height="20"></cape-skeleton>
+        <cape-skeleton variant="text" lines="4"></cape-skeleton>
+    </div>
+    <div id="article" style="display: grid; gap: 16px" hidden>
+        <div style="height: 160px; border-radius: var(--radius-cape-card); background: linear-gradient(to bottom right, #7dd3fc, #10b981)"></div>
+        <div>A weekend on the Halvøya coast path</div>
+        <div>Thirty-one kilometres of cliffs, two ferries and one bakery that opens at six. We walked it in late May, when the path is dry and the huts are still half empty.</div>
+    </div>
+</div>
+
+<script>
+    const loading = document.querySelector('cape-switch');
+
+    loading.addEventListener('change', () => {
+        document.getElementById('loading').hidden = !loading.value;
+        document.getElementById('article').hidden = loading.value;
+    });
+</script>

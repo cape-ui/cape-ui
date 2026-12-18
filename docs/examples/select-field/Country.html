@@ -1,0 +1,24 @@
+<cape-form-field label="Country" description="We deliver to six countries.">
+    <cape-select-field id="country" value="DE"></cape-select-field>
+</cape-form-field>
+<p id="shipping">Shipping to Germany: € 4.90, 1–2 working days</p>
+
+<script>
+    const countries = [
+        { value: 'AT', label: 'Austria', shipping: 6.9, days: '3–4' },
+        { value: 'BE', label: 'Belgium', shipping: 5.9, days: '2–3' },
+        { value: 'DK', label: 'Denmark', shipping: 7.5, days: '3–5' },
+        { value: 'DE', label: 'Germany', shipping: 4.9, days: '1–2' },
+        { value: 'NL', label: 'Netherlands', shipping: 5.9, days: '2–3' },
+        { value: 'SE', label: 'Sweden', shipping: 9.5, days: '4–6' },
+    ];
+    const country = document.getElementById('country');
+
+    country.options = countries;
+
+    country.addEventListener('change', () => {
+        const chosen = countries.find((entry) => entry.value === country.value);
+
+        document.getElementById('shipping').textContent = `Shipping to ${chosen.label}: € ${chosen.shipping.toFixed(2)}, ${chosen.days} working days`;
+    });
+</script>

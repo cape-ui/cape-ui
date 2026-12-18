@@ -1,0 +1,23 @@
+<div style="display: flex; align-items: center; gap: 12px">
+    <cape-button id="send" variant="primary" menu-label="More ways to send">
+        Send invoice
+        <cape-menu-item slot="menu" cape-click="close" data-sent="Scheduled for Monday, 09:00">Schedule for Monday</cape-menu-item>
+        <cape-menu-item slot="menu" cape-click="close" data-sent="Sent as a reminder">Send as reminder</cape-menu-item>
+        <cape-menu-item slot="menu" cape-click="close" data-sent="Downloaded as PDF">Download PDF instead</cape-menu-item>
+    </cape-button>
+    <span id="last-action">Nothing sent yet</span>
+</div>
+
+<script>
+    const lastAction = document.getElementById('last-action');
+
+    document.getElementById('send').addEventListener('click', () => {
+        lastAction.textContent = 'Sent now';
+    });
+
+    document.querySelectorAll('[data-sent]').forEach((item) => {
+        item.addEventListener('click', () => {
+            lastAction.textContent = item.dataset.sent;
+        });
+    });
+</script>

@@ -1,0 +1,44 @@
+<div style="max-width: 384px">
+    <cape-card interactive="false" aria-busy="true">
+        <div id="customer" style="display: grid; gap: 12px" hidden>
+            <div style="display: flex; align-items: center; gap: 12px">
+                <cape-avatar name="Rosalind Achterberg" size="lg"></cape-avatar>
+                <div>
+                    <div>Rosalind Achterberg</div>
+                    <div>Achterberg Bicycles, Utrecht</div>
+                </div>
+            </div>
+            <div>Customer since 2019. Orders spare parts every month and pays within a week.</div>
+            <div><cape-button variant="secondary" size="sm">Load again</cape-button></div>
+        </div>
+        <div id="waiting" style="display: grid; gap: 12px">
+            <div style="display: flex; align-items: center; gap: 12px">
+                <cape-skeleton variant="circle" width="40"></cape-skeleton>
+                <cape-skeleton variant="text" lines="2" width="12rem"></cape-skeleton>
+            </div>
+            <cape-skeleton variant="text" lines="2"></cape-skeleton>
+            <cape-skeleton width="96" height="32"></cape-skeleton>
+        </div>
+    </cape-card>
+</div>
+
+<script>
+    const card = document.querySelector('cape-card');
+    const customer = document.getElementById('customer');
+    const waiting = document.getElementById('waiting');
+
+    function show(loaded) {
+        customer.hidden = !loaded;
+        waiting.hidden = loaded;
+        card.setAttribute('aria-busy', String(!loaded));
+    }
+
+    async function load() {
+        show(false);
+        await new Promise((resolve) => setTimeout(resolve, 1800));
+        show(true);
+    }
+
+    document.querySelector('cape-button').addEventListener('click', load);
+    load();
+</script>

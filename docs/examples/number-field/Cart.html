@@ -1,0 +1,36 @@
+<div class="line" data-price="38" style="display: flex; align-items: center; gap: 16px">
+    <div style="flex: 1">
+        <div>Linen apron, slate</div>
+        <div>€38.00 each, 4 in stock</div>
+    </div>
+    <cape-number-field value="1" stepper min="0" max="4" aria-label="Quantity of Linen apron, slate" decrease-label="One less" increase-label="One more"></cape-number-field>
+    <span class="sum">€38.00</span>
+</div>
+<div class="line" data-price="54" style="display: flex; align-items: center; gap: 16px">
+    <div style="flex: 1">
+        <div>Oak chopping board</div>
+        <div>€54.00 each, 9 in stock</div>
+    </div>
+    <cape-number-field value="2" stepper min="0" max="9" aria-label="Quantity of Oak chopping board" decrease-label="One less" increase-label="One more"></cape-number-field>
+    <span class="sum">€108.00</span>
+</div>
+<div class="line" data-price="12.5" style="display: flex; align-items: center; gap: 16px">
+    <div style="flex: 1">
+        <div>Beeswax polish, 250 ml</div>
+        <div>€12.50 each, 20 in stock</div>
+    </div>
+    <cape-number-field value="3" stepper min="0" max="20" aria-label="Quantity of Beeswax polish, 250 ml" decrease-label="One less" increase-label="One more"></cape-number-field>
+    <span class="sum">€37.50</span>
+</div>
+<div>Total <span id="total">€183.50</span></div>
+
+<script>
+    const lines = [...document.querySelectorAll('.line')];
+    const money = (value) => value.toLocaleString('en-GB', { style: 'currency', currency: 'EUR' });
+    const sumOf = (line) => line.dataset.price * (Number(line.querySelector('cape-number-field').value) || 0);
+
+    lines.forEach((line) => line.addEventListener('change', () => {
+        line.querySelector('.sum').textContent = money(sumOf(line));
+        document.getElementById('total').textContent = money(lines.reduce((sum, each) => sum + sumOf(each), 0));
+    }));
+</script>

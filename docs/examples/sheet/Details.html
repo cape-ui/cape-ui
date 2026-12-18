@@ -1,0 +1,48 @@
+<div style="max-width: 28rem">
+    <button type="button" class="ticket" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 0; text-align: left" data-from="Elif Brandt, Kupferhof Bakery" data-text="Our March invoice lists 19 % instead of 7 % for the bread subscription. Could you correct it and send a new copy?">
+        <span>T-4812</span>
+        <span class="subject" style="flex: 1">Invoice shows the wrong VAT rate</span>
+        <cape-badge variant="warning"><span class="state">Open</span></cape-badge>
+    </button>
+    <button type="button" class="ticket" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 0; text-align: left" data-from="Tomas Wieland, Atelier Nord" data-text="The form accepts the address but it never shows up in the list afterwards.">
+        <span>T-4815</span>
+        <span class="subject" style="flex: 1">Cannot add a second delivery address</span>
+        <cape-badge variant="warning"><span class="state">Open</span></cape-badge>
+    </button>
+</div>
+
+<cape-sheet id="ticket" side="right" panel-class="w-full max-w-lg" close-label="Close" divided body-class="p-4">
+    <p id="text"></p>
+
+    <cape-button slot="footer" id="later" variant="secondary">Later</cape-button>
+    <div slot="footer" style="margin-left: auto">
+        <cape-button id="resolve" variant="cta">Mark as resolved</cape-button>
+    </div>
+</cape-sheet>
+
+<script>
+    const sheet = document.getElementById('ticket');
+    const resolve = document.getElementById('resolve');
+
+    let current = null;
+
+    document.querySelectorAll('.ticket').forEach((ticket) => ticket.addEventListener('click', () => {
+        current = ticket;
+        sheet.title = ticket.querySelector('.subject').textContent;
+        sheet.description = ticket.dataset.from;
+        document.getElementById('text').textContent = ticket.dataset.text;
+        resolve.disabled = 'done' in ticket.dataset;
+        sheet.open = true;
+    }));
+
+    document.getElementById('later').addEventListener('click', () => {
+        sheet.open = false;
+    });
+
+    resolve.addEventListener('click', () => {
+        current.dataset.done = '';
+        current.querySelector('cape-badge').variant = 'success';
+        current.querySelector('.state').textContent = 'Resolved';
+        sheet.open = false;
+    });
+</script>

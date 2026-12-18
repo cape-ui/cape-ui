@@ -1,0 +1,37 @@
+<label style="display: flex; gap: 12px">
+    <cape-checkbox id="terms"></cape-checkbox>
+    <span>I accept the terms of sale of Fernhill Seed Company</span>
+</label>
+<label style="display: flex; gap: 12px">
+    <cape-checkbox id="newsletter" value="true"></cape-checkbox>
+    <span>
+        Send me the monthly seed calendar
+        <span style="display: block">One email a month, no offers.</span>
+    </span>
+</label>
+<label style="display: flex; gap: 12px">
+    <cape-checkbox value="true" disabled></cape-checkbox>
+    <span>Send the order confirmation by email (always on)</span>
+</label>
+<div style="display: flex; align-items: center; gap: 12px">
+    <cape-button id="order" variant="cta" disabled>Place order</cape-button>
+    <span id="result">Accept the terms to go on</span>
+</div>
+
+<script>
+    const terms = document.getElementById('terms');
+    const order = document.getElementById('order');
+    const result = document.getElementById('result');
+
+    let placed = '';
+
+    terms.addEventListener('change', () => {
+        order.disabled = !terms.value;
+        result.textContent = terms.value ? placed : 'Accept the terms to go on';
+    });
+
+    order.addEventListener('click', () => {
+        placed = document.getElementById('newsletter').value ? 'Order placed. The seed calendar arrives monthly.' : 'Order placed.';
+        result.textContent = placed;
+    });
+</script>

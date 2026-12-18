@@ -1,0 +1,28 @@
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+    <cape-button variant="outlined" data-side="bottom">Open</cape-button>
+    <cape-button variant="outlined" data-side="right">Open</cape-button>
+    <cape-button variant="outlined" data-side="bottom" data-option="full">Open</cape-button>
+    <cape-button variant="outlined" data-side="right" data-option="divided">Open</cape-button>
+    <cape-button variant="outlined" data-side="bottom" data-option="handle-only">Open</cape-button>
+</div>
+
+<cape-sheet id="parcel" title="Parcel 4471" description="Tidewell Logistics" close-label="Close" body-class="p-4">
+    <p>Out for delivery since 08:14. Three parcels, 12.4 kg.</p>
+    <cape-button slot="footer" id="close" variant="secondary">Close</cape-button>
+</cape-sheet>
+
+<script>
+    const parcel = document.getElementById('parcel');
+
+    document.querySelectorAll('cape-button[data-side]').forEach((button) => button.addEventListener('click', () => {
+        parcel.side = button.dataset.side;
+        parcel.full = button.dataset.option === 'full';
+        parcel.divided = button.dataset.option === 'divided';
+        parcel.handleOnly = button.dataset.option === 'handle-only';
+        parcel.open = true;
+    }));
+
+    document.getElementById('close').addEventListener('click', () => {
+        parcel.open = false;
+    });
+</script>

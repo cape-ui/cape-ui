@@ -1,0 +1,34 @@
+<form hidden>
+    <cape-text-field aria-label="Project name"></cape-text-field>
+    <cape-button type="submit" variant="primary">Save</cape-button>
+    <cape-button id="cancel" variant="ghost">Cancel</cape-button>
+</form>
+<div id="shown" class="group/edit" style="display: flex; align-items: center; gap: 6px">
+    <h3 id="project">Harbour café refit</h3>
+    <cape-edit-button label="Rename project" size="md"></cape-edit-button>
+</div>
+
+<script>
+    const form = document.querySelector('form');
+    const shown = document.getElementById('shown');
+    const project = document.getElementById('project');
+    const field = document.querySelector('cape-text-field');
+
+    function edit(editing) {
+        form.hidden = !editing;
+        shown.hidden = editing;
+    }
+
+    document.querySelector('cape-edit-button').addEventListener('click', () => {
+        field.value = project.textContent;
+        edit(true);
+        setTimeout(() => field.querySelector('input').select());
+    });
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        project.textContent = field.value.trim() || project.textContent;
+        edit(false);
+    });
+    field.addEventListener('keydown', (event) => event.key === 'Escape' && edit(false));
+    document.getElementById('cancel').addEventListener('click', () => edit(false));
+</script>

@@ -1,0 +1,42 @@
+<div style="max-width: 24rem">
+    <cape-card interactive="false">
+        <div slot="header" style="display: flex; align-items: center; justify-content: space-between">
+            <h4>Order 20418</h4>
+            <cape-badge id="state" variant="warning"><span id="state-text">Awaiting payment</span></cape-badge>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 16px">
+            <span>1 × Walnut desk organiser</span>
+            <span>€ 48.00</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 16px">
+            <span>3 × Linen notebook, A5</span>
+            <span>€ 37.50</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 16px">
+            <span>2 × Brass page markers, set of 6</span>
+            <span>€ 19.80</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 16px">
+            <span>Shipping</span>
+            <span>€ 4.90</span>
+        </div>
+        <div slot="footer" style="display: flex; align-items: center; justify-content: space-between">
+            <strong>Total € 110.20</strong>
+            <cape-button id="pay" variant="cta" size="sm">Pay now</cape-button>
+        </div>
+    </cape-card>
+</div>
+
+<script>
+    const pay = document.getElementById('pay');
+
+    pay.addEventListener('click', async () => {
+        pay.loading = true;
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        pay.loading = false;
+        pay.disabled = true;
+        pay.label = 'Paid';
+        document.getElementById('state').variant = 'success';
+        document.getElementById('state-text').textContent = 'Paid';
+    });
+</script>

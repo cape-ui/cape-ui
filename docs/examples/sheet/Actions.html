@@ -1,0 +1,23 @@
+<div style="display: flex; align-items: center; gap: 12px">
+    <cape-button id="share" variant="secondary">Share itinerary</cape-button>
+    <span id="last">Nothing shared yet</span>
+</div>
+
+<cape-sheet id="ways" title="Share itinerary" description="Lisbon offsite, 14 to 17 May">
+    <cape-menu-item description="Anyone in the workspace can open it" data-result="Link copied">Copy link</cape-menu-item>
+    <cape-menu-item description="To the 12 people on the guest list" data-result="Email sent to 12 guests">Send by email</cape-menu-item>
+    <cape-menu-item description="Two pages, A4" data-result="PDF downloaded">Download as PDF</cape-menu-item>
+</cape-sheet>
+
+<script>
+    const ways = document.getElementById('ways');
+
+    document.getElementById('share').addEventListener('click', () => {
+        ways.open = true;
+    });
+
+    document.querySelectorAll('cape-menu-item').forEach((way) => way.addEventListener('click', () => {
+        document.getElementById('last').textContent = way.dataset.result;
+        ways.open = false;
+    }));
+</script>

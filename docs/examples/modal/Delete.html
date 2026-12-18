@@ -1,0 +1,68 @@
+<div data-report="Quarterly revenue Q3" style="display: flex; align-items: center; justify-content: space-between">
+    <span>Quarterly revenue Q3</span>
+    <cape-button variant="ghost" size="sm">Delete</cape-button>
+</div>
+<div data-report="Churn by plan" style="display: flex; align-items: center; justify-content: space-between">
+    <span>Churn by plan</span>
+    <cape-button variant="ghost" size="sm">Delete</cape-button>
+</div>
+<div data-report="Support workload" style="display: flex; align-items: center; justify-content: space-between">
+    <span>Support workload</span>
+    <cape-button variant="ghost" size="sm">Delete</cape-button>
+</div>
+<div id="none" style="display: flex; align-items: center; justify-content: space-between" hidden>
+    No reports left
+    <cape-button id="restore" variant="outlined" size="sm">Restore</cape-button>
+</div>
+
+<cape-modal id="confirm" size="sm" close-on-backdrop="false">
+    <p>Delete "<span id="pending"></span>"?</p>
+    <p>The report and its 14 scheduled deliveries are removed for everyone. This cannot be undone.</p>
+
+    <cape-button slot="footer" id="keep" variant="secondary" size="sm">Keep report</cape-button>
+    <cape-button slot="footer" id="remove" variant="danger" size="sm">Delete report</cape-button>
+</cape-modal>
+
+<script>
+    const reports = [...document.querySelectorAll('[data-report]')];
+    const none = document.getElementById('none');
+    const modal = document.getElementById('confirm');
+    const keep = document.getElementById('keep');
+    const remove = document.getElementById('remove');
+
+    let pending = null;
+
+    function deleting(busy) {
+        modal.closable = !busy;
+        keep.disabled = busy;
+        remove.loading = busy;
+    }
+
+    reports.forEach((report) => {
+        report.querySelector('cape-button').addEventListener('click', () => {
+            pending = report;
+            document.getElementById('pending').textContent = report.dataset.report;
+            modal.open = true;
+        });
+    });
+
+    keep.addEventListener('click', () => {
+        modal.open = false;
+    });
+
+    remove.addEventListener('click', async () => {
+        deleting(true);
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        pending.hidden = true;
+        none.hidden = reports.some((report) => !report.hidden);
+        deleting(false);
+        modal.open = false;
+    });
+
+    document.getElementById('restore').addEventListener('click', () => {
+        reports.forEach((report) => {
+            report.hidden = false;
+        });
+        none.hidden = true;
+    });
+</script>

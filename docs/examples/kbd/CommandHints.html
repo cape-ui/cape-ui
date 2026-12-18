@@ -1,0 +1,35 @@
+<div id="commands">
+    <button type="button" data-key="r" style="display: flex; width: 100%; justify-content: space-between">
+        Reply
+        <cape-kbd>r</cape-kbd>
+    </button>
+    <button type="button" data-key="e" style="display: flex; width: 100%; justify-content: space-between">
+        Archive
+        <cape-kbd>e</cape-kbd>
+    </button>
+    <button type="button" data-key="s" style="display: flex; width: 100%; justify-content: space-between">
+        Snooze until tomorrow
+        <cape-kbd>s</cape-kbd>
+    </button>
+</div>
+<div id="result">Nothing chosen yet</div>
+
+<script>
+    const done = { r: 'Reply started', e: 'Conversation archived', s: 'Snoozed until 08:00' };
+    const commands = document.getElementById('commands');
+    const result = document.getElementById('result');
+
+    commands.addEventListener('keydown', (event) => {
+        const key = event.key.toLowerCase();
+
+        if (key in done) {
+            result.textContent = done[key];
+        }
+    });
+
+    commands.querySelectorAll('button').forEach((button) => {
+        button.addEventListener('click', () => {
+            result.textContent = done[button.dataset.key];
+        });
+    });
+</script>

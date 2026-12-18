@@ -1,0 +1,17 @@
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px">
+    <cape-form-field id="field" label="Overlay on the cover photo" hint="#0f172a99">
+        <cape-color-picker id="overlay" value="#0f172a99" alpha></cape-color-picker>
+    </cape-form-field>
+    <div style="width: 16rem; height: 6rem; background: linear-gradient(120deg, #f59e0b, #ec4899 55%, #6366f1)">
+        <div id="veil" style="display: flex; align-items: flex-end; height: 100%; padding: 12px; color: white; background-color: #0f172a99">Autumn market, 12 October</div>
+    </div>
+</div>
+
+<script>
+    const overlay = document.getElementById('overlay');
+
+    overlay.addEventListener('change', () => {
+        document.getElementById('field').hint = overlay.value;
+        document.getElementById('veil').style.backgroundColor = overlay.value;
+    });
+</script>
