@@ -25,7 +25,7 @@ export function menuPosition(event, alignRight) {
  * @param {{read: () => object, emit: (name: string, payload?: unknown) => void, http: {get: Function, send: Function}, ask: (code: string, params: object) => Promise<boolean>}} host
  */
 export function createTrash({ read, emit, http, ask }) {
-    const store = createStore({ entries: [], retentionDays: null, loading: true, failed: false, busy: false, selected: new Set(), anchorKey: null, menu: null });
+    const store = createStore({ entries: [], retentionDays: null, loading: true, failed: false, busy: false, selected: new Set(), anchorKey: null, menu: null, sheet: null });
 
     const chosen = () => store.get().entries.filter((entry) => store.get().selected.has(itemKey(entry)));
     const toast = (level, code, params = {}, error = null) => emit('toast', { level, code, params, detail: error ? firstError(error, null) : null });
@@ -84,6 +84,24 @@ export function createTrash({ read, emit, http, ask }) {
         });
     }
 
+    function openSheet(entry) {
+        store.set({
+            sheet: {
+                entry,
+                entries: [
+                    { name: 'restore', count: 1, action: () => restore([entry]) },
+                    { divider: true },
+                    { name: 'purge', count: 1, action: () => purge([entry]) },
+                ],
+            },
+        });
+    }
+
+    function runSheetEntry(entry) {
+        store.set({ sheet: null });
+        entry.action();
+    }
+
     async function restore(items) {
         if (!items.length || store.get().busy) {
             return;
@@ -138,7 +156,7 @@ export function createTrash({ read, emit, http, ask }) {
     }
 
     function keydown(event) {
-        if (store.get().menu || isTyping(event) || document.querySelector('[role="dialog"]')) {
+        if (store.get().menu || store.get().sheet || isTyping(event) || document.querySelector('[role="dialog"]')) {
             return;
         }
 
@@ -177,6 +195,9 @@ export function createTrash({ read, emit, http, ask }) {
         load,
         rowClick,
         openMenu,
+        openSheet,
+        runSheetEntry,
+        closeSheet: () => store.set({ sheet: null }),
         restore,
         purge,
         emptyTrash,

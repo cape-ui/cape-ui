@@ -332,6 +332,7 @@ these rules without one.
 | Thumbnails | `cape-gallery-thumbnails`, `cape-gallery-thumbnail` `data-position`, `cape-gallery-thumbnail-active` `data-position` |  |
 | ToastHost | `cape-toasts`, `cape-toast` `data-variant` | `cape-toast__rail`, `cape-toast__icon`, `cape-toast__title`, `cape-toast__message`, `cape-toast__action`, `cape-toast__close`, `cape-toast__timer` |
 | Tooltip | `cape-tooltip` `data-state` | `cape-tooltip__tip` `data-placement`, `cape-tooltip__arrow` |
+| TrashView |  | `cape-file-manager__compact-trash` |
 | TreeSelect | `cape-tree-select` `data-state` `data-disabled` | `cape-tree-select__trigger` `data-variant` `data-size`, `cape-tree-select__clear`, `cape-tree-select__menu`, `cape-tree-select__search`, `cape-tree-select__list`, `cape-tree-select__heading`, `cape-tree-select__option` `data-state`, `cape-tree-select__footer` |
 | VideoControls | `cape-gallery-video-controls`, `cape-gallery-tool`, `cape-gallery-volume` |  |
 | ViewProfileMenu | `cape-view-profile-menu` | `cape-view-profile-menu__naming`, `cape-view-profile-menu__actions` |

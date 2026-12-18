@@ -101,6 +101,8 @@ The file manager measures its own width, not the window's. Below 768 pixels it c
 - A tap opens a folder or previews a file. Holding a row for half a second starts selecting: rows
   carry check boxes, a tap adds or removes one, and a bar at the bottom offers Download, Move to,
   Copy and Move to trash.
+- In the trash each item is a row of two lines, its original place and the day it was deleted. A
+  tap opens a sheet to put it back or delete it permanently.
 - Tabs, the folder column, the details column and the shortcut list are not shown. Nothing is
   dragged.
 
