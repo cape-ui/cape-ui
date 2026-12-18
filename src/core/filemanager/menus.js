@@ -3,7 +3,7 @@ import { KEYS } from './shortcuts.js';
 const DIVIDER = { divider: true };
 
 /**
- * The lines of the three context menus. Each is `{ name, action, count?, shortcut?, checked?, disabled? }`
+ * The lines of the context menus and of the sheets that replace them on a phone. Each is `{ name, action, count?, shortcut?, checked?, disabled? }`
  * or `{ divider: true }`; the wording and the glyph of a `name` belong to the layer that draws the menu.
  */
 export function createMenus(ctx) {
@@ -80,22 +80,21 @@ export function createMenus(ctx) {
         return single?.type === 'folder' ? withPasteGroup(single.id, currentVolume(), entries) : entries;
     }
 
-    function backgroundEntries() {
-        const { view, contents } = store.get();
-        const sortEntry = (column) => ({ name: 'sort', column, checked: view.sortBy === column, action: () => ctx.sortBy(column) });
-
-        const writing = contents.canWrite
+    function addingEntries() {
+        return store.get().contents.canWrite
             ? [
                 { name: 'newFolder', shortcut: KEYS.newFolder, action: () => ctx.createFolder() },
                 { name: 'uploadFiles', shortcut: KEYS.upload, action: () => ctx.chooseUpload() },
                 { name: 'uploadFolder', action: () => ctx.chooseFolderUpload() },
             ]
             : [];
+    }
 
-        return withPasteGroup(contents.folderId, contents.volume, [
-            ...writing,
-            { name: 'newTab', shortcut: KEYS.newTab, action: () => ctx.openTab() },
-            DIVIDER,
+    function viewEntries() {
+        const { view } = store.get();
+        const sortEntry = (column) => ({ name: 'sort', column, checked: view.sortBy === column, action: () => ctx.sortBy(column) });
+
+        return [
             { name: 'viewList', checked: view.mode === 'list', shortcut: KEYS.list, action: () => ctx.setMode('list') },
             { name: 'viewGrid', checked: view.mode === 'grid', shortcut: KEYS.grid, action: () => ctx.setMode('grid') },
             DIVIDER,
@@ -104,7 +103,53 @@ export function createMenus(ctx) {
             sortEntry('modified'),
             sortEntry('added'),
             sortEntry('size'),
+        ];
+    }
+
+    function backgroundEntries() {
+        const { contents } = store.get();
+
+        return withPasteGroup(contents.folderId, contents.volume, [
+            ...addingEntries(),
+            { name: 'newTab', shortcut: KEYS.newTab, action: () => ctx.openTab() },
+            DIVIDER,
+            ...viewEntries(),
         ]);
+    }
+
+    function optionEntries() {
+        const { contents } = store.get();
+
+        return withPasteGroup(contents.folderId, contents.volume, viewEntries());
+    }
+
+    function sheetEntries(item) {
+        const opening = item.type === 'folder'
+            ? [
+                { name: 'open', action: () => ctx.openItem(item) },
+                { name: 'downloadZip', action: () => ctx.downloadZip([item]) },
+            ]
+            : [
+                { name: 'preview', action: () => ctx.openItem(item) },
+                { name: 'download', action: () => ctx.downloadEach([item]) },
+            ];
+        const copy = { name: 'copy', action: () => ctx.copyToClipboard([item]) };
+        const entries = [
+            ...opening,
+            { name: 'details', action: () => ctx.openDetails(item) },
+            DIVIDER,
+            ...(store.get().contents.canWrite
+                ? [
+                    { name: 'rename', action: () => ctx.startRename(item) },
+                    { name: 'moveTo', action: () => ctx.startMove([item]) },
+                    copy,
+                    DIVIDER,
+                    { name: 'trash', action: () => ctx.remove([item]) },
+                ]
+                : [copy]),
+        ];
+
+        return item.type === 'folder' ? withPasteGroup(item.id, currentVolume(), entries) : entries;
     }
 
     function treeEntries(folder) {
@@ -134,11 +179,21 @@ export function createMenus(ctx) {
     }
 
     function itemContextMenu(event, item) {
+        if (ctx.touchPressed()) {
+            return;
+        }
+
         ctx.selectUnlessSelected(item);
         openAt({ x: event.clientX, y: event.clientY }, itemEntries(ctx.selectedItems()));
     }
 
     function itemActions(event, item) {
+        if (ctx.isCompact()) {
+            ctx.openItemSheet(item);
+
+            return;
+        }
+
         ctx.selectUnlessSelected(item);
 
         const button = event.currentTarget.getBoundingClientRect();
@@ -150,7 +205,7 @@ export function createMenus(ctx) {
     }
 
     function backgroundContextMenu(event) {
-        if (store.get().trashVolume) {
+        if (store.get().trashVolume || ctx.touchPressed()) {
             return;
         }
 
@@ -158,5 +213,5 @@ export function createMenus(ctx) {
         openAt({ x: event.clientX, y: event.clientY }, backgroundEntries());
     }
 
-    return { itemEntries, backgroundEntries, treeEntries, itemContextMenu, itemActions, treeContextMenu, backgroundContextMenu, closeMenu: () => store.set({ menu: null }) };
+    return { itemEntries, backgroundEntries, addingEntries, optionEntries, sheetEntries, treeEntries, itemContextMenu, itemActions, treeContextMenu, backgroundContextMenu, closeMenu: () => store.set({ menu: null }) };
 }

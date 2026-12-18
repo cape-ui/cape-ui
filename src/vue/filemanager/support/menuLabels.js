@@ -15,6 +15,7 @@ const LINES = {
     download: (t) => ({ label: t('Download'), icon: 'cape:outline:arrow-down-tray' }),
     downloadZip: (t) => ({ label: t('Download as ZIP'), icon: 'cape:outline:archive-box-arrow-down' }),
     downloadEach: (t, { count }) => ({ label: t('Download :count files individually', { count }), icon: 'cape:outline:arrow-down-tray' }),
+    details: (t) => ({ label: t('Details'), icon: 'cape:outline:information-circle' }),
     copy: (t) => ({ label: t('Copy'), icon: 'cape:outline:document-duplicate' }),
     rename: (t) => ({ label: t('Rename'), icon: 'cape:outline:pencil-square' }),
     moveTo: (t) => ({ label: t('Move to…'), icon: 'cape:outline:arrows-right-left' }),

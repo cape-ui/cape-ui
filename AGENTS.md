@@ -354,6 +354,8 @@ order of the toolbar and the root element with `useViewWidth()`.
   shortcuts of that page.
 - Inside another page (a tab of a project, a panel beside a form) it takes `embedded` and stands
   in an element with a height. Never put it into another page without `embedded`.
+- Below 768 pixels of its own width it switches to its phone form by itself. Never build a
+  separate mobile view around it, and never hide it on small screens.
 
 ## Showing pictures
 

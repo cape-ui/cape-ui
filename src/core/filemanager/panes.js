@@ -57,8 +57,26 @@ export function createPanes(ctx) {
         store.set({ windowHeight: `${window.innerHeight - ((root?.getBoundingClientRect().top ?? 0) + window.scrollY)}px` });
     }
 
+    let resizeObserver = null;
+
+    function watchWidth() {
+        const root = elements.root?.();
+
+        if (root && typeof ResizeObserver !== 'undefined') {
+            resizeObserver = new ResizeObserver(() => store.set({ windowWidth: root.clientWidth }));
+            resizeObserver.observe(root);
+        }
+    }
+
+    function stopWatchingWidth() {
+        resizeObserver?.disconnect();
+        resizeObserver = null;
+    }
+
     return {
         paneLayout: layout,
+        watchWidth,
+        stopWatchingWidth,
         savePaneWidth,
         toggleInfo,
         fitToViewport,
