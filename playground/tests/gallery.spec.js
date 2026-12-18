@@ -217,6 +217,25 @@ test.describe('lightbox', () => {
         await expect(lightbox(page)).toContainText('Snowfield');
     });
 
+    test('keeps its bars readable over a white picture and the picture above the shadows of its neighbours', async ({ page }) => {
+        await openLightbox(page);
+
+        const surfaces = await lightbox(page).evaluate((node) => [...node.querySelectorAll('.cape-gallery-pill, .cape-gallery-arrow')].map((surface) => getComputedStyle(surface).backgroundColor));
+
+        expect(surfaces.length).toBeGreaterThan(2);
+
+        for (const colour of surfaces) {
+            const [red, green, blue, alpha = 1] = colour.match(/[\d.]+/g).map(Number);
+
+            expect(Math.max(red, green, blue)).toBeLessThan(96);
+            expect(alpha).toBeGreaterThanOrEqual(0.6);
+        }
+
+        const layers = await lightbox(page).evaluate((node) => [...node.querySelectorAll('.cape-gallery-image')].map((image) => getComputedStyle(image.parentElement).zIndex));
+
+        expect(layers).toEqual(['10']);
+    });
+
     test('steps with the keyboard', async ({ page }) => {
         await openLightbox(page);
         await page.keyboard.press('ArrowRight');

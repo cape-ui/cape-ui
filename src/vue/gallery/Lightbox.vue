@@ -126,7 +126,7 @@ defineExpose({ close: controller.close });
                         v-for="slide in view.slides"
                         :key="slide.position"
                         class="absolute inset-0 flex items-center justify-center"
-                        :class="slidePadding(slide.image)"
+                        :class="[slidePadding(slide.image), slide.position === 0 ? 'z-10' : '']"
                         :style="{ transform: `translate3d(${slide.position * 100}%, 0, 0)` }"
                     >
                         <video
@@ -288,9 +288,10 @@ defineExpose({ close: controller.close });
 @layer theme, base, components, utilities, cape;
 
 @layer cape {
+    /* A tint of its own, so white controls stay readable over a white picture as over the dark backdrop. */
     .cape-gallery-pill {
         pointer-events: auto;
-        background-color: rgb(255 255 255 / 0.1);
+        background-color: rgb(48 48 48 / 0.7);
         box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15), 0 10px 30px -10px rgb(0 0 0 / 0.6);
         backdrop-filter: blur(16px) saturate(160%);
     }
@@ -317,14 +318,14 @@ defineExpose({ close: controller.close });
     }
 
     .cape-gallery-arrow {
-        background-color: rgb(255 255 255 / 0.1);
+        background-color: rgb(48 48 48 / 0.7);
         color: white;
         box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15);
         backdrop-filter: blur(12px);
     }
 
     .cape-gallery-arrow:hover {
-        background-color: rgb(255 255 255 / 0.2);
+        background-color: rgb(72 72 72 / 0.8);
     }
 
     @media (hover: none) {
