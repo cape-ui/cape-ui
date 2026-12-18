@@ -23,6 +23,6 @@ defineEmits([
     >
         <Icon name="cape:solid:search" class="size-4 shrink-0" />
         <span class="max-sm:hidden">{{ label }}</span>
-        <kbd v-if="shortcut" class="ms-auto rounded-md px-1.5 py-0.5 font-sans text-xs text-cape-neutral-500 dark:text-cape-neutral-400 ring-1 ring-cape-neutral-200 max-sm:hidden dark:ring-white/10">{{ shortcut }}</kbd>
+        <kbd v-if="shortcut" class="ms-auto rounded-md pointer-coarse:hidden px-1.5 py-0.5 font-sans text-xs text-cape-neutral-500 dark:text-cape-neutral-400 ring-1 ring-cape-neutral-200 max-sm:hidden dark:ring-white/10">{{ shortcut }}</kbd>
     </button>
 </template>

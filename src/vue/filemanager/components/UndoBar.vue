@@ -34,7 +34,7 @@ const { controller } = useController(createUndoBar, { read: () => props, emit })
             <span class="whitespace-nowrap">{{ notice.message }}</span>
             <button type="button" class="inline-flex h-7 items-center gap-2 rounded-full bg-white/15 px-3 font-medium hover:bg-white/25" @click="emit('undo')">
                 {{ t('Undo') }}
-                <kbd class="rounded-cape-control bg-white/15 px-1 font-sans text-xs text-white/80">{{ KEYS.undo }}</kbd>
+                <kbd class="rounded-cape-control bg-white/15 px-1 font-sans text-xs text-white/80 pointer-coarse:hidden">{{ KEYS.undo }}</kbd>
             </button>
             <button type="button" class="flex h-7 w-7 items-center justify-center rounded-full text-white/70 hover:bg-white/15 hover:text-white" :aria-label="t('Close')" @click="emit('close')">
                 <Icon name="cape:outline:x-mark" class="h-4 w-4" />
