@@ -1,8 +1,8 @@
 # Changelog
 
-Until 1.0.0 a minor version may change options, events and class names. Such changes are listed here.
+Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
-## 0.1.1
+## 1.0.0
 
 - The package is called `@cape-ui/cape-ui`. Up to 0.1.0 it was `@aaix/cape-ui`; change the name in the install, the
   imports, the stylesheet and the CDN links.
