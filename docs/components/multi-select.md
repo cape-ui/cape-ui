@@ -9,7 +9,7 @@ description: Several values from one short list of checkboxes.
 Several values from one short list of checkboxes, without a search box. Pick it when every option fits on screen at once; for a list worth searching or one that comes from the server take [MultiCombobox](./multi-combobox), and for a handful of switches that should stay visible take [OptionStrip](./option-strip).
 
 ```js
-import { MultiSelect } from 'cape-ui/vue';
+import { MultiSelect } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

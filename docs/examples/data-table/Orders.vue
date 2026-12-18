@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted } from 'vue';
-import { Badge, Combobox, DataTable, SearchInput, SortButton, useDataTable, useViewWidth } from 'cape-ui/vue';
+import { Badge, Combobox, DataTable, SearchInput, SortButton, useDataTable, useViewWidth } from '@cape-ui/cape-ui/vue';
 import { createOrdersClient, ORDER_STATUSES, ORDER_STATUS_VARIANTS } from '../_support/orders.js';
 
 const DEFAULTS = { q: '', status: '', sort: 'placed_at', dir: 'desc', page: 1, perPage: 5 };

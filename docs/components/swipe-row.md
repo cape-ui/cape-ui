@@ -9,7 +9,7 @@ description: A row of slides a thumb moves through, one per view.
 A row of slides a thumb moves through: one `SwipeSlide` per view, snapping into place, a dot per slide underneath and no scrollbar. By default it is a swipe row on a phone only and an ordinary flex row from the `sm` breakpoint up, because a pointer handles a wide row well.
 
 ```js
-import { SwipeRow, SwipeSlide } from 'cape-ui/vue';
+import { SwipeRow, SwipeSlide } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

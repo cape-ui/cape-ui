@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, FormField, Icon, IconButton, TextField } from 'cape-ui/vue';
+import { Button, FormField, Icon, IconButton, TextField } from '@cape-ui/cape-ui/vue';
 
 const key = ref('qb_live_7f3a91c2e84d4b06a5d2');
 const shown = ref(false);

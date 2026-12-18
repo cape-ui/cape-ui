@@ -6,7 +6,7 @@ Every step shows its code in tabs, one per framework. The choice holds on every 
 
 ```bash flavour=vue
 # Needs Vue 3.4 or newer and Tailwind CSS 4.
-npm install cape-ui
+npm install @cape-ui/cape-ui
 ```
 
 ```html flavour=html
@@ -26,9 +26,9 @@ A page can load everything from a CDN. This is a whole page: save it as a file a
     <head>
         <meta charset="utf-8" />
         <title>Berth booking</title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cape-ui/dist/cape.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/cape.css" />
         <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/cape-ui/dist/vue/cape.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/vue/cape.js"></script>
     </head>
     <body>
         <div id="app">
@@ -53,8 +53,8 @@ A page can load everything from a CDN. This is a whole page: save it as a file a
     <head>
         <meta charset="utf-8" />
         <title>Berth booking</title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cape-ui/dist/cape.css" />
-        <script src="https://cdn.jsdelivr.net/npm/cape-ui/dist/html/cape.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/cape.css" />
+        <script src="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/html/cape.js"></script>
     </head>
     <body>
         <cape-text-field aria-label="Boat name"></cape-text-field>
@@ -82,7 +82,7 @@ same for all.
 
 The addresses carry no version and therefore load the newest one. A new version can take a few days
 to arrive, because the CDN and browsers keep files for a while. To stay on one version, write it into the
-address: `cape-ui@0.1.1`. The files can also be copied from the package and served by the
+address: `@cape-ui/cape-ui@0.1.1`. The files can also be copied from the package and served by the
 application.
 
 For a layout of its own the page can add Tailwind CSS as well. Cape tells it its tokens, so
@@ -109,7 +109,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
     plugins: [vue(), tailwindcss()],
-    optimizeDeps: { exclude: ['cape-ui'] },
+    optimizeDeps: { exclude: ['@cape-ui/cape-ui'] },
 });
 ```
 
@@ -124,9 +124,9 @@ twice, and toasts, confirmations and provided icons do not arrive.
 
 ```css flavour=vue
 @import 'tailwindcss';
-@import 'cape-ui/css/theme.css';
+@import '@cape-ui/cape-ui/css/theme.css';
 
-@source '../node_modules/cape-ui/src';
+@source '../node_modules/@cape-ui/cape-ui/src';
 
 @custom-variant dark (&:where(.dark, .dark *));
 ```
@@ -140,8 +140,8 @@ With a build, the stylesheet that imports Tailwind CSS 4 adds these lines:
 
 | Line | Purpose |
 | --- | --- |
-| `@import 'cape-ui/css/theme.css'` | Declares the design tokens. The components use the utilities generated from them (`bg-cape-primary-500`, `rounded-cape-control`, `h-cape-control`). |
-| `@source '…/node_modules/cape-ui/src'` | Lets Tailwind see the classes inside the package. The path is relative to the stylesheet. Without it the components render unstyled. |
+| `@import '@cape-ui/cape-ui/css/theme.css'` | Declares the design tokens. The components use the utilities generated from them (`bg-cape-primary-500`, `rounded-cape-control`, `h-cape-control`). |
+| `@source '…/node_modules/@cape-ui/cape-ui/src'` | Lets Tailwind see the classes inside the package. The path is relative to the stylesheet. Without it the components render unstyled. |
 | `@custom-variant dark …` | Switches dark mode by a class instead of the system setting. |
 
 The components switch to dark mode with the `dark` class on an ancestor, usually `<html>`.
@@ -151,8 +151,8 @@ Changing tokens is covered in [Theming](/theming).
 
 ```js flavour=vue
 import { createApp } from 'vue';
-import { cape } from 'cape-ui/vue';
-import { createHttpClient } from 'cape-ui';
+import { cape } from '@cape-ui/cape-ui/vue';
+import { createHttpClient } from '@cape-ui/cape-ui';
 import App from './App.vue';
 
 createApp(App)
@@ -168,7 +168,7 @@ createApp(App)
 ```
 
 ```html flavour=html
-<script src="https://cdn.jsdelivr.net/npm/cape-ui/dist/html/cape.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/html/cape.js"></script>
 <script>
     Cape.configure({
         t: (key, replace) => i18n.translate(key, replace),
@@ -234,7 +234,7 @@ The built-in client is `httpClient`. `createHttpClient(options)` builds one with
 application's headers:
 
 ```js
-import { createHttpClient } from 'cape-ui';
+import { createHttpClient } from '@cape-ui/cape-ui';
 
 const http = createHttpClient({
     headers: () => ({

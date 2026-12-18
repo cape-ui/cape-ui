@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { FormField, TextField } from 'cape-ui/vue';
+import { FormField, TextField } from '@cape-ui/cape-ui/vue';
 
 const name = ref('Juniper Street Barbers');
 </script>

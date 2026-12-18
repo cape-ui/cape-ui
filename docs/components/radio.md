@@ -9,7 +9,7 @@ description: One choice out of a few that are all visible.
 One choice out of a few options that are all on show. `RadioGroup` holds the value and hands it to the `Radio` buttons inside; each `Radio` sits in a `<label>` with its words.
 
 ```js
-import { Radio, RadioGroup } from 'cape-ui/vue';
+import { Radio, RadioGroup } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

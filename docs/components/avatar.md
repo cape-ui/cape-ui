@@ -9,7 +9,7 @@ description: A round face for a person or an agent.
 A round face for a person or an agent. Without a picture, or when the picture fails to load, the initials of `name` keep the shape.
 
 ```js
-import { Avatar } from 'cape-ui/vue';
+import { Avatar } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

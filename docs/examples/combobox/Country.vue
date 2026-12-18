@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Combobox, FormField } from 'cape-ui/vue';
+import { Combobox, FormField } from '@cape-ui/cape-ui/vue';
 
 const countries = {
     AT: 'Austria', BE: 'Belgium', BG: 'Bulgaria', HR: 'Croatia', CZ: 'Czechia', DK: 'Denmark',

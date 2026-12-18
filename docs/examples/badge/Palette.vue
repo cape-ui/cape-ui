@@ -1,5 +1,5 @@
 <script setup>
-import { Badge, provideTheme } from 'cape-ui/vue';
+import { Badge, provideTheme } from '@cape-ui/cape-ui/vue';
 
 provideTheme({
     badge: {

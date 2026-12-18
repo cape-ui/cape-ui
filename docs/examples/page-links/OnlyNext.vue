@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { PageLinks } from 'cape-ui/vue';
+import { PageLinks } from '@cape-ui/cape-ui/vue';
 
 const opened = ref(false);
 const next = { label: 'Setting up payroll for a team that is paid weekly and monthly', href: '#/handbook/payroll' };

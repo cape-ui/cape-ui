@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Breadcrumbs } from 'cape-ui/vue';
+import { Breadcrumbs } from '@cape-ui/cape-ui/vue';
 
 const items = [
     { label: 'Customers', href: '#/customers' },

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, reactive } from 'vue';
-import { SortButton } from 'cape-ui/vue';
+import { SortButton } from '@cape-ui/cape-ui/vue';
 
 const crews = [
     { name: 'Harbour Rowing Club', races: 14, wins: 9, best: 412 },

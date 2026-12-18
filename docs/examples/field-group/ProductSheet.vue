@@ -1,6 +1,6 @@
 <script setup>
 import { reactive } from 'vue';
-import { ChoiceSegment, EditSegment, FieldGroup, FieldSegment } from 'cape-ui/vue';
+import { ChoiceSegment, EditSegment, FieldGroup, FieldSegment } from '@cape-ui/cape-ui/vue';
 
 const shipping = [
     { value: 'parcel', label: 'Parcel', hint: 'Up to 30 kg', state: 'success' },

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, FileField } from 'cape-ui/vue';
+import { Button, FileField } from '@cape-ui/cape-ui/vue';
 
 const file = ref(null);
 const sending = ref(false);

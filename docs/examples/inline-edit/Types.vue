@@ -1,6 +1,6 @@
 <script setup>
 import { reactive } from 'vue';
-import { InlineEdit } from 'cape-ui/vue';
+import { InlineEdit } from '@cape-ui/cape-ui/vue';
 
 const value = reactive({ text: 'Harbour office', decimal: 12.5, integer: 3, textarea: 'Ring twice.\nThe bell is quiet.' });
 </script>

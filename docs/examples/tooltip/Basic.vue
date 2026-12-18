@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Badge, Button, Tooltip } from 'cape-ui/vue';
+import { Badge, Button, Tooltip } from '@cape-ui/cape-ui/vue';
 
 const synced = ref('2 minutes ago');
 </script>

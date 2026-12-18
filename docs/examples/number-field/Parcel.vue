@@ -1,6 +1,6 @@
 <script setup>
 import { computed, reactive } from 'vue';
-import { FormField, NumberField } from 'cape-ui/vue';
+import { FormField, NumberField } from '@cape-ui/cape-ui/vue';
 
 const parcel = reactive({ weight: 34, length: 80, girth: 120 });
 

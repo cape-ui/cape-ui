@@ -9,7 +9,7 @@ description: A sun or moon button that asks for the other colour scheme.
 A sun or moon button that asks for the other colour scheme. It only reports the wish as its value; putting the scheme into effect is the application's part.
 
 ```js
-import { ThemeToggle } from 'cape-ui/vue';
+import { ThemeToggle } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

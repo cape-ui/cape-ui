@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Badge, Button, ToastHost, provideToasts, useToast } from 'cape-ui/vue';
+import { Badge, Button, ToastHost, provideToasts, useToast } from '@cape-ui/cape-ui/vue';
 
 provideToasts();
 

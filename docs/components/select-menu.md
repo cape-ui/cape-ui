@@ -10,7 +10,7 @@ description: One of a short list, picked from a styled menu.
 One value from a short list, picked from the library's own menu instead of the browser's. It is the [Combobox](./combobox) without its search box: take it when the list is short enough that nobody would type to search it.
 
 ```js
-import { SelectMenu } from 'cape-ui/vue';
+import { SelectMenu } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

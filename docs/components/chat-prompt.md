@@ -9,7 +9,7 @@ description: The message field of a chat.
 The message field of a chat: it grows with its text and sends on Enter. Empty or blank text never sends, and a word still being composed with an input method does not either.
 
 ```js
-import { ChatPrompt } from 'cape-ui/vue';
+import { ChatPrompt } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

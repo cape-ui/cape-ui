@@ -1,5 +1,5 @@
 <script setup>
-import { SwipeRow, SwipeSlide } from 'cape-ui/vue';
+import { SwipeRow, SwipeSlide } from '@cape-ui/cape-ui/vue';
 
 const figures = [
     { label: 'Bookings this week', value: '184', change: '+12 on last week' },

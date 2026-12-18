@@ -1,5 +1,5 @@
 <script setup>
-import { FieldGroup, FieldSegment } from 'cape-ui/vue';
+import { FieldGroup, FieldSegment } from '@cape-ui/cape-ui/vue';
 
 const states = ['neutral', 'success', 'warning', 'danger'];
 </script>

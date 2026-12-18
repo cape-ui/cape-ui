@@ -12,7 +12,7 @@ width all views share and carries two classes: the shared `cape-view` and its ow
 
 ```vue flavour=vue
 <script setup>
-import { useViewWidth } from 'cape-ui/vue';
+import { useViewWidth } from '@cape-ui/cape-ui/vue';
 
 const { root, rootStyle } = useViewWidth();
 </script>

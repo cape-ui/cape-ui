@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { PageFooter } from 'cape-ui/vue';
+import { PageFooter } from '@cape-ui/cape-ui/vue';
 
 const links = ['Imprint', 'Privacy', 'Terms of delivery'];
 const chosen = ref('');

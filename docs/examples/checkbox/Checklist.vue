@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Checkbox } from 'cape-ui/vue';
+import { Checkbox } from '@cape-ui/cape-ui/vue';
 
 const steps = ref([
     { text: 'Count the till', done: true },

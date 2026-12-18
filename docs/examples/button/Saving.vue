@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button } from 'cape-ui/vue';
+import { Button } from '@cape-ui/cape-ui/vue';
 
 const saving = ref(false);
 const savedAt = ref(null);

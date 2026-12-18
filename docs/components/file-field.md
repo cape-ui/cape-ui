@@ -9,7 +9,7 @@ description: A drop zone that picks files and lists what was chosen.
 A drop zone that opens the file picker on click and takes files dropped on it. The value is the chosen `File`, or a `FileList` with `multiple`; the field lists what was chosen and lets each file be removed.
 
 ```js
-import { FileField } from 'cape-ui/vue';
+import { FileField } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

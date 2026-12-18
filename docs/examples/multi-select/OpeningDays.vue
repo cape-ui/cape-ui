@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { FormField, MultiSelect } from 'cape-ui/vue';
+import { FormField, MultiSelect } from '@cape-ui/cape-ui/vue';
 
 const days = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday' };
 const hours = { mon: '9 – 18', tue: '9 – 18', wed: '9 – 13', thu: '9 – 20', fri: '9 – 18', sat: '10 – 14' };

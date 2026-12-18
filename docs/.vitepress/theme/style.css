@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import 'cape-ui/css/theme.css';
+@import '@cape-ui/cape-ui/css/theme.css';
 
 @source '../../../src';
 @source '../../../playground/src';

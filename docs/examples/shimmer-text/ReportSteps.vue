@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, ShimmerText } from 'cape-ui/vue';
+import { Button, ShimmerText } from '@cape-ui/cape-ui/vue';
 
 const STEPS = ['Collecting the orders of March …', 'Adding up revenue per region …', 'Drawing the charts …'];
 const step = ref('');

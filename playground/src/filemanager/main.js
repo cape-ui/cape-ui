@@ -1,5 +1,5 @@
 import { createApp, h } from 'vue';
-import { FileManager, cape } from 'cape-ui/vue';
+import { FileManager, cape } from '@cape-ui/cape-ui/vue';
 import { ENDPOINTS, contentsOf, createMemoryBackend, tree } from './backend.js';
 import '../style.css';
 

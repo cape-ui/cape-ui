@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, Tooltip } from 'cape-ui/vue';
+import { Button, Tooltip } from '@cape-ui/cape-ui/vue';
 
 const seats = ref(5);
 const limit = 5;

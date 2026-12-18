@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, Separator } from 'cape-ui/vue';
+import { Button, Separator } from '@cape-ui/cape-ui/vue';
 
 const last = ref('Nothing done yet');
 </script>

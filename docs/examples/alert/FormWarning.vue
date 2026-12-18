@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Alert, Button, TextField } from 'cape-ui/vue';
+import { Alert, Button, TextField } from '@cape-ui/cape-ui/vue';
 
 const iban = ref('');
 const saved = ref(false);

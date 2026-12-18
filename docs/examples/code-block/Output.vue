@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, CodeBlock } from 'cape-ui/vue';
+import { Button, CodeBlock } from '@cape-ui/cape-ui/vue';
 
 const lines = ['Reading 214 orders from Northgate', 'Booking 198 parcels with Fleetwing', 'Booking 16 parcels with Postal Union', 'Printing 428 labels on packing-2', 'Done in 41 seconds'];
 

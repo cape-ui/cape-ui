@@ -10,7 +10,7 @@ description: A modal around a form, with Cancel and Save already in place.
 A modal around a form, with Cancel and Save already in place. Enter in a field and the submit button both emit `submit`; everything that closes it emits `cancel`.
 
 ```js
-import { FormModal } from 'cape-ui/vue';
+import { FormModal } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

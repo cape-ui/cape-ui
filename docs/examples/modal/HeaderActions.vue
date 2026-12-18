@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Badge, Button, Modal } from 'cape-ui/vue';
+import { Badge, Button, Modal } from '@cape-ui/cape-ui/vue';
 
 const open = ref(false);
 const approved = ref(false);

@@ -1,5 +1,5 @@
 <script setup>
-import { Table } from 'cape-ui/vue';
+import { Table } from '@cape-ui/cape-ui/vue';
 
 const rooms = [
     { name: 'Fjord', seats: 8, note: 'Screen\nWhiteboard' },

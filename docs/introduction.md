@@ -72,8 +72,8 @@ of every component page shows it.
 
 | Import | Contents |
 | --- | --- |
-| `cape-ui` | the core: controllers, theme, style tables, formatting, the request client |
-| `cape-ui/css/theme.css` | design tokens (`cape-*`) |
+| `@cape-ui/cape-ui` | the core: controllers, theme, style tables, formatting, the request client |
+| `@cape-ui/cape-ui/css/theme.css` | design tokens (`cape-*`) |
 
 ## Requirements
 

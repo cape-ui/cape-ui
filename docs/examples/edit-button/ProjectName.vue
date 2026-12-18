@@ -1,6 +1,6 @@
 <script setup>
 import { nextTick, ref } from 'vue';
-import { Button, EditButton, TextField } from 'cape-ui/vue';
+import { Button, EditButton, TextField } from '@cape-ui/cape-ui/vue';
 
 const name = ref('Harbour café refit');
 const draft = ref('');

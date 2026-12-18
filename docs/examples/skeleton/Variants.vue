@@ -1,5 +1,5 @@
 <script setup>
-import { Skeleton } from 'cape-ui/vue';
+import { Skeleton } from '@cape-ui/cape-ui/vue';
 </script>
 
 <template>

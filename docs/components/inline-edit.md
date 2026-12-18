@@ -10,7 +10,7 @@ description: Edit a value in the place where it is shown.
 Edit a single value where it is shown, without a form around it: the pencil opens the field, Enter saves, Esc cancels. The component never saves on its own; it hands you the new value and you report back through `saving` and `error`.
 
 ```js
-import { InlineEdit } from 'cape-ui/vue';
+import { InlineEdit } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Avatar, SwipeRow, SwipeSlide } from 'cape-ui/vue';
+import { Avatar, SwipeRow, SwipeSlide } from '@cape-ui/cape-ui/vue';
 
 const reviews = [
     { name: 'Margit Sørensen', place: 'Guest in cabin 4', text: 'Woke up to fog over the lake and a basket of warm rolls at the door. We stayed two days longer than planned.' },

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Skeleton, Switch } from 'cape-ui/vue';
+import { Skeleton, Switch } from '@cape-ui/cape-ui/vue';
 
 const loading = ref(true);
 </script>

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, reactive } from 'vue';
-import { Button, Combobox, FilterPanel, FormField, Icon, IconButton, NumberField, Switch, useFilterPanelDock } from 'cape-ui/vue';
+import { Button, Combobox, FilterPanel, FormField, Icon, IconButton, NumberField, Switch, useFilterPanelDock } from '@cape-ui/cape-ui/vue';
 
 const shipments = [
     { id: 'SH-7731', to: 'Bluebird Cycles, Utrecht', carrier: 'Kestrel Parcel', weight: 12, late: false },

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { InlineEdit } from 'cape-ui/vue';
+import { InlineEdit } from '@cape-ui/cape-ui/vue';
 
 const note = ref(null);
 const saving = ref(false);

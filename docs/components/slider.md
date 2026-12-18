@@ -9,7 +9,7 @@ description: Picks a number from a range or one of a few named stops.
 Picks a value by dragging: a number between `min` and `max`, or one of a few named stops given as `options`. The value follows the pointer, `commit` fires once when it lets go.
 
 ```js
-import { Slider } from 'cape-ui/vue';
+import { Slider } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

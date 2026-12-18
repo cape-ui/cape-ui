@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Alert, Button } from 'cape-ui/vue';
+import { Alert, Button } from '@cape-ui/cape-ui/vue';
 
 const visible = ref(true);
 </script>

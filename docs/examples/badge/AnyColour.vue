@@ -1,5 +1,5 @@
 <script setup>
-import { Badge } from 'cape-ui/vue';
+import { Badge } from '@cape-ui/cape-ui/vue';
 
 const classes = [
     { name: 'Dinghy', color: '#0ea5e9' },

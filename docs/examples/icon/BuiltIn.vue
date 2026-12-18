@@ -1,5 +1,5 @@
 <script setup>
-import { BUILTIN_ICONS, Icon } from 'cape-ui/vue';
+import { BUILTIN_ICONS, Icon } from '@cape-ui/cape-ui/vue';
 
 const names = Object.keys(BUILTIN_ICONS).sort().map((name) => `cape:${name}`);
 </script>

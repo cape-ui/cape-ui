@@ -10,7 +10,7 @@ description: A framed surface for one thing, with room for a picture, a header a
 A framed surface for one thing: an order, a product, a plan. `Card` brings the frame and the spacing of its parts; `CardMedia` is the picture area on top. A card reacts to the pointer by default, so set `interactive` to `false` on one that only shows something.
 
 ```js
-import { Card, CardMedia } from 'cape-ui/vue';
+import { Card, CardMedia } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

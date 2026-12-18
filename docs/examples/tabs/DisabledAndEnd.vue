@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, Tabs } from 'cape-ui/vue';
+import { Button, Tabs } from '@cape-ui/cape-ui/vue';
 
 const tab = ref('members');
 const invitations = ref([]);

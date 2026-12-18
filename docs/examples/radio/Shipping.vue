@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Radio, RadioGroup } from 'cape-ui/vue';
+import { Radio, RadioGroup } from '@cape-ui/cape-ui/vue';
 
 const methods = [
     { value: 'standard', name: 'Standard', detail: '3 to 5 working days', price: 4.9 },

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Slider } from 'cape-ui/vue';
+import { Slider } from '@cape-ui/cape-ui/vue';
 
 const volume = ref(40);
 const roast = ref('medium');

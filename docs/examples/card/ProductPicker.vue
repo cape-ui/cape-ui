@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Badge, Card, CardMedia } from 'cape-ui/vue';
+import { Badge, Card, CardMedia } from '@cape-ui/cape-ui/vue';
 
 const lamps = [
     { id: 'fjord', name: 'Fjord table lamp', price: '€ 89', stock: 'In stock', colours: 'from-sky-300 to-indigo-500' },

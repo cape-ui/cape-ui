@@ -1,6 +1,6 @@
 <script setup>
 import { ref, watch } from 'vue';
-import { FormField, TextField } from 'cape-ui/vue';
+import { FormField, TextField } from '@cape-ui/cape-ui/vue';
 
 const taken = ['harbour', 'atelier', 'demo'];
 

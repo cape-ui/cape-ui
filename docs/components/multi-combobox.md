@@ -9,7 +9,7 @@ description: Several values from a list you search by typing.
 Several values from a searchable list, ticked with checkboxes while the list stays open. Pick it over [MultiSelect](./multi-select) when the list is long enough to search or comes from the server, and over [Combobox](./combobox) when more than one answer is allowed.
 
 ```js
-import { MultiCombobox } from 'cape-ui/vue';
+import { MultiCombobox } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

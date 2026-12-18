@@ -10,7 +10,7 @@ description: Starts an action or leads somewhere.
 Starts an action or leads somewhere. With `href` it renders as a link and keeps the same look.
 
 ```js
-import { Button } from 'cape-ui/vue';
+import { Button } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

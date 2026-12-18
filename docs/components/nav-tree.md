@@ -10,7 +10,7 @@ description: The grouped list of links in a sidebar, with the current page marke
 The grouped list of links in a sidebar. It marks the item whose `href` equals `current`; which page is current is for the application to say.
 
 ```js
-import { NavTree } from 'cape-ui/vue';
+import { NavTree } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

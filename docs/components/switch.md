@@ -9,7 +9,7 @@ description: Turns something on or off, with immediate effect.
 Turns a setting on or off, with effect at once. Where the answer only counts once a form is sent, a `Checkbox` is the better fit.
 
 ```js
-import { Switch } from 'cape-ui/vue';
+import { Switch } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

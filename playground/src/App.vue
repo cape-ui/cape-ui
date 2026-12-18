@@ -1,6 +1,6 @@
 <script setup>
 import IconOverride from './IconOverride.vue';
-import { WysiwygEditor } from 'cape-ui/vue/wysiwyg';
+import { WysiwygEditor } from '@cape-ui/cape-ui/vue/wysiwyg';
 import { ref } from 'vue';
 import {
     Alert,
@@ -56,7 +56,7 @@ import {
     provideToasts,
     useConfirm,
     useToast,
-} from 'cape-ui/vue';
+} from '@cape-ui/cape-ui/vue';
 import SignInPanel from '../../src/blocks/vue/sign-in/SignInPanel.vue';
 import { ICONS } from './icons.js';
 

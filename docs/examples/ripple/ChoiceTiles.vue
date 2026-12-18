@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { vRipple } from 'cape-ui/vue';
+import { vRipple } from '@cape-ui/cape-ui/vue';
 
 const plans = [
     { key: 'solo', name: 'Solo', price: '€ 9', detail: '1 seat, 5 projects' },

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { BUILTIN_ICONS, FormField, Icon, IconPicker, TextField } from 'cape-ui/vue';
+import { BUILTIN_ICONS, FormField, Icon, IconPicker, TextField } from '@cape-ui/cape-ui/vue';
 
 const icons = Object.keys(BUILTIN_ICONS)
     .filter((name) => name.startsWith('solid:'))

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Slider } from 'cape-ui/vue';
+import { Slider } from '@cape-ui/cape-ui/vue';
 
 const stops = [
     { value: 'draft', label: 'Draft', size: '0.4 MB', use: 'Good for a quick look by email.' },

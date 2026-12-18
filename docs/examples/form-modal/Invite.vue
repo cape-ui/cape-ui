@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, FormField, FormModal, OptionStrip, TextField } from 'cape-ui/vue';
+import { Button, FormField, FormModal, OptionStrip, TextField } from '@cape-ui/cape-ui/vue';
 
 const open = ref(false);
 const busy = ref(false);

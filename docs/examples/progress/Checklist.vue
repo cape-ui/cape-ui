@@ -1,6 +1,6 @@
 <script setup>
 import { computed, reactive } from 'vue';
-import { Checkbox, Progress } from 'cape-ui/vue';
+import { Checkbox, Progress } from '@cape-ui/cape-ui/vue';
 
 const steps = reactive([
     { label: 'Add your shop logo', done: true },

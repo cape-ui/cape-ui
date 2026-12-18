@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, Modal } from 'cape-ui/vue';
+import { Button, Modal } from '@cape-ui/cape-ui/vue';
 
 const open = ref(false);
 

@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { withBase } from 'vitepress';
-import { Card, Icon } from 'cape-ui/vue';
+import { Card, Icon } from '@cape-ui/cape-ui/vue';
 import { useCodeFlavour } from '../codeFlavour.js';
 import { FRAMEWORKS } from '../frameworks.js';
 

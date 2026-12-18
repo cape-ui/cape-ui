@@ -1,6 +1,6 @@
 <script setup>
 import { reactive, ref } from 'vue';
-import { Button, FormField, TextField } from 'cape-ui/vue';
+import { Button, FormField, TextField } from '@cape-ui/cape-ui/vue';
 
 const form = reactive({ name: '', email: '', password: '' });
 const errors = reactive({ name: '', email: '', password: '' });

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { openLightbox, vPreloadImage } from 'cape-ui/vue';
+import { openLightbox, vPreloadImage } from '@cape-ui/cape-ui/vue';
 import { pictures } from '../_support/pictures.js';
 
 const images = pictures(8);

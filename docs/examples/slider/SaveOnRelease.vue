@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Slider } from 'cape-ui/vue';
+import { Slider } from '@cape-ui/cape-ui/vue';
 
 const threshold = ref(18);
 const status = ref('Saved: alert below 18 °C');

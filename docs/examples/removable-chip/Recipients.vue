@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, RemovableChip, TextField } from 'cape-ui/vue';
+import { Button, RemovableChip, TextField } from '@cape-ui/cape-ui/vue';
 
 const recipients = ref(['ada@larkspur-travel.example', 'joaquin@larkspur-travel.example']);
 const draft = ref('');

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { ThemeToggle } from 'cape-ui/vue';
+import { ThemeToggle } from '@cape-ui/cape-ui/vue';
 
 const dark = ref(false);
 </script>

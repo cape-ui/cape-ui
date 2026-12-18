@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { FormField, NumberField } from 'cape-ui/vue';
+import { FormField, NumberField } from '@cape-ui/cape-ui/vue';
 
 const net = ref(64.5);
 const vat = ref(20);

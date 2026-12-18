@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Menu, MenuItem, MenuSeparator } from 'cape-ui/vue';
+import { Menu, MenuItem, MenuSeparator } from '@cape-ui/cape-ui/vue';
 
 const pinned = ref(false);
 const colour = ref('Sand');

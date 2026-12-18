@@ -1,6 +1,6 @@
 <script setup>
 import { reactive } from 'vue';
-import { Collapsible, Icon } from 'cape-ui/vue';
+import { Collapsible, Icon } from '@cape-ui/cape-ui/vue';
 
 const open = reactive({ open: true, icon: false, spinning: false, neutral: false, danger: false });
 </script>

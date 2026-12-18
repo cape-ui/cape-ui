@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { MultiCombobox } from 'cape-ui/vue';
+import { MultiCombobox } from '@cape-ui/cape-ui/vue';
 
 const brands = { arvo: 'Arvo', bellmont: 'Bellmont', corvane: 'Corvane', dunmore: 'Dunmore', elstra: 'Elstra', fjordline: 'Fjordline', halden: 'Halden' };
 

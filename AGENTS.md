@@ -1,7 +1,7 @@
 # Cape UI for AI Agents
 
-What an agent needs to build with `cape-ui` in a project that has it installed. Everything
-referenced here ships inside the package, under `node_modules/cape-ui/`.
+What an agent needs to build with `@cape-ui/cape-ui` in a project that has it installed. Everything
+referenced here ships inside the package, under `node_modules/@cape-ui/cape-ui/`.
 
 ## What it is
 
@@ -11,9 +11,9 @@ endpoints they expect in a contract; any backend answering them works.
 
 ## Rules
 
-- Import everything from `cape-ui/vue`. Never import a file from `cape-ui/src` directly.
-  Exceptions with their own entry: `cape-ui/vue/wysiwyg` (rich text, needs TipTap),
-  `cape-ui/vue/heroicons` (needs `@heroicons/vue`), and the framework-free `cape-ui`.
+- Import everything from `@cape-ui/cape-ui/vue`. Never import a file from `@cape-ui/cape-ui/src` directly.
+  Exceptions with their own entry: `@cape-ui/cape-ui/vue/wysiwyg` (rich text, needs TipTap),
+  `@cape-ui/cape-ui/vue/heroicons` (needs `@heroicons/vue`), and the framework-free `@cape-ui/cape-ui`.
 - Search the inventory below before building a control. A near-duplicate of an existing
   component is a defect.
 - Colours come from Cape's tokens: `cape-primary-*`, `cape-neutral-*` (`bg-cape-primary-600`,
@@ -32,9 +32,9 @@ endpoints they expect in a contract; any backend answering them works.
 - All wording goes through the translator (`useTranslator().t('English text')`); components
   fall back to English when the application provides none. A value inside a sentence is a
   `:token`: `t(':count returns', { count })`.
-- Read a component's `defineProps` in `node_modules/cape-ui/src/vue/<topic>/<Name>.vue` when a
+- Read a component's `defineProps` in `node_modules/@cape-ui/cape-ui/src/vue/<topic>/<Name>.vue` when a
   prop is unclear. The source is the reference.
-- Every component has a page at `node_modules/cape-ui/docs/components/<name>.md`
+- Every component has a page at `node_modules/@cape-ui/cape-ui/docs/components/<name>.md`
   (`data-table.md`, `gallery.md`, `combobox.md`): what it is for, the values of its options and
   the notes that do not fit a prop comment. Read it before using a component for the first
   time. A block that starts with `api` stands for the options table, which is the component's
@@ -45,10 +45,10 @@ endpoints they expect in a contract; any backend answering them works.
 - A page holds what is true in every framework. Code that differs stands in consecutive blocks marked
   `flavour=vue` and `flavour=html`; take the one of your project. `<DocGuide topic="lists" />` stands
   for a link to the guide of the framework: for HTML `docs/html-list-views.md`, for Vue
-  `node_modules/cape-ui/docs/vue-list-views.md`, the code of a whole list with `useDataTable`, `useSelection`, `useColumnPicker`, `useViewProfiles` and
+  `node_modules/@cape-ui/cape-ui/docs/vue-list-views.md`, the code of a whole list with `useDataTable`, `useSelection`, `useColumnPicker`, `useViewProfiles` and
   `useFilterPanelDock`. Read it before building a list; their settings are on the component pages.
 - Every page comes with working examples. A block `example gallery/FromList` on a page names
-  the file `node_modules/cape-ui/docs/examples/gallery/FromList.vue`; the lines
+  the file `node_modules/@cape-ui/cape-ui/docs/examples/gallery/FromList.vue`; the lines
   under the name are its caption. Read the example before writing your own use of a
   component, and start from it. A block `looks Button` lists what the component's `variant`,
   `size` and `shape` may be and its boolean states; it has no file. Two things in the examples belong to the docs alone and stay
@@ -60,11 +60,11 @@ endpoints they expect in a contract; any backend answering them works.
 
 ## Behaviour without a framework
 
-What a component does lives in controllers exported from the framework-free `cape-ui`
+What a component does lives in controllers exported from the framework-free `@cape-ui/cape-ui`
 (`createCombobox`, `createDataTable`, `createLightbox`, `createFileManager`, …); the Vue components
 only draw and pass input on. In a Vue project use the components, never a controller directly.
 Reach for a controller only when building a component for another framework or a page without
-one; `node_modules/cape-ui/docs/core.md` describes their shape. When changing the library
+one; `node_modules/@cape-ui/cape-ui/docs/core.md` describes their shape. When changing the library
 itself: behaviour goes into `src/core`, never into a `.vue` file, and `src/core` never imports `vue`.
 A `<style>` block on a `cape-*` class stands in `@layer cape`, as in `Gallery.vue`, so a plain rule of the
 application wins over it. Heights come from `h-cape-control*` and durations from `--cape-duration-*`,
@@ -73,7 +73,7 @@ never from a number of their own.
 ## HTML elements
 
 Every component is also an HTML element, `<cape-button>` for `Button`, usable in a page without a
-build from `dist/html/cape.js` and `dist/cape.css`, or imported from `cape-ui/elements`. Full
+build from `dist/html/cape.js` and `dist/cape.css`, or imported from `@cape-ui/cape-ui/elements`. Full
 description: `docs/elements.md`.
 
 - The elements come from one mechanism in `src/elements`, not from a file per component. A new
@@ -100,12 +100,12 @@ description: `docs/elements.md`.
   rebuild the files in `dist` with `npm run build:cdn` there.
 
 In a page that loads Vue from a CDN, use `dist/vue/cape.js` with the same `dist/cape.css` instead: it
-holds every component of `cape-ui/vue` as `Cape.Button`, `Cape.cape` and so on, without Vue itself.
+holds every component of `@cape-ui/cape-ui/vue` as `Cape.Button`, `Cape.cape` and so on, without Vue itself.
 Register each component under a name with a dash (`components: { CapeButton: Cape.Button }`) and write
 `<cape-button>`. Never load both scripts in one page. One script holds one flavour; the build fails when
 another framework gets into it. Both scripts are complete, with the text editor and all Heroicons
 (`<cape-wysiwyg-editor>`, `<cape-heroicon-picker>`, `<cape-named-heroicon name="heroicon-o-home">`). In a build,
-`include({ WysiwygEditor })` from `cape-ui/elements` adds an element that has an entry of its own.
+`include({ WysiwygEditor })` from `@cape-ui/cape-ui/elements` adds an element that has an entry of its own.
 Such a page may load `@tailwindcss/browser@4` for its own layout: the script tells it Cape's tokens and the `dark`
 class, so never declare them again. With Vue, write the content in `<script type="text/x-template">`: in the page
 itself the browser drops `<tr>` and `<td>` inside a component tag.
@@ -114,18 +114,18 @@ itself the browser drops `<tr>` and `<td>` inside a component tag.
 
 ```css
 @import 'tailwindcss';
-@import 'cape-ui/css/theme.css';
+@import '@cape-ui/cape-ui/css/theme.css';
 
-@source '../node_modules/cape-ui/src';
+@source '../node_modules/@cape-ui/cape-ui/src';
 ```
 
 ```js
 // vite.config.js — required, or the development server loads the package twice and toasts stay silent
-export default defineConfig({ optimizeDeps: { exclude: ['cape-ui'] } });
+export default defineConfig({ optimizeDeps: { exclude: ['@cape-ui/cape-ui'] } });
 ```
 
 ```js
-import { createHttpClient, cape } from 'cape-ui/vue';
+import { createHttpClient, cape } from '@cape-ui/cape-ui/vue';
 
 app.use(cape, {
     theme,        // optional: a theme object, see docs/theming.md
@@ -141,7 +141,7 @@ Providers a view sets up once when it uses them: `provideIcons(set)`, `provideCo
 
 ## Inventory
 
-All from `cape-ui/vue`.
+All from `@cape-ui/cape-ui/vue`.
 
 | Topic | Names |
 | --- | --- |
@@ -281,9 +281,9 @@ Read the contract before wiring a server-backed component, and before writing it
 
 | Component | Contract |
 | --- | --- |
-| Datagrid: rows, saved views | `node_modules/cape-ui/docs/contracts/datagrid.md` |
-| Global search | `node_modules/cape-ui/docs/contracts/search.md` |
-| File manager | `node_modules/cape-ui/docs/contracts/file-manager.md` |
+| Datagrid: rows, saved views | `node_modules/@cape-ui/cape-ui/docs/contracts/datagrid.md` |
+| Global search | `node_modules/@cape-ui/cape-ui/docs/contracts/search.md` |
+| File manager | `node_modules/@cape-ui/cape-ui/docs/contracts/file-manager.md` |
 
 In a Laravel project, check `composer.json` for `cape-ui/laravel-php` before writing any of
 this by hand. It ships saved views and preferences for tables, the search endpoint and the
@@ -300,10 +300,10 @@ a new screen from a block whenever one fits; do not rebuild its structure by han
 
 | Block | Copy from | Use it for |
 | --- | --- | --- |
-| Sign-in | `node_modules/cape-ui/src/blocks/vue/sign-in/` | sign-in card with providers, password and two-factor step |
-| List view | `node_modules/cape-ui/src/blocks/vue/list-view/` | any list of records: scopes, search, filters, sort, columns, saved views, cards on small screens |
-| Free view | `node_modules/cape-ui/src/blocks/vue/free-view/` | any screen that is not a list: settings, a small dashboard, a form |
-| Home | `node_modules/cape-ui/src/blocks/vue/home/` | the opening page of a product or documentation site: hero, actions, feature cards |
+| Sign-in | `node_modules/@cape-ui/cape-ui/src/blocks/vue/sign-in/` | sign-in card with providers, password and two-factor step |
+| List view | `node_modules/@cape-ui/cape-ui/src/blocks/vue/list-view/` | any list of records: scopes, search, filters, sort, columns, saved views, cards on small screens |
+| Free view | `node_modules/@cape-ui/cape-ui/src/blocks/vue/free-view/` | any screen that is not a list: settings, a small dashboard, a form |
+| Home | `node_modules/@cape-ui/cape-ui/src/blocks/vue/home/` | the opening page of a product or documentation site: hero, actions, feature cards |
 
 After copying: replace the placeholder columns, fields and wording; keep the structure, the
 order of the toolbar and the root element with `useViewWidth()`.

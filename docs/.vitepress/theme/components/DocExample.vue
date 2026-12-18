@@ -1,6 +1,6 @@
 <script setup>
 import { defineAsyncComponent, ref } from 'vue';
-import { IconButton } from 'cape-ui/vue';
+import { IconButton } from '@cape-ui/cape-ui/vue';
 import DocCodeTabs from './DocCodeTabs.vue';
 import IconCode from './IconCode.vue';
 import { FRAMEWORKS } from '../frameworks.js';

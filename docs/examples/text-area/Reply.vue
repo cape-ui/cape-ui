@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, TextArea } from 'cape-ui/vue';
+import { Button, TextArea } from '@cape-ui/cape-ui/vue';
 
 const replies = ref([{ author: 'Ottilie Brandt', text: 'The second proof still has the old opening hours on page 3.' }]);
 const draft = ref('');

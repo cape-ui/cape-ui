@@ -1,5 +1,5 @@
 <script setup>
-import { Avatar, HoverCard } from 'cape-ui/vue';
+import { Avatar, HoverCard } from '@cape-ui/cape-ui/vue';
 
 const person = { name: 'Dara Lindqvist', role: 'Head of Operations', team: 'Fulfilment, Gothenburg', since: 'With Calder Supply since 2021', open: 7 };
 </script>

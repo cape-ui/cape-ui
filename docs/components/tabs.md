@@ -10,7 +10,7 @@ description: A strip that switches between views of the same place.
 A strip that switches between views of the same place. `Tabs` only draws the strip and reports the chosen key as its value; what is shown beneath is yours to render.
 
 ```js
-import { Tabs } from 'cape-ui/vue';
+import { Tabs } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

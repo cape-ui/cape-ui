@@ -1,5 +1,5 @@
 <script setup>
-import { Button, Card } from 'cape-ui/vue';
+import { Button, Card } from '@cape-ui/cape-ui/vue';
 
 const berths = ['Berth 2 · Heron', 'Berth 4 · Low Tide', 'Berth 7 · Saltmarsh'];
 </script>

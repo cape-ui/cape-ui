@@ -1,6 +1,6 @@
 <script setup>
 import { nextTick, onMounted } from 'vue';
-import { DataTable, useDataTable } from 'cape-ui/vue';
+import { DataTable, useDataTable } from '@cape-ui/cape-ui/vue';
 
 const props = defineProps({
     id: { type: String, required: true },

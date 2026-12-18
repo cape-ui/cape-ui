@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, SearchInput } from 'cape-ui/vue';
+import { Button, SearchInput } from '@cape-ui/cape-ui/vue';
 
 const code = ref('');
 const field = ref(null);

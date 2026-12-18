@@ -9,7 +9,7 @@ description: A carousel with thumbnails and a full-screen lightbox for pictures 
 Pictures and videos in the page and full screen. `Gallery` is the carousel with its thumbnail strip and brings its own lightbox; `Lightbox` also works alone, and `openLightbox` opens one from anywhere without placing a component. All of them read the same plain list, where only `src` is required.
 
 ```js
-import { Gallery, Lightbox, Thumbnails, openLightbox } from 'cape-ui/vue';
+import { Gallery, Lightbox, Thumbnails, openLightbox } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples
@@ -60,7 +60,7 @@ anything you like.
 
 ```vue flavour=vue
 <script setup>
-import { Gallery } from 'cape-ui/vue';
+import { Gallery } from '@cape-ui/cape-ui/vue';
 
 const images = [{ src: '/photos/1.jpg', thumb: '/photos/1-small.jpg', caption: 'Front' }];
 </script>
@@ -166,7 +166,7 @@ stylesheet to it.
 cell, a card or a list:
 
 ```js flavour=vue
-import { openLightbox } from 'cape-ui/vue';
+import { openLightbox } from '@cape-ui/cape-ui/vue';
 
 openLightbox(images, {
     start: index,

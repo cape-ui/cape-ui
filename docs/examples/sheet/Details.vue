@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Badge, Button, Sheet } from 'cape-ui/vue';
+import { Badge, Button, Sheet } from '@cape-ui/cape-ui/vue';
 
 const tickets = ref([
     { id: 'T-4812', subject: 'Invoice shows the wrong VAT rate', from: 'Elif Brandt, Kupferhof Bakery', text: 'Our March invoice lists 19 % instead of 7 % for the bread subscription. Could you correct it and send a new copy?', done: false },

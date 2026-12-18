@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, FieldGroup, FieldSegment } from 'cape-ui/vue';
+import { Button, FieldGroup, FieldSegment } from '@cape-ui/cape-ui/vue';
 
 const steps = [
     { status: 'Label printed', state: 'neutral', customs: 'Not needed yet', customsState: 'neutral' },

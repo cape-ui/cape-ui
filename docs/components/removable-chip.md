@@ -9,7 +9,7 @@ description: A value with a cross inside it, to take it out of a list.
 A value that can be taken out of a list: an active filter, a recipient, a tag. The cross sits inside the chip, so a wrapped row keeps every value and its handle together. The chip only emits `remove`; taking the value out is up to you.
 
 ```js
-import { RemovableChip } from 'cape-ui/vue';
+import { RemovableChip } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

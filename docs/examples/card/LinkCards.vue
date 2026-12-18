@@ -1,5 +1,5 @@
 <script setup>
-import { Card } from 'cape-ui/vue';
+import { Card } from '@cape-ui/cape-ui/vue';
 
 const guides = [
     { title: 'Set up your workspace', text: 'Invite the team and choose who may see what.', minutes: 4 },

@@ -1,5 +1,5 @@
 <script setup>
-import { SwipeRow, SwipeSlide } from 'cape-ui/vue';
+import { SwipeRow, SwipeSlide } from '@cape-ui/cape-ui/vue';
 
 const stops = ['Harbour', 'Old town', 'Lighthouse'];
 </script>

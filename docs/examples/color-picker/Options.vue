@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { ColorPicker } from 'cape-ui/vue';
+import { ColorPicker } from '@cape-ui/cape-ui/vue';
 
 const colour = ref('#0d9488');
 const veil = ref('#0d948880');

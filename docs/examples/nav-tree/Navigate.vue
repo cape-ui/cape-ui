@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { NavTree } from 'cape-ui/vue';
+import { NavTree } from '@cape-ui/cape-ui/vue';
 
 const groups = [
     {

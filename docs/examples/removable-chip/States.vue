@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { RemovableChip } from 'cape-ui/vue';
+import { RemovableChip } from '@cape-ui/cape-ui/vue';
 
 const removed = ref(0);
 </script>

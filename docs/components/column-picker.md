@@ -9,7 +9,7 @@ description: Lets the reader choose which columns a table shows.
 A toolbar button with a menu of columns to switch on and off. The component only shows and reports the choice; the column choice behind it belongs to the table, stays in the address bar and is handed over to be stored.
 
 ```js
-import { ColumnPicker, useColumnPicker } from 'cape-ui/vue';
+import { ColumnPicker, useColumnPicker } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

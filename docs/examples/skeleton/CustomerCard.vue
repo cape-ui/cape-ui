@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import { Avatar, Button, Card, Skeleton } from 'cape-ui/vue';
+import { Avatar, Button, Card, Skeleton } from '@cape-ui/cape-ui/vue';
 
 const customer = ref(null);
 

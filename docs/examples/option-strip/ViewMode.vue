@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { OptionStrip } from 'cape-ui/vue';
+import { OptionStrip } from '@cape-ui/cape-ui/vue';
 
 const modes = [
     { value: 'list', label: 'List', icon: 'cape:solid:mode-list', hideLabel: true },

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, reactive } from 'vue';
-import { SortMenu } from 'cape-ui/vue';
+import { SortMenu } from '@cape-ui/cape-ui/vue';
 
 const cabins = [
     { name: 'Birchwater', sleeps: 4, price: 148, rating: 4.7 },

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
-import { Button, ThemeToggle } from 'cape-ui/vue';
+import { Button, ThemeToggle } from '@cape-ui/cape-ui/vue';
 
 const system = ref(false);
 const choice = ref(null);

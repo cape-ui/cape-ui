@@ -9,7 +9,7 @@ description: Saved views of a list, to name, reopen and set as default.
 The toolbar control for saved views: a reader narrows a list, gives the result a name and opens it again with one click. The saved views behind it are written to the server; the menu only shows them. The examples keep their views in memory, so they are gone after a reload.
 
 ```js
-import { ViewProfileMenu, useViewProfiles } from 'cape-ui/vue';
+import { ViewProfileMenu, useViewProfiles } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

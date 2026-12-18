@@ -10,7 +10,7 @@ description: A single line of text.
 A single line of text: names, addresses, search terms, passwords. Native input attributes such as `autocomplete` or `maxlength` pass straight through to the input.
 
 ```js
-import { TextField } from 'cape-ui/vue';
+import { TextField } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

@@ -1,6 +1,6 @@
 <script setup>
 import { reactive } from 'vue';
-import { DateTimeField } from 'cape-ui/vue';
+import { DateTimeField } from '@cape-ui/cape-ui/vue';
 
 const tasks = reactive([
     { title: 'Send the offer to Pellham Cycles', due: '2027-03-04' },

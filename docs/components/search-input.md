@@ -9,7 +9,7 @@ description: The search field of a list toolbar.
 The search field that opens a list toolbar: a magnifier, the text, and a clear button once there is something to clear. It is 36 pixels tall like every other toolbar control and brings a width of its own.
 
 ```js
-import { SearchInput } from 'cape-ui/vue';
+import { SearchInput } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

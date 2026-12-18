@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, FormField, MultiCombobox } from 'cape-ui/vue';
+import { Button, FormField, MultiCombobox } from '@cape-ui/cape-ui/vue';
 
 const staff = [
     { value: 11, label: 'Amara Lindqvist' },

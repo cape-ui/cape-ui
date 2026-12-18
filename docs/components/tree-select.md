@@ -9,7 +9,7 @@ description: One place in a hierarchy, found by searching its path.
 One entry of a hierarchy such as a category tree, shown with its whole path and found by typing any words of that path. Pick it over [Combobox](./combobox) when the same name can sit under several parents and only the path tells them apart.
 
 ```js
-import { TreeSelect } from 'cape-ui/vue';
+import { TreeSelect } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

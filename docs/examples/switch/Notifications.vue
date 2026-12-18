@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Switch } from 'cape-ui/vue';
+import { Switch } from '@cape-ui/cape-ui/vue';
 
 const settings = ref([
     { key: 'orders', title: 'New orders', detail: 'An email for every order that comes in.', on: true, state: '' },

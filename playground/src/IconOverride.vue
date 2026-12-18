@@ -1,5 +1,5 @@
 <script setup>
-import { Icon, NumberField, provideIcons } from 'cape-ui/vue';
+import { Icon, NumberField, provideIcons } from '@cape-ui/cape-ui/vue';
 import { ref } from 'vue';
 
 provideIcons({

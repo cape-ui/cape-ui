@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { OptionStrip } from 'cape-ui/vue';
+import { OptionStrip } from '@cape-ui/cape-ui/vue';
 
 const tasks = [
     { title: 'Call back Northgate Bakery', mine: true, overdue: true, flagged: false },

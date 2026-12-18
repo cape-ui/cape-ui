@@ -22,7 +22,7 @@ Starts an action or leads somewhere. One or two sentences: what it is for, and t
 worth knowing before using it.
 
 ```js
-import { Button } from 'cape-ui/vue';
+import { Button } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples
@@ -77,7 +77,7 @@ not explained at length.
   Never a mere list of every option.
 - Every example is a situation from an imagined application, with believable content. All
   names, companies, people and figures are invented. Never copy from a real application.
-- An example is self-contained: `<script setup>`, imports from `cape-ui/vue`
+- An example is self-contained: `<script setup>`, imports from `@cape-ui/cape-ui/vue`
   and `vue` only, its own state. It works when clicked: buttons do something visible.
 - Simulate a server with a `setTimeout` promise. No network requests.
 - Layout with Tailwind classes; colours from the tokens (`text-cape-neutral-500`,
@@ -131,7 +131,7 @@ Outside the examples, consecutive fences marked `flavour=<key>` become one block
 
 ````md
 ```bash flavour=vue
-npm install cape-ui
+npm install @cape-ui/cape-ui
 ```
 
 ```html flavour=html

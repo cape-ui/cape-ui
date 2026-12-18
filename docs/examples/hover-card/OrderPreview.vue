@@ -1,5 +1,5 @@
 <script setup>
-import { Badge, HoverCard } from 'cape-ui/vue';
+import { Badge, HoverCard } from '@cape-ui/cape-ui/vue';
 
 const orders = [
     { id: 'SO-10482', customer: 'Tidewater Cycles', total: '1,284.50', status: 'Packed', variant: 'info', items: ['12 × Inner tube 28"', '4 × Chain lube 100 ml', '1 × Workshop stand'] },

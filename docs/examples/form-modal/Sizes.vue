@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, FormField, FormModal, TextField } from 'cape-ui/vue';
+import { Button, FormField, FormModal, TextField } from '@cape-ui/cape-ui/vue';
 
 const size = ref(null);
 const variant = ref('cta');

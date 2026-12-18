@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button } from 'cape-ui/vue';
+import { Button } from '@cape-ui/cape-ui/vue';
 import FreeView from '../../../src/blocks/vue/free-view/FreeView.vue';
 import ListView from '../../../src/blocks/vue/list-view/ListView.vue';
 

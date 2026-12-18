@@ -4,7 +4,7 @@ How a list view is put together in Vue: rows from a server, search, filters, sor
 selection, columns and saved views. How each part behaves, and every setting it takes, is on
 the page of its component; this page shows the code.
 
-Each part is a composable from `cape-ui/vue`:
+Each part is a composable from `@cape-ui/cape-ui/vue`:
 
 | Part | Composable | Settings and methods |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ application provides an address, here `/api/invoices`, that answers as the
 <!-- InvoiceList.vue -->
 <script setup>
 import { onMounted } from 'vue';
-import { Combobox, DataTable, SearchInput, SortButton, useDataTable, useViewWidth } from 'cape-ui/vue';
+import { Combobox, DataTable, SearchInput, SortButton, useDataTable, useViewWidth } from '@cape-ui/cape-ui/vue';
 import InvoiceRow from './InvoiceRow.vue';
 
 const props = defineProps({
@@ -99,7 +99,7 @@ The row component's root is a `<tr>`:
 ```vue
 <!-- InvoiceRow.vue -->
 <script setup>
-import { Badge } from 'cape-ui/vue';
+import { Badge } from '@cape-ui/cape-ui/vue';
 
 defineProps({ row: { type: Object, required: true } });
 </script>
@@ -127,7 +127,7 @@ a server held in memory.
 ## Table state
 
 ```js
-import { useDataTable } from 'cape-ui/vue';
+import { useDataTable } from '@cape-ui/cape-ui/vue';
 
 const table = useDataTable('/api/invoices', {
     defaults: DEFAULTS,
@@ -237,7 +237,7 @@ From a flag on the row:
 
 ```js
 import { computed } from 'vue';
-import { useSelection } from 'cape-ui/vue';
+import { useSelection } from '@cape-ui/cape-ui/vue';
 
 const selection = useSelection(rows, { key: 'id', matchedTotal: computed(() => meta.value.total) });
 ```
@@ -273,7 +273,7 @@ The bar that takes the toolbar's place once anything is selected:
 The action sends the selection the way it was made:
 
 ```js
-import { useConfirm, useHttpClient } from 'cape-ui/vue';
+import { useConfirm, useHttpClient } from '@cape-ui/cape-ui/vue';
 
 const http = useHttpClient();
 const confirm = useConfirm();
@@ -304,7 +304,7 @@ The column choice is created before the table, because the table's defaults and 
 come from it, and connected afterwards:
 
 ```js
-import { useColumnPicker, useDataTable } from 'cape-ui/vue';
+import { useColumnPicker, useDataTable } from '@cape-ui/cape-ui/vue';
 
 const columns = useColumnPicker(COLUMNS, {
     remembered: props.rememberedColumns,
@@ -342,7 +342,7 @@ columns.connect(table);
 `remember` stores the choice wherever the application keeps settings:
 
 ```js
-import { useHttpClient } from 'cape-ui/vue';
+import { useHttpClient } from '@cape-ui/cape-ui/vue';
 
 const http = useHttpClient();
 
@@ -358,7 +358,7 @@ calls both. It returns the same `root` and `rootStyle`.
 
 ```vue
 <script setup>
-import { Button, DataTable, FilterPanel, Icon, IconButton, useFilterPanelDock } from 'cape-ui/vue';
+import { Button, DataTable, FilterPanel, Icon, IconButton, useFilterPanelDock } from '@cape-ui/cape-ui/vue';
 
 const { root, rootStyle, filtersOpen, panelRendered, docked, toggleFilters } =
     useFilterPanelDock('invoices.filters', { panelWidth: 320 });
@@ -389,7 +389,7 @@ const { root, rootStyle, filtersOpen, panelRendered, docked, toggleFilters } =
 ## Saved views
 
 ```js
-import { useDataTable, useToast, useViewProfiles } from 'cape-ui/vue';
+import { useDataTable, useToast, useViewProfiles } from '@cape-ui/cape-ui/vue';
 
 const DEFAULTS = { q: '', status: '', sort: 'created_at', dir: 'desc', page: 1, perPage: 30, view: '' };
 
@@ -444,7 +444,7 @@ onMounted(() => {
 ```vue
 <script setup>
 import { computed } from 'vue';
-import { useAutoMobileMode, useViewWidth } from 'cape-ui/vue';
+import { useAutoMobileMode, useViewWidth } from '@cape-ui/cape-ui/vue';
 
 const { root, rootStyle, availableWidth } = useViewWidth();
 const isTight = computed(() => availableWidth.value < 640);

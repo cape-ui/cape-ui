@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, FileField, FormField } from 'cape-ui/vue';
+import { Button, FileField, FormField } from '@cape-ui/cape-ui/vue';
 
 const LIMIT = 2 * 1048576;
 

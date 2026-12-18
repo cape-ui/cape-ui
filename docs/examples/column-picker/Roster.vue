@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { ColumnPicker } from 'cape-ui/vue';
+import { ColumnPicker } from '@cape-ui/cape-ui/vue';
 
 const FIELDS = [
     { key: 'name', label: 'Name', locked: true },

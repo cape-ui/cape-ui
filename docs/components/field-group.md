@@ -10,7 +10,7 @@ description: A framed row of labelled values, some of them editable in place.
 A framed row of label-over-value segments, for the key facts at the top of a record page. A `FieldSegment` shows a value, an `EditSegment` opens a small editor for a number or text, a `ChoiceSegment` offers a few options; the two editable ones follow the same `saving` and `error` contract as [InlineEdit](./inline-edit).
 
 ```js
-import { FieldGroup, FieldSegment, EditSegment, ChoiceSegment } from 'cape-ui/vue';
+import { FieldGroup, FieldSegment, EditSegment, ChoiceSegment } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, MenuItem } from 'cape-ui/vue';
+import { Button, MenuItem } from '@cape-ui/cape-ui/vue';
 
 const lastAction = ref('Nothing sent yet');
 

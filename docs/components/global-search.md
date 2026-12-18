@@ -9,7 +9,7 @@ description: An application-wide search with grouped hits, opened by a button or
 A search over the whole application: a trigger with a <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> shortcut and a modal with grouped hits, tabs per group, recent hits and tips. What can be found is decided by the server; the component sends the term to one address and renders what comes back.
 
 ```js
-import { GlobalSearch, SearchTrigger } from 'cape-ui/vue';
+import { GlobalSearch, SearchTrigger } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples
@@ -44,7 +44,7 @@ implements it.
 
 ```vue flavour=vue
 <script setup>
-import { GlobalSearch } from 'cape-ui/vue';
+import { GlobalSearch } from '@cape-ui/cape-ui/vue';
 </script>
 
 <template>
@@ -120,7 +120,7 @@ the server gives the hit a `kind` and the `data` the row needs. Register a compo
 kind once, at the start of the application:
 
 ```js flavour=vue
-import { registerSearchRows } from 'cape-ui/vue';
+import { registerSearchRows } from '@cape-ui/cape-ui/vue';
 import OrderRow from './search/OrderRow.vue';
 
 registerSearchRows({ order: OrderRow });

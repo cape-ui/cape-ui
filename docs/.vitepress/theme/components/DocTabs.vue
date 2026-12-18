@@ -1,6 +1,6 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { Tabs, provideIcons, useIcons } from 'cape-ui/vue';
+import { Tabs, provideIcons, useIcons } from '@cape-ui/cape-ui/vue';
 
 const props = defineProps({
     codeOnly: { type: Boolean, default: false },

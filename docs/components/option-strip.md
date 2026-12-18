@@ -9,7 +9,7 @@ description: A few options side by side, all visible at once.
 A handful of options laid out in a row, so every answer is visible without opening anything. Pick it over the selects for two to five short options: `segmented` for one answer out of a few, `pills` with `multiple` for quick filters that switch on and off on their own.
 
 ```js
-import { OptionStrip } from 'cape-ui/vue';
+import { OptionStrip } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

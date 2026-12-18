@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, Checkbox } from 'cape-ui/vue';
+import { Button, Checkbox } from '@cape-ui/cape-ui/vue';
 
 const shipments = ref([
     { id: 'SH-5521', to: 'Ravensholt Books, Aarhus', picked: true },

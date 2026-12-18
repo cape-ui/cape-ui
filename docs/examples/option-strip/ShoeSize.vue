@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, OptionStrip } from 'cape-ui/vue';
+import { Button, OptionStrip } from '@cape-ui/cape-ui/vue';
 
 const sizes = [
     { value: 39, label: '39' },

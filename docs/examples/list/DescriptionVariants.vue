@@ -1,5 +1,5 @@
 <script setup>
-import { Badge, List, ListItem } from 'cape-ui/vue';
+import { Badge, List, ListItem } from '@cape-ui/cape-ui/vue';
 </script>
 
 <template>

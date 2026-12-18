@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { ChatPrompt, Checkbox } from 'cape-ui/vue';
+import { ChatPrompt, Checkbox } from '@cape-ui/cape-ui/vue';
 
 const tasks = ref([
     { text: 'Order frames for the Hollis prints', done: false },

@@ -5,8 +5,8 @@ to install and nothing to build. The elements use the same [controllers of the c
 components of every framework.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cape-ui/dist/cape.css" />
-<script src="https://cdn.jsdelivr.net/npm/cape-ui/dist/html/cape.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/cape.css" />
+<script src="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/html/cape.js"></script>
 
 <cape-button variant="cta">Book berth</cape-button>
 ```
@@ -200,8 +200,8 @@ The script from the CDN holds every element. In an application with a build the 
 Heroicons picker join only where they are asked for, because they need packages of their own:
 
 ```js
-import { include } from 'cape-ui/elements';
-import { WysiwygEditor } from 'cape-ui/vue/wysiwyg';
+import { include } from '@cape-ui/cape-ui/elements';
+import { WysiwygEditor } from '@cape-ui/cape-ui/vue/wysiwyg';
 
 include({ WysiwygEditor });
 ```
@@ -228,7 +228,7 @@ include({ WysiwygEditor });
 An application with a build of its own imports the elements instead of the two files:
 
 ```js
-import { configure, toast } from 'cape-ui/elements';
+import { configure, toast } from '@cape-ui/cape-ui/elements';
 ```
 
 `configure()` right after the import applies to every element of the page.

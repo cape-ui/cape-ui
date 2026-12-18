@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { FormField, Switch } from 'cape-ui/vue';
+import { FormField, Switch } from '@cape-ui/cape-ui/vue';
 
 const maintenance = ref(false);
 const open = ref(true);

@@ -1,5 +1,5 @@
 <script setup>
-import { Tooltip } from 'cape-ui/vue';
+import { Tooltip } from '@cape-ui/cape-ui/vue';
 
 const files = [
     { name: 'Supplier agreement Marlowe & Finch Packaging, signed copy, revision 4.pdf', size: '2.4 MB' },

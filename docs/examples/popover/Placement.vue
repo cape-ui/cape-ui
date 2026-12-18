@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, Popover } from 'cape-ui/vue';
+import { Button, Popover } from '@cape-ui/cape-ui/vue';
 
 const anchors = ref({});
 const open = ref('');

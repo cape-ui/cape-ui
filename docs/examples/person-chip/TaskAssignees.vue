@@ -1,6 +1,6 @@
 <script setup>
 import { reactive } from 'vue';
-import { Button, PersonChip } from 'cape-ui/vue';
+import { Button, PersonChip } from '@cape-ui/cape-ui/vue';
 
 const me = 'Tove Sandvik';
 

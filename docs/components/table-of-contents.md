@@ -9,7 +9,7 @@ description: The headings of a page as links, with the one being read marked.
 The headings of a page as links, with the one being read marked. It finds each heading by its `id` and follows the scrolling of the window.
 
 ```js
-import { TableOfContents } from 'cape-ui/vue';
+import { TableOfContents } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

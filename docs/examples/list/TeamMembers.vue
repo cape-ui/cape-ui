@@ -1,5 +1,5 @@
 <script setup>
-import { Avatar, Badge, List, ListItem } from 'cape-ui/vue';
+import { Avatar, Badge, List, ListItem } from '@cape-ui/cape-ui/vue';
 
 const members = [
     { name: 'Marit Østby', mail: 'marit@tidewater-studio.example', role: 'Owner' },

@@ -1,6 +1,6 @@
 <script setup>
 import { h, ref } from 'vue';
-import { Icon, IconPicker } from 'cape-ui/vue';
+import { Icon, IconPicker } from '@cape-ui/cape-ui/vue';
 
 function shape(children) {
     return () => h('svg', { viewBox: '0 0 24 24', fill: 'currentColor' }, children);

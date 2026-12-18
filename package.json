@@ -1,5 +1,5 @@
 {
-    "name": "cape-ui",
+    "name": "@cape-ui/cape-ui",
     "version": "0.1.1",
     "description": "Composable by nature. A UI library with a framework-free core, as components and as HTML elements, styled with Tailwind CSS 4.",
     "keywords": [
@@ -21,6 +21,9 @@
         "url": "git+https://github.com/cape-ui/cape-ui.git"
     },
     "bugs": "https://github.com/cape-ui/cape-ui/issues",
+    "publishConfig": {
+        "access": "public"
+    },
     "type": "module",
     "license": "MIT",
     "scripts": {

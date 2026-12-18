@@ -9,7 +9,7 @@ description: A box that is ticked or not.
 A box for a yes or no that takes effect when the form is sent, or for picking several items of a list. Wrap it in a `<label>` so the words beside it can be clicked too.
 
 ```js
-import { Checkbox } from 'cape-ui/vue';
+import { Checkbox } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

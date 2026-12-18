@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { InlineEdit } from 'cape-ui/vue';
+import { InlineEdit } from '@cape-ui/cape-ui/vue';
 
 const taken = ['atlas', 'harbour relaunch', 'spring catalogue'];
 const name = ref('Autumn campaign');

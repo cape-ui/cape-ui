@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { DateTimeField, FormField } from 'cape-ui/vue';
+import { DateTimeField, FormField } from '@cape-ui/cape-ui/vue';
 
 const day = ref('2027-06-16');
 

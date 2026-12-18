@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, ButtonGroup } from 'cape-ui/vue';
+import { Button, ButtonGroup } from '@cape-ui/cape-ui/vue';
 
 const busy = ref('');
 const result = ref('Quarterly report, 248 rows');

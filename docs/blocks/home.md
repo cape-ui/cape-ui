@@ -1,7 +1,7 @@
 # Home
 
 ```text
-node_modules/cape-ui/src/blocks/vue/home/
+node_modules/@cape-ui/cape-ui/src/blocks/vue/home/
 └── HomePage.vue
 ```
 
@@ -31,7 +31,7 @@ const features = [
 ```
 
 Copy the folder into the project, rename it after the page, and replace the wording. The block imports `Button` and
-`Card` from `cape-ui/vue`, so the copy runs as it is. It brings no frame: put it into the content of an
+`Card` from `@cape-ui/cape-ui/vue`, so the copy runs as it is. It brings no frame: put it into the content of an
 [AppShell](/components/app-shell) without a sidebar, or into a page of your own.
 
 ```example home-block/Landing

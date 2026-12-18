@@ -1,6 +1,6 @@
 <script setup>
 import { reactive } from 'vue';
-import { Pagination } from 'cape-ui/vue';
+import { Pagination } from '@cape-ui/cape-ui/vue';
 
 const TOTAL = 240;
 const PER_PAGE = 20;

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, FormField } from 'cape-ui/vue';
-import { WysiwygEditor } from 'cape-ui/vue/wysiwyg';
+import { Button, FormField } from '@cape-ui/cape-ui/vue';
+import { WysiwygEditor } from '@cape-ui/cape-ui/vue/wysiwyg';
 
 const stored = '<p>Hand-thrown mug in <strong>speckled stoneware</strong>.</p><ul><li>Holds 320 ml</li><li>Dishwasher safe</li></ul>';
 

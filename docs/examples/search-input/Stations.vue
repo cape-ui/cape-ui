@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { SearchInput } from 'cape-ui/vue';
+import { SearchInput } from '@cape-ui/cape-ui/vue';
 
 const stations = [
     { name: 'Alderbrook', line: 'Coast line', platforms: 2 },

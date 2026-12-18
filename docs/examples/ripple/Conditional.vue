@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { vRipple } from 'cape-ui/vue';
+import { vRipple } from '@cape-ui/cape-ui/vue';
 
 const slots = ref([
     { time: '09:00', taken: false },

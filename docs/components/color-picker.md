@@ -9,7 +9,7 @@ description: A hex field with a swatch that opens a colour picker.
 A hex field with a swatch beside it. The swatch opens a picker with a colour plane, a hue rail and a palette; the value is always a hex string, whatever format the picker shows.
 
 ```js
-import { ColorPicker } from 'cape-ui/vue';
+import { ColorPicker } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

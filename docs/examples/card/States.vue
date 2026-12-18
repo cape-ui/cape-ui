@@ -1,5 +1,5 @@
 <script setup>
-import { Card } from 'cape-ui/vue';
+import { Card } from '@cape-ui/cape-ui/vue';
 </script>
 
 <template>

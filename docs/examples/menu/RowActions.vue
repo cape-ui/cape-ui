@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Badge, IconButton, Menu, MenuItem, MenuSeparator, MenuSub } from 'cape-ui/vue';
+import { Badge, IconButton, Menu, MenuItem, MenuSeparator, MenuSub } from '@cape-ui/cape-ui/vue';
 
 const folders = ['Inbox', 'Contracts', 'Receipts 2026'];
 const documents = ref([

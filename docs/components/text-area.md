@@ -9,7 +9,7 @@ description: Several lines of text.
 Several lines of text: a note, a message, a description. It keeps a fixed height by default and grows with its text when `autoresize` is on.
 
 ```js
-import { TextArea } from 'cape-ui/vue';
+import { TextArea } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

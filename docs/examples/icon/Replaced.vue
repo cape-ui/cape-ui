@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Combobox, DateTimeField, NumberField, provideIcons } from 'cape-ui/vue';
+import { Combobox, DateTimeField, NumberField, provideIcons } from '@cape-ui/cape-ui/vue';
 
 const line = 'stroke-linecap="square" stroke-linejoin="miter"';
 

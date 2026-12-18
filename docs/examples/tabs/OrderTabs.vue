@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Tabs } from 'cape-ui/vue';
+import { Tabs } from '@cape-ui/cape-ui/vue';
 
 const orders = [
     { number: '31007', customer: 'Bramble & Co.', total: '€ 214.00', state: 'open' },

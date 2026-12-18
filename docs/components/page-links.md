@@ -9,7 +9,7 @@ description: The links to the previous and the next page at the end of a page.
 The links to the previous and the next page at the end of a page, for content that is read in order. Give it the two neighbours; this documentation ends its pages with it.
 
 ```js
-import { PageLinks } from 'cape-ui/vue';
+import { PageLinks } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

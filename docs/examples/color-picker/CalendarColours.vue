@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { ColorPicker } from 'cape-ui/vue';
+import { ColorPicker } from '@cape-ui/cape-ui/vue';
 
 const palette = ['#0e7490', '#15803d', '#b45309', '#be123c', '#6d28d9', '#475569', '#0f766e'];
 

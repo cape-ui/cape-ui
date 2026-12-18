@@ -10,7 +10,7 @@ description: A round button that shows only an icon.
 A round button that shows only an icon. Its required `label` is the accessible name and the tooltip in one, so an icon never stands unexplained.
 
 ```js
-import { IconButton } from 'cape-ui/vue';
+import { IconButton } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

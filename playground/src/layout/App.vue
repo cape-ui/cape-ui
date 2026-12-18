@@ -11,7 +11,7 @@ import {
     Switch,
     TableOfContents,
     ThemeToggle,
-} from 'cape-ui/vue';
+} from '@cape-ui/cape-ui/vue';
 import HomePage from '../../../src/blocks/vue/home/HomePage.vue';
 
 const groups = [
