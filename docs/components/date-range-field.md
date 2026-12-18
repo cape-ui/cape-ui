@@ -9,7 +9,7 @@ description: A span of days, picked from two months side by side.
 A span of days: the first click starts it, the second ends it, the footer applies it. As a `field` it also reads a typed span, as a `filter` it is a toolbar trigger; for a single day or moment take [DateTimeField](./date-time-field).
 
 ```js
-import { DateRangeField } from 'cape-ui/vue';
+import { DateRangeField } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

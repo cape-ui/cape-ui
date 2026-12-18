@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Icon, IconButton } from 'cape-ui/vue';
+import { Icon, IconButton } from '@cape-ui/cape-ui/vue';
 
 const episodes = ['12 · The lighthouse ledger', '13 · Salt roads', '14 · A map of small harbours'];
 

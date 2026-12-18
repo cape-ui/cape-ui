@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { ColorPicker, FormField } from 'cape-ui/vue';
+import { ColorPicker, FormField } from '@cape-ui/cape-ui/vue';
 
 const colour = ref('#c2410c');
 </script>

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, DateRangeField, FormField } from 'cape-ui/vue';
+import { Button, DateRangeField, FormField } from '@cape-ui/cape-ui/vue';
 
 const leave = ref({ from: '2027-02-15', to: '2027-02-19' });
 const left = 14;

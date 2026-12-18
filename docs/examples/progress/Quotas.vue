@@ -1,6 +1,6 @@
 <script setup>
 import { reactive } from 'vue';
-import { Button, Progress } from 'cape-ui/vue';
+import { Button, Progress } from '@cape-ui/cape-ui/vue';
 
 const quotas = reactive([
     { name: 'Storage', used: 31, limit: 50, unit: 'GB' },

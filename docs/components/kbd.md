@@ -9,7 +9,7 @@ description: One key of a keyboard shortcut.
 One key of a keyboard shortcut. Pass the label the platform shows (`⌘`, `Ctrl`, `Esc`); a combination is several `Kbd` side by side.
 
 ```js
-import { Kbd } from 'cape-ui/vue';
+import { Kbd } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

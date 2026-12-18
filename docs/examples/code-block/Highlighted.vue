@@ -1,5 +1,5 @@
 <script setup>
-import { CodeBlock } from 'cape-ui/vue';
+import { CodeBlock } from '@cape-ui/cape-ui/vue';
 
 const code = `const vat = 0.19;
 

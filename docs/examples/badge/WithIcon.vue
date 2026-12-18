@@ -1,5 +1,5 @@
 <script setup>
-import { Badge, provideIcons } from 'cape-ui/vue';
+import { Badge, provideIcons } from '@cape-ui/cape-ui/vue';
 
 const outline = (d) => ({ box: '0 0 24 24', stroke: true, html: `<path stroke-linecap="round" stroke-linejoin="round" d="${d}" />` });
 

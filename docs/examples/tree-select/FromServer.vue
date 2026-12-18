@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { FormField, TreeSelect, provideHttpClient } from 'cape-ui/vue';
+import { FormField, TreeSelect, provideHttpClient } from '@cape-ui/cape-ui/vue';
 
 const departments = [
     { id: 1, name: 'Operations', path: 'Operations', depth: 0, selectable: false },

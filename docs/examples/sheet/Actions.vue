@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, MenuItem, Sheet } from 'cape-ui/vue';
+import { Button, MenuItem, Sheet } from '@cape-ui/cape-ui/vue';
 
 const open = ref(false);
 const last = ref('Nothing shared yet');

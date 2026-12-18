@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { DateRangeField, FormField } from 'cape-ui/vue';
+import { DateRangeField, FormField } from '@cape-ui/cape-ui/vue';
 
 const stay = ref({ from: '2027-07-10', to: '2027-07-17' });
 const rate = 124;

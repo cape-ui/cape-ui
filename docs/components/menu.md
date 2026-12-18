@@ -9,7 +9,7 @@ description: A list of actions or choices that opens from a trigger.
 A list of actions or choices that opens from a trigger. The trigger is yours, the menu hands it a `toggle`; an item closes the menu when it is chosen.
 
 ```js
-import { Menu, MenuItem, MenuGroup, MenuSeparator, MenuSub } from 'cape-ui/vue';
+import { Menu, MenuItem, MenuGroup, MenuSeparator, MenuSub } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

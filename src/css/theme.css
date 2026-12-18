@@ -3,7 +3,7 @@
  *
  * Import once in the host's Tailwind entry, after `@import 'tailwindcss'`:
  *
- *     @import 'cape-ui/css/theme.css';
+ *     @import '@cape-ui/cape-ui/css/theme.css';
  *
  * Every component draws its colours, radii and control heights from the `cape-*` utilities this
  * block generates (`bg-cape-primary-500`, `rounded-cape-control`, `h-cape-control`), and those read

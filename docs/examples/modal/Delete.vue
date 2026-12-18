@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, Modal } from 'cape-ui/vue';
+import { Button, Modal } from '@cape-ui/cape-ui/vue';
 
 const reports = ref(['Quarterly revenue Q3', 'Churn by plan', 'Support workload']);
 const pending = ref(null);

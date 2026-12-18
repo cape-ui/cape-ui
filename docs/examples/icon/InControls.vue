@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, Icon, IconButton } from 'cape-ui/vue';
+import { Button, Icon, IconButton } from '@cape-ui/cape-ui/vue';
 
 const starred = ref(false);
 const dark = ref(true);

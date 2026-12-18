@@ -8,8 +8,8 @@ components come as Vue components and as HTML elements for any page. It knows no
 No build and nothing to install:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cape-ui/dist/cape.css" />
-<script src="https://cdn.jsdelivr.net/npm/cape-ui/dist/html/cape.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/cape.css" />
+<script src="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/html/cape.js"></script>
 
 <cape-button variant="cta">Book berth</cape-button>
 ```
@@ -19,9 +19,9 @@ See `docs/elements.md`.
 ## In a page with Vue from a CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cape-ui/dist/cape.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/cape.css" />
 <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/cape-ui/dist/vue/cape.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/vue/cape.js"></script>
 
 <div id="app">
     <cape-button variant="cta">Book berth</cape-button>
@@ -40,14 +40,14 @@ copied from the folder `dist` of the package and served by the application.
 Needs Vue 3.4 or newer and Tailwind CSS 4.
 
 ```bash
-npm install cape-ui
+npm install @cape-ui/cape-ui
 ```
 
 ```css
 @import 'tailwindcss';
-@import 'cape-ui/css/theme.css';
+@import '@cape-ui/cape-ui/css/theme.css';
 
-@source '../node_modules/cape-ui/src';
+@source '../node_modules/@cape-ui/cape-ui/src';
 
 @custom-variant dark (&:where(.dark, .dark *));
 ```
@@ -62,13 +62,13 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
     plugins: [vue(), tailwindcss()],
-    optimizeDeps: { exclude: ['cape-ui'] },
+    optimizeDeps: { exclude: ['@cape-ui/cape-ui'] },
 });
 ```
 
 ```js
 import { createApp } from 'vue';
-import { cape } from 'cape-ui/vue';
+import { cape } from '@cape-ui/cape-ui/vue';
 import App from './App.vue';
 
 createApp(App).use(cape).mount('#app');
@@ -76,7 +76,7 @@ createApp(App).use(cape).mount('#app');
 
 ```vue
 <script setup>
-import { Button, TextField } from 'cape-ui/vue';
+import { Button, TextField } from '@cape-ui/cape-ui/vue';
 </script>
 ```
 
@@ -86,22 +86,22 @@ State, keyboard, positioning and requests without markup and without a framework
 your own. See `docs/core.md`.
 
 ```js
-import { createCombobox } from 'cape-ui';
+import { createCombobox } from '@cape-ui/cape-ui';
 ```
 
 ## Entries
 
 | Import | Contents |
 | --- | --- |
-| `cape-ui` | the core: controllers, theme, style tables, colour and date formatting, the request client |
-| `cape-ui/vue` | every Vue component, composable and provider |
-| `cape-ui/vue/wysiwyg` | the rich-text editor, needs TipTap |
-| `cape-ui/vue/heroicons` | Heroicon picker and named icons, needs `@heroicons/vue` |
-| `cape-ui/elements` | the HTML elements for a project with a build |
-| `cape-ui/dist/html/cape.js` | the HTML elements for a page without a build |
-| `cape-ui/dist/vue/cape.js` | the Vue components for a page without a build, needs Vue on the page |
-| `cape-ui/dist/cape.css` | the look for both |
-| `cape-ui/css/theme.css` | design tokens (`cape-*`) |
+| `@cape-ui/cape-ui` | the core: controllers, theme, style tables, colour and date formatting, the request client |
+| `@cape-ui/cape-ui/vue` | every Vue component, composable and provider |
+| `@cape-ui/cape-ui/vue/wysiwyg` | the rich-text editor, needs TipTap |
+| `@cape-ui/cape-ui/vue/heroicons` | Heroicon picker and named icons, needs `@heroicons/vue` |
+| `@cape-ui/cape-ui/elements` | the HTML elements for a project with a build |
+| `@cape-ui/cape-ui/dist/html/cape.js` | the HTML elements for a page without a build |
+| `@cape-ui/cape-ui/dist/vue/cape.js` | the Vue components for a page without a build, needs Vue on the page |
+| `@cape-ui/cape-ui/dist/cape.css` | the look for both |
+| `@cape-ui/cape-ui/css/theme.css` | design tokens (`cape-*`) |
 
 ## Blocks
 

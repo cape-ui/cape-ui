@@ -10,7 +10,7 @@ copied into the project and becomes the project's own code.
 The block files ship inside the package without being exported:
 
 ```text
-node_modules/cape-ui/src/blocks/vue/
+node_modules/@cape-ui/cape-ui/src/blocks/vue/
 ├── sign-in/
 ├── list-view/
 ├── free-view/
@@ -18,7 +18,7 @@ node_modules/cape-ui/src/blocks/vue/
 ```
 
 Copy the folder into the project, rename it after the feature, and replace the placeholder
-columns, fields and wording. The imports already point at `cape-ui/vue`, so a copied block
+columns, fields and wording. The imports already point at `@cape-ui/cape-ui/vue`, so a copied block
 runs as it is.
 
 A block draws and collects. Talking to the server stays with the caller, or goes through the

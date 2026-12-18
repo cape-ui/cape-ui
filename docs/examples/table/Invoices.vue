@@ -1,5 +1,5 @@
 <script setup>
-import { Badge, Table } from 'cape-ui/vue';
+import { Badge, Table } from '@cape-ui/cape-ui/vue';
 
 const VARIANTS = { Paid: 'success', Due: 'warning', Overdue: 'danger' };
 

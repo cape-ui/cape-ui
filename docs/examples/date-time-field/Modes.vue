@@ -1,6 +1,6 @@
 <script setup>
 import { reactive } from 'vue';
-import { DateTimeField } from 'cape-ui/vue';
+import { DateTimeField } from '@cape-ui/cape-ui/vue';
 
 const value = reactive({ datetime: '2027-06-16T14:30', date: '2027-06-16', time: '14:30' });
 </script>

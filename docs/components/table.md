@@ -10,7 +10,7 @@ description: A thin frame around a native table.
 A thin frame around a native `<table>`: full width, even cell padding and a small uppercase header. You write `thead`, `tbody`, `tr`, `th` and `td` yourself, and any utility class on a cell wins over the defaults.
 
 ```js
-import { Table } from 'cape-ui/vue';
+import { Table } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

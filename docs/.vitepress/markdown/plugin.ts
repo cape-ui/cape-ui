@@ -12,15 +12,15 @@ const libraryRoot = fileURLToPath(new URL('../../../src/vue/', import.meta.url))
 const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 const CDN_FILES = [
-   '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cape-ui/dist/cape.css" />',
-   '<script src="https://cdn.jsdelivr.net/npm/cape-ui/dist/html/cape.js"></script>',
+   '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/cape.css" />',
+   '<script src="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/html/cape.js"></script>',
 ]
 
 const kebab = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 
 /** The HTML way of a page's import: the two files and a tag per component it names; null when it names none. */
 function htmlOfImport(source: string): string | null {
-   const named = source.match(/import\s*\{([^}]*)\}\s*from\s*'cape-ui\/vue(?:\/\w+)?'/)?.[1] ?? ''
+   const named = source.match(/import\s*\{([^}]*)\}\s*from\s*'@cape-ui\/cape-ui\/vue(?:\/\w+)?'/)?.[1] ?? ''
    const components = named.split(',').map((name) => name.trim()).filter((name) => /^[A-Z][a-z]/.test(name))
 
    return components.length ? [...CDN_FILES, '', ...components.map((name) => `<cape-${kebab(name)}></cape-${kebab(name)}>`)].join('\n') : null

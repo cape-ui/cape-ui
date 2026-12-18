@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Slider } from 'cape-ui/vue';
+import { Slider } from '@cape-ui/cape-ui/vue';
 
 const budget = ref(40);
 const reach = computed(() => (budget.value * 180).toLocaleString('en-GB'));

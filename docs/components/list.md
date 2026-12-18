@@ -9,7 +9,7 @@ description: Rows of one statement each, with hairlines between them.
 Rows of one statement each: what it is on the left, what it says on the right. `List` draws the hairlines between the rows, `ListItem` is one row. The right side takes a value or a control alike, so a panel of settings and a panel of figures keep the same rhythm.
 
 ```js
-import { List, ListItem } from 'cape-ui/vue';
+import { List, ListItem } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

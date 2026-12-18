@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Avatar, Button, TextField } from 'cape-ui/vue';
+import { Avatar, Button, TextField } from '@cape-ui/cape-ui/vue';
 
 const comments = ref([
     { author: 'Ines Carvalho', when: '09:12', text: 'The new label size fits the small boxes. Can we order 500?' },

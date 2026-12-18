@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { FormField, MultiCombobox } from 'cape-ui/vue';
+import { FormField, MultiCombobox } from '@cape-ui/cape-ui/vue';
 
 const tags = {
     billing: 'Billing', bug: 'Bug', checkout: 'Checkout', delivery: 'Delivery', feature: 'Feature request',

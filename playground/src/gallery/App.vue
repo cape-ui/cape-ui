@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Gallery, openLightbox, vPreloadImage } from 'cape-ui/vue';
+import { Gallery, openLightbox, vPreloadImage } from '@cape-ui/cape-ui/vue';
 
 const photos = [
     [1015, 'Fjord from above', 5000, 3333],

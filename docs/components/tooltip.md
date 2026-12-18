@@ -9,7 +9,7 @@ description: A short label that appears beside an element on hover or keyboard f
 A short label that appears beside an element on hover or keyboard focus. It names or explains, in plain text; anything to click belongs in a popover.
 
 ```js
-import { Tooltip } from 'cape-ui/vue';
+import { Tooltip } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

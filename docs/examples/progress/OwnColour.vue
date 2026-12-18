@@ -1,5 +1,5 @@
 <script setup>
-import { Progress } from 'cape-ui/vue';
+import { Progress } from '@cape-ui/cape-ui/vue';
 </script>
 
 <template>

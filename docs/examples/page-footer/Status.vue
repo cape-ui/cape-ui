@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Badge, Button, PageFooter } from 'cape-ui/vue';
+import { Badge, Button, PageFooter } from '@cape-ui/cape-ui/vue';
 
 const syncing = ref(false);
 const syncedAt = ref('08:15');

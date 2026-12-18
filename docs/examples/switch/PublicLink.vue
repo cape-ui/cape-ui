@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Switch } from 'cape-ui/vue';
+import { Switch } from '@cape-ui/cape-ui/vue';
 
 const options = ref([
     { key: 'link', title: 'Public link', on: false, busy: false, error: '', refuse: 'Your plan allows no public links.' },

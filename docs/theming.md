@@ -19,9 +19,9 @@ components:
 
 ```css
 @import 'tailwindcss';
-@import 'cape-ui/css/theme.css';
+@import '@cape-ui/cape-ui/css/theme.css';
 
-@source '../node_modules/cape-ui/src';
+@source '../node_modules/@cape-ui/cape-ui/src';
 ```
 
 Without the import the `cape-*` utilities do not exist and the components render unstyled, so
@@ -29,7 +29,7 @@ this is the one step every application takes. See [Installation](/installation#s
 
 ## Tokens
 
-`cape-ui/css/theme.css` declares the tokens in a Tailwind `@theme` block. Every component uses
+`@cape-ui/cape-ui/css/theme.css` declares the tokens in a Tailwind `@theme` block. Every component uses
 the utilities generated from them — `bg-cape-primary-500`, `rounded-cape-control`,
 `h-cape-control` — and those read the variables at runtime. A theme is a stylesheet loaded after
 the tokens that overrides variables, on `:root`, on `.dark`, or on any element to theme a subtree.
@@ -367,7 +367,7 @@ It is handed over once, or for a part of the application only:
 
 ```vue flavour=vue
 <script setup>
-import { provideTheme, useTheme } from 'cape-ui/vue';
+import { provideTheme, useTheme } from '@cape-ui/cape-ui/vue';
 
 // Everything inside this component: smaller buttons and fields.
 provideTheme({ button: { size: 'sm' }, field: { size: 'sm' } });
@@ -475,7 +475,7 @@ entry holds a `cape-pressed` class on the pressed element for a readable moment,
 application chrome that is not a Cape component, such as a sidebar:
 
 ```js
-import { delegatePress } from 'cape-ui';
+import { delegatePress } from '@cape-ui/cape-ui';
 
 const stop = delegatePress(document, '.sidebar-item');
 ```

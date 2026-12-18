@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { PageLinks } from 'cape-ui/vue';
+import { PageLinks } from '@cape-ui/cape-ui/vue';
 
 const chapters = [
     { label: 'Unpacking the press', href: '#/guide/unpacking', text: 'Lift the Corvin 3 by the two side rails, never by the lever.' },

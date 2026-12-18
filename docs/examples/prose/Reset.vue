@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, Prose, TextField } from 'cape-ui/vue';
+import { Button, Prose, TextField } from '@cape-ui/cape-ui/vue';
 
 const email = ref('');
 const subscribed = ref(false);

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Table } from 'cape-ui/vue';
+import { Table } from '@cape-ui/cape-ui/vue';
 
 const products = [
     { name: 'Oat flat white', sold: 412, revenue: 1689.2 },

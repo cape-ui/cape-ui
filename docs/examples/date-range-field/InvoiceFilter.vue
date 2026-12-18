@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { DateRangeField } from 'cape-ui/vue';
+import { DateRangeField } from '@cape-ui/cape-ui/vue';
 
 const invoices = [
     { number: 'INV-3007', customer: 'Saltmarsh Ceramics', date: '2027-01-12', amount: '€ 840.00' },

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, reactive } from 'vue';
-import { List, ListItem, Switch } from 'cape-ui/vue';
+import { List, ListItem, Switch } from '@cape-ui/cape-ui/vue';
 
 const settings = reactive([
     { key: 'orders', label: 'New orders', description: 'An email for every order that comes in', on: true },

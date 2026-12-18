@@ -1,7 +1,7 @@
 # Sign-in
 
 ```text
-node_modules/cape-ui/src/blocks/vue/sign-in/
+node_modules/@cape-ui/cape-ui/src/blocks/vue/sign-in/
 └── SignInPanel.vue
 ```
 

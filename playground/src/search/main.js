@@ -1,5 +1,5 @@
 import { createApp, h } from 'vue';
-import { GlobalSearch, cape } from 'cape-ui/vue';
+import { GlobalSearch, cape } from '@cape-ui/cape-ui/vue';
 import '../style.css';
 
 const RECORDS = {

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, FormField, SelectField } from 'cape-ui/vue';
+import { Button, FormField, SelectField } from '@cape-ui/cape-ui/vue';
 
 const topics = [
     { value: 'delivery', label: 'Delivery is late' },

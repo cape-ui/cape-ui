@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { FormField, SelectMenu } from 'cape-ui/vue';
+import { FormField, SelectMenu } from '@cape-ui/cape-ui/vue';
 
 const priorities = [
     { value: 'low', label: 'Low' },

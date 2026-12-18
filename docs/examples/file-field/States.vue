@@ -1,5 +1,5 @@
 <script setup>
-import { FileField } from 'cape-ui/vue';
+import { FileField } from '@cape-ui/cape-ui/vue';
 </script>
 
 <template>

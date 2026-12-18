@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, FormField, TextArea } from 'cape-ui/vue';
+import { Button, FormField, TextArea } from '@cape-ui/cape-ui/vue';
 
 const pasted = ref('wren.halloway@mossgate.example\nidris.fenn@mossgate.example\nnot-an-address\ncoralie.vance@mossgate.example');
 const sent = ref('');

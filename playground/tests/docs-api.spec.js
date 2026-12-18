@@ -63,7 +63,7 @@ test('code that works in one framework only stands in a tab of that framework', 
 
         // The import above the first section gets its tabs while the page is built.
         return [file.startsWith('components/') ? '' : head, ...sections].flatMap((part) => [...part.matchAll(/^```(vue|js|html|sh|bash)([^\n]*)\n([\s\S]*?)^```/gm)])
-            .filter(([, language, info, body]) => !info.includes('flavour=') && (language === 'vue' || /cape-ui\/vue|from 'vue'|\b(?:use|provide)[A-Z]\w+\(|\bCape\.|<cape-/.test(body)))
+            .filter(([, language, info, body]) => !info.includes('flavour=') && (language === 'vue' || /@cape-ui\/cape-ui\/vue|from 'vue'|\b(?:use|provide)[A-Z]\w+\(|\bCape\.|<cape-/.test(body)))
             .map(([, , , body]) => `${file}: ${body.trim().split('\n')[0]}`);
     });
 

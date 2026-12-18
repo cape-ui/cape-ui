@@ -10,7 +10,7 @@ description: Page numbers, a range line and a page size for a list that comes in
 The bar below a list that comes in pages: the range shown, the page size, a row of page numbers that keeps its width, and a jump to any page. [DataTable](./data-table) renders one by itself; use it directly below a list of your own.
 
 ```js
-import { Pagination } from 'cape-ui/vue';
+import { Pagination } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

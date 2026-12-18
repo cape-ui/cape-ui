@@ -9,7 +9,7 @@ description: A short message that floats over the page and leaves on its own.
 A short message that floats over the page and leaves on its own. The application sets it up once; after that any component reports with `toast.success('…')`.
 
 ```js
-import { ToastHost, provideToasts, useToast } from 'cape-ui/vue';
+import { ToastHost, provideToasts, useToast } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples
@@ -46,7 +46,7 @@ Set up once for the whole application:
 ```vue flavour=vue
 <!-- App.vue -->
 <script setup>
-import { ToastHost, provideToasts } from 'cape-ui/vue';
+import { ToastHost, provideToasts } from '@cape-ui/cape-ui/vue';
 
 provideToasts();
 </script>
@@ -64,7 +64,7 @@ provideToasts();
 After that a message is one call, from anywhere:
 
 ```js flavour=vue
-import { useToast } from 'cape-ui/vue';
+import { useToast } from '@cape-ui/cape-ui/vue';
 
 const toast = useToast();
 

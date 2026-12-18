@@ -9,7 +9,7 @@ description: A name with a small face beside it, as one compact chip.
 A name with a small face beside it, as one compact chip for tight places: a table cell, a task row, a line of metadata. Without a picture the initial keeps the shape.
 
 ```js
-import { PersonChip } from 'cape-ui/vue';
+import { PersonChip } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

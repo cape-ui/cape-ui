@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, FormField, Modal, TextField } from 'cape-ui/vue';
+import { Button, FormField, Modal, TextField } from '@cape-ui/cape-ui/vue';
 
 const name = ref('Autumn campaign 2026');
 const draft = ref('');

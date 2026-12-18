@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, TreeSelect } from 'cape-ui/vue';
+import { Button, TreeSelect } from '@cape-ui/cape-ui/vue';
 
 const folders = [
     { id: 1, name: 'Contracts', path: 'Contracts', depth: 0, selectable: true },

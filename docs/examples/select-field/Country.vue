@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { FormField, SelectField } from 'cape-ui/vue';
+import { FormField, SelectField } from '@cape-ui/cape-ui/vue';
 
 const countries = [
     { value: 'AT', label: 'Austria', shipping: 6.9, days: '3–4' },

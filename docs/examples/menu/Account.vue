@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Avatar, Menu, MenuItem, MenuSeparator } from 'cape-ui/vue';
+import { Avatar, Menu, MenuItem, MenuSeparator } from '@cape-ui/cape-ui/vue';
 
 const last = ref('Nothing chosen yet');
 </script>

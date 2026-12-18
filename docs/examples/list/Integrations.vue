@@ -1,6 +1,6 @@
 <script setup>
 import { reactive } from 'vue';
-import { Badge, Button, List, ListItem } from 'cape-ui/vue';
+import { Badge, Button, List, ListItem } from '@cape-ui/cape-ui/vue';
 
 const integrations = reactive([
     { name: 'Ledgerline accounting', note: 'Synced 4 minutes ago', failed: false, busy: false },

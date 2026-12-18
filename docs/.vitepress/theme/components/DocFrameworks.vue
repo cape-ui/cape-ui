@@ -1,5 +1,5 @@
 <script setup>
-import { Icon, provideIcons, useIcons } from 'cape-ui/vue';
+import { Icon, provideIcons, useIcons } from '@cape-ui/cape-ui/vue';
 import { FRAMEWORKS, FRAMEWORK_ICONS } from '../frameworks.js';
 
 provideIcons({ ...useIcons(), ...FRAMEWORK_ICONS });

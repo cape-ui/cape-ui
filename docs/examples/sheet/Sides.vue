@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, Sheet } from 'cape-ui/vue';
+import { Button, Sheet } from '@cape-ui/cape-ui/vue';
 
 const side = ref(null);
 const option = ref('');

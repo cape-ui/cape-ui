@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, FieldGroup, FieldSegment } from 'cape-ui/vue';
+import { Button, FieldGroup, FieldSegment } from '@cape-ui/cape-ui/vue';
 
 const stock = ref(14);
 const reorderAt = 10;

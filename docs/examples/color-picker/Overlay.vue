@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { ColorPicker, FormField } from 'cape-ui/vue';
+import { ColorPicker, FormField } from '@cape-ui/cape-ui/vue';
 
 const overlay = ref('#0f172a99');
 </script>

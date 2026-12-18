@@ -1,6 +1,6 @@
 <script setup>
 import { computed, useSlots } from 'vue';
-import { CodeBlock, OptionStrip } from 'cape-ui/vue';
+import { CodeBlock, OptionStrip } from '@cape-ui/cape-ui/vue';
 import { FLAVOURS, useCodeFlavour } from '../codeFlavour.js';
 
 const props = defineProps({

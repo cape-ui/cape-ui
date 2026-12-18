@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref, watch } from 'vue';
-import { Button, Combobox, OptionStrip, Popover, Tooltip } from 'cape-ui/vue';
+import { Button, Combobox, OptionStrip, Popover, Tooltip } from '@cape-ui/cape-ui/vue';
 import IconSwatch from './IconSwatch.vue';
 import { FLAVOURS, useCodeFlavour } from '../codeFlavour.js';
 import { ACCENTS, RADIUS_LEVELS, accent, applyDesign, radius, readDesign } from '../design';

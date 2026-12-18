@@ -9,7 +9,7 @@ description: A preview panel that opens while the pointer rests on its trigger.
 A preview panel that opens while the pointer rests on its trigger. It is a preview, never an action: touch has no hover, so everything in it must also be reachable another way.
 
 ```js
-import { HoverCard } from 'cape-ui/vue';
+import { HoverCard } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

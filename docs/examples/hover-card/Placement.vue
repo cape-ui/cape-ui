@@ -1,5 +1,5 @@
 <script setup>
-import { HoverCard } from 'cape-ui/vue';
+import { HoverCard } from '@cape-ui/cape-ui/vue';
 </script>
 
 <template>

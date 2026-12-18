@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Badge, Button, ConfirmHost, provideConfirm, useConfirm } from 'cape-ui/vue';
+import { Badge, Button, ConfirmHost, provideConfirm, useConfirm } from '@cape-ui/cape-ui/vue';
 
 provideConfirm();
 

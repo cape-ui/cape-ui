@@ -9,7 +9,7 @@ description: The quiet strip at the bottom of a page.
 The quiet strip at the bottom of a page: a line above, small muted text, one side for a note and one for what belongs at the end. It has no options, only two slots.
 
 ```js
-import { PageFooter } from 'cape-ui/vue';
+import { PageFooter } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

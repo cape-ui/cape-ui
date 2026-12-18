@@ -9,7 +9,7 @@ description: A yes-or-no question asked from code, answered as a promise.
 A yes-or-no question asked from code, answered as a promise. The application sets it up once; after that any component asks with `await confirm({ … })` and gets `true` or `false`.
 
 ```js
-import { ConfirmHost, provideConfirm, useConfirm } from 'cape-ui/vue';
+import { ConfirmHost, provideConfirm, useConfirm } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples
@@ -41,7 +41,7 @@ Set up once for the whole application:
 ```vue flavour=vue
 <!-- App.vue -->
 <script setup>
-import { ConfirmHost, provideConfirm } from 'cape-ui/vue';
+import { ConfirmHost, provideConfirm } from '@cape-ui/cape-ui/vue';
 
 provideConfirm();
 </script>
@@ -59,7 +59,7 @@ provideConfirm();
 After that a question is one call, from anywhere:
 
 ```js flavour=vue
-import { useConfirm } from 'cape-ui/vue';
+import { useConfirm } from '@cape-ui/cape-ui/vue';
 
 const confirm = useConfirm();
 

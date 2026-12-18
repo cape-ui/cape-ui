@@ -9,7 +9,7 @@ description: The trail from the top of the application down to the current page.
 The trail from the top of the application down to the current page. The last entry is the page itself and is never a link.
 
 ```js
-import { Breadcrumbs } from 'cape-ui/vue';
+import { Breadcrumbs } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

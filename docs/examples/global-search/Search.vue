@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { GlobalSearch, provideHttpClient, provideNavigator } from 'cape-ui/vue';
+import { GlobalSearch, provideHttpClient, provideNavigator } from '@cape-ui/cape-ui/vue';
 import { createSearchClient } from '../_support/search.js';
 
 const opened = ref('');

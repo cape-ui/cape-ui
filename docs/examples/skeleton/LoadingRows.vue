@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import { Button, Skeleton, Table } from 'cape-ui/vue';
+import { Button, Skeleton, Table } from '@cape-ui/cape-ui/vue';
 
 const DATA = [
     { sku: 'TR-4410', name: 'Trail runner, size 42', stock: 18 },

@@ -1,6 +1,6 @@
 <script setup>
 import { nextTick, ref } from 'vue';
-import { EditButton, TextField } from 'cape-ui/vue';
+import { EditButton, TextField } from '@cape-ui/cape-ui/vue';
 
 const rows = ref([
     { key: 'email', label: 'Email', value: 'ilse.marchetti@northquay.example' },

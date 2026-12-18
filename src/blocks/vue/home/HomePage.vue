@@ -1,5 +1,5 @@
 <script setup>
-import { Button, Card } from 'cape-ui/vue';
+import { Button, Card } from '@cape-ui/cape-ui/vue';
 
 /**
  * The opening page of a product or a documentation site: what it is in one line, where to go next, and what it is

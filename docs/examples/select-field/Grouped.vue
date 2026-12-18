@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { FormField, SelectField } from 'cape-ui/vue';
+import { FormField, SelectField } from '@cape-ui/cape-ui/vue';
 
 const slot = ref('thu-am');
 

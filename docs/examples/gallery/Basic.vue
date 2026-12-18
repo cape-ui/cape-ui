@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Gallery } from 'cape-ui/vue';
+import { Gallery } from '@cape-ui/cape-ui/vue';
 import { pictures } from '../_support/pictures.js';
 
 const images = pictures(6);

@@ -1,10 +1,10 @@
 # Composables
 
-Everything below is exported from `cape-ui/vue` and works inside any Vue component. The Vue
+Everything below is exported from `@cape-ui/cape-ui/vue` and works inside any Vue component. The Vue
 components bind the [controllers of the core](/core) through one composable of their own.
 
 ```js
-import { useViewWidth, useSortableTiles, useOptionSearch, useTranslator, useHttpClient } from 'cape-ui/vue';
+import { useViewWidth, useSortableTiles, useOptionSearch, useTranslator, useHttpClient } from '@cape-ui/cape-ui/vue';
 ```
 
 The composables of a list (`useDataTable`, `useSelection`, `useViewProfiles`,
@@ -104,7 +104,7 @@ widen itself when a side panel docks.
 
 ```vue
 <script setup>
-import { useViewWidth } from 'cape-ui/vue';
+import { useViewWidth } from '@cape-ui/cape-ui/vue';
 
 const { root, rootStyle, availableWidth } = useViewWidth();
 </script>
@@ -139,7 +139,7 @@ pointer travels rather than once on release.
 ```vue
 <script setup>
 import { ref, computed } from 'vue';
-import { useSortableTiles } from 'cape-ui/vue';
+import { useSortableTiles } from '@cape-ui/cape-ui/vue';
 
 const container = ref(null);
 const photos = ref([...]);
@@ -222,7 +222,7 @@ server while typing when `fetchOptions` is given.
 
 ```js
 import { ref } from 'vue';
-import { useOptionSearch } from 'cape-ui/vue';
+import { useOptionSearch } from '@cape-ui/cape-ui/vue';
 
 const props = defineProps({
     options: { type: [Object, Array], default: () => ({}) },

@@ -1,5 +1,5 @@
 <script setup>
-import { Button, Tooltip } from 'cape-ui/vue';
+import { Button, Tooltip } from '@cape-ui/cape-ui/vue';
 </script>
 
 <template>

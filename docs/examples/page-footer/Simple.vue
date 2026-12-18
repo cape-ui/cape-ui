@@ -1,5 +1,5 @@
 <script setup>
-import { PageFooter } from 'cape-ui/vue';
+import { PageFooter } from '@cape-ui/cape-ui/vue';
 </script>
 
 <template>

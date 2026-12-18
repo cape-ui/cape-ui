@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Combobox, FormField } from 'cape-ui/vue';
+import { Combobox, FormField } from '@cape-ui/cape-ui/vue';
 
 const centres = {
     4100: 'Marketing campaigns',

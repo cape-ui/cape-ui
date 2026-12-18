@@ -1,5 +1,5 @@
 <script setup>
-import { Separator } from 'cape-ui/vue';
+import { Separator } from '@cape-ui/cape-ui/vue';
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script setup>
-import { Gallery } from 'cape-ui/vue';
+import { Gallery } from '@cape-ui/cape-ui/vue';
 import { picture } from '../_support/pictures.js';
 
 const images = [

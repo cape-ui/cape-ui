@@ -1,6 +1,6 @@
 import type { Theme } from 'vitepress';
 import './layers.css';
-import { cape, CodeBlock } from 'cape-ui/vue';
+import { cape, CodeBlock } from '@cape-ui/cape-ui/vue';
 import ComponentIndex from './components/ComponentIndex.vue';
 import DocApi from './components/DocApi.vue';
 import DocCodeTabs from './components/DocCodeTabs.vue';

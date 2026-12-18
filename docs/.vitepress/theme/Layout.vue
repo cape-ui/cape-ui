@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { Content, useData, useRoute, withBase } from 'vitepress';
-import { AppShell, Breadcrumbs, Button, NavTree, PageFooter, OptionStrip, PageLinks, Prose, TableOfContents } from 'cape-ui/vue';
+import { AppShell, Breadcrumbs, Button, NavTree, PageFooter, OptionStrip, PageLinks, Prose, TableOfContents } from '@cape-ui/cape-ui/vue';
 import HomePage from '../../../src/blocks/vue/home/HomePage.vue';
 import DesignSwitch from './components/DesignSwitch.vue';
 import DocFrameworks from './components/DocFrameworks.vue';

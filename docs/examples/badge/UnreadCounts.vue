@@ -1,6 +1,6 @@
 <script setup>
 import { reactive } from 'vue';
-import { Badge, Button } from 'cape-ui/vue';
+import { Badge, Button } from '@cape-ui/cape-ui/vue';
 
 const folders = reactive([
     { name: 'Inbox', unread: 12 },

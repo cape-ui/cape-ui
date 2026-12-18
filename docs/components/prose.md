@@ -9,7 +9,7 @@ description: Gives plain HTML the look of an article.
 Gives plain HTML the look of an article: headings, paragraphs, lists, links, quotes, tables and code get their type and spacing without a class on any of them. It is meant for content you do not write tag by tag, such as rendered Markdown or text from an editor. The text of this documentation is set by it.
 
 ```js
-import { Prose } from 'cape-ui/vue';
+import { Prose } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

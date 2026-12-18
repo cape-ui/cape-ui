@@ -1,6 +1,6 @@
 <script setup>
 import { useRouter, withBase } from 'vitepress';
-import { GlobalSearch, provideHttpClient, provideNavigator } from 'cape-ui/vue';
+import { GlobalSearch, provideHttpClient, provideNavigator } from '@cape-ui/cape-ui/vue';
 import { data as pages } from '../search.data';
 
 const router = useRouter();

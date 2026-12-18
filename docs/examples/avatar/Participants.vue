@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Avatar, Button } from 'cape-ui/vue';
+import { Avatar, Button } from '@cape-ui/cape-ui/vue';
 
 const invited = ['Liv Bergström', 'Mateo Quiroga', 'Anouk de Wit', 'Farid Samadi', 'Greta Holm', 'Oisín Brennan', 'Thandi Mokoena'];
 const joined = ref(3);

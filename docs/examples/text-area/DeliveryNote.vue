@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, FormField, TextArea } from 'cape-ui/vue';
+import { Button, FormField, TextArea } from '@cape-ui/cape-ui/vue';
 
 const LIMIT = 160;
 

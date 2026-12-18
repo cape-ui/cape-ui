@@ -9,7 +9,7 @@ description: A field for a moment, a day or a time of day.
 A field for a moment, a day or a time of day. The value can be typed in the common shapes or picked from a calendar and two clock columns, where the choice is a draft until it is applied; for a span of days take [DateRangeField](./date-range-field).
 
 ```js
-import { DateTimeField } from 'cape-ui/vue';
+import { DateTimeField } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

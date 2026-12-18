@@ -10,7 +10,7 @@ description: Renders an icon by name, from the set the application registers or 
 Renders an icon by name from the set the application registers. The library ships no icon set of its own, only the glyphs its components draw. Each of those has a name such as `cape:solid:x-mark`, and an application can replace any of them.
 
 ```js
-import { Icon, provideIcons } from 'cape-ui/vue';
+import { Icon, provideIcons } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples
@@ -46,7 +46,7 @@ The set is handed over once, as definitions by name:
 ```vue flavour=vue
 <!-- App.vue -->
 <script setup>
-import { provideIcons } from 'cape-ui/vue';
+import { provideIcons } from '@cape-ui/cape-ui/vue';
 
 provideIcons({
     anchor: { box: '0 0 24 24', stroke: true, html: '<path d="M12 8v13M5 13a7 7 0 0 0 14 0M12 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />' },

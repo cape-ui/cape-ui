@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Icon, IconButton } from 'cape-ui/vue';
+import { Icon, IconButton } from '@cape-ui/cape-ui/vue';
 
 const invoices = ref([
     { number: 'INV-2041', customer: 'Brightwater Pottery', amount: '€ 1,284.00' },

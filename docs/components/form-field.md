@@ -10,7 +10,7 @@ description: A control with its label, hint, description and error.
 Wraps a control with its label, an optional hint and description, and the error under it. Cape controls inside pick up the label and the invalid state on their own; `FieldCaption` is the same small caption for a value that is not a control.
 
 ```js
-import { FormField, FieldCaption } from 'cape-ui/vue';
+import { FormField, FieldCaption } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

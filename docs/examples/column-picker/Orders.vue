@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import { ColumnPicker, DataTable, SearchInput, useColumnPicker, useDataTable } from 'cape-ui/vue';
+import { ColumnPicker, DataTable, SearchInput, useColumnPicker, useDataTable } from '@cape-ui/cape-ui/vue';
 import { createOrdersClient } from '../_support/orders.js';
 
 const COLUMNS = [

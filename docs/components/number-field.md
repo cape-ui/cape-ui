@@ -9,7 +9,7 @@ description: A number, with a unit or a stepper where it helps.
 A field for a number: right-aligned, in tabular figures. The value is a number, or `null` while the field is empty.
 
 ```js
-import { NumberField } from 'cape-ui/vue';
+import { NumberField } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

@@ -10,7 +10,7 @@ description: The standard way to pick one value from a list.
 The standard way to pick one value from a list: the library's own menu, which filters as you type and is fed from the page or from the server. For a list too short to search take [SelectMenu](./select-menu), the same control without the search box, and take [MultiCombobox](./multi-combobox) when several values may be chosen or [TreeSelect](./tree-select) when the value is a place in a deep hierarchy.
 
 ```js
-import { Combobox } from 'cape-ui/vue';
+import { Combobox } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

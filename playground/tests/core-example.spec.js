@@ -11,7 +11,7 @@ test('the complete example of the core guide works as written', async ({ page })
     page.on('pageerror', (error) => problems.push(error.message));
     await page.route('**/core-example', (route) => route.fulfill({
         contentType: 'text/html',
-        body: example.replace('https://cdn.jsdelivr.net/npm/cape-ui/src', `/@fs${root}src`),
+        body: example.replace('https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/src', `/@fs${root}src`),
     }));
     await page.goto('/core-example');
 

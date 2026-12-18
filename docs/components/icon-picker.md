@@ -10,7 +10,7 @@ description: A field that opens a searchable grid of icons to choose one from.
 A field that opens a searchable grid of icons to choose one from. It knows no icons itself: the `sets` you pass say which icons there are, and the value is the chosen icon's name.
 
 ```js
-import { IconPicker } from 'cape-ui/vue';
+import { IconPicker } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples
@@ -50,12 +50,12 @@ A set in `sets`:
 ## Notes
 
 - A stored icon of a set with `load` is shown as soon as the set has loaded. To draw it without loading the set, use the `selected` slot, which receives the `value`.
-- For Heroicons there is a ready-made picker with all sets wired up, `HeroiconPicker`, and `NamedHeroicon` draws the icon it stored. A page [without a build](/installation#without-a-build) has both already. In an application with a build they come from `cape-ui/vue/heroicons` and need the package `@heroicons/vue`.
+- For Heroicons there is a ready-made picker with all sets wired up, `HeroiconPicker`, and `NamedHeroicon` draws the icon it stored. A page [without a build](/installation#without-a-build) has both already. In an application with a build they come from `@cape-ui/cape-ui/vue/heroicons` and need the package `@heroicons/vue`.
 
 ```vue flavour=vue
 <script setup>
 import { ref } from 'vue';
-import { HeroiconPicker, NamedHeroicon } from 'cape-ui/vue/heroicons';
+import { HeroiconPicker, NamedHeroicon } from '@cape-ui/cape-ui/vue/heroicons';
 
 const icon = ref('heroicon-o-home');
 </script>

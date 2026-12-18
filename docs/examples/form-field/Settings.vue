@@ -1,6 +1,6 @@
 <script setup>
 import { reactive } from 'vue';
-import { FormField, NumberField, TextArea, TextField } from 'cape-ui/vue';
+import { FormField, NumberField, TextArea, TextField } from '@cape-ui/cape-ui/vue';
 
 const shop = reactive({
     name: 'Fernhill Seed Company',

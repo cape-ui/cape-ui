@@ -10,7 +10,7 @@ description: A pencil that appears beside a value when the pointer rests on it.
 A small pencil beside a value that can be edited. It stays hidden until the pointer rests on the value or the keyboard reaches it.
 
 ```js
-import { EditButton } from 'cape-ui/vue';
+import { EditButton } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

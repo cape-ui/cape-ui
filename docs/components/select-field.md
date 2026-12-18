@@ -10,7 +10,7 @@ description: The browser's own select, for the rare case that needs the system's
 The browser's own `<select>`, styled like the other fields. It is not the way to pick a value in this library: that is the [Combobox](./combobox), or [SelectMenu](./select-menu) for a short list. The browser's list looks different on every system, cannot be styled, searched or cleared and shows no custom rows. Take `SelectField` only where the system's own picker is asked for by name.
 
 ```js
-import { SelectField } from 'cape-ui/vue';
+import { SelectField } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

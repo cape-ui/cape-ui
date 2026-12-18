@@ -1,5 +1,5 @@
 <script setup>
-import { AppShell, PageFooter } from 'cape-ui/vue';
+import { AppShell, PageFooter } from '@cape-ui/cape-ui/vue';
 
 const facts = [
     { term: 'Issue', value: 'No. 41, winter' },

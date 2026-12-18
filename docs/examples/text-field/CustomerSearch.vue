@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Icon, TextField } from 'cape-ui/vue';
+import { Icon, TextField } from '@cape-ui/cape-ui/vue';
 
 const customers = [
     { name: 'Alderney Glassworks', city: 'Bristol' },

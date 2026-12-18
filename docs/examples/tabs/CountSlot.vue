@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Tabs } from 'cape-ui/vue';
+import { Tabs } from '@cape-ui/cape-ui/vue';
 
 const tab = ref('changes');
 

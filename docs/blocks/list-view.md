@@ -4,7 +4,7 @@ A list that carries its own weight: scopes, search, filters, sort, a column pick
 views, cards on small screens, an empty state and a skeleton.
 
 ```text
-node_modules/cape-ui/src/blocks/vue/list-view/
+node_modules/@cape-ui/cape-ui/src/blocks/vue/list-view/
 ├── ListView.vue     the view
 ├── RecordRow.vue    one table row; its root is a <tr>
 └── columns.js       the column registry and the sort options derived from it

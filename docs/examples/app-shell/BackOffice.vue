@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { AppShell, Avatar, Badge, Breadcrumbs, NavTree, PageFooter } from 'cape-ui/vue';
+import { AppShell, Avatar, Badge, Breadcrumbs, NavTree, PageFooter } from '@cape-ui/cape-ui/vue';
 
 const shipments = [
     { number: 'MF-20418', to: 'Brightwater Ceramics', pallets: 4, state: 'loading' },

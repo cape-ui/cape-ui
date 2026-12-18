@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { ChatPrompt, IconButton } from 'cape-ui/vue';
+import { ChatPrompt, IconButton } from '@cape-ui/cape-ui/vue';
 
 const messages = ref([{ from: 'them', text: 'Hello, this is Pilar from Meadowlark Rentals. How can I help?' }]);
 const draft = ref('');

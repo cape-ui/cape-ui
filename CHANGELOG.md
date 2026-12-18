@@ -4,7 +4,7 @@ Until 1.0.0 a minor version may change options, events and class names. Such cha
 
 ## 0.1.1
 
-- The package is called `cape-ui`. Up to 0.1.0 it was `@aaix/cape-ui`; change the name in the install, the
+- The package is called `@cape-ui/cape-ui`. Up to 0.1.0 it was `@aaix/cape-ui`; change the name in the install, the
   imports, the stylesheet and the CDN links.
 - The primary colour is Cape's teal where an application sets none, as in the docs. It was blue; to keep
   blue, set `--color-cape-primary-50` to `-950`, see `docs/theming.md`.

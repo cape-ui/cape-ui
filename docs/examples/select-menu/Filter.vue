@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { SelectMenu } from 'cape-ui/vue';
+import { SelectMenu } from '@cape-ui/cape-ui/vue';
 
 const states = { open: 'Open', paid: 'Paid', overdue: 'Overdue' };
 

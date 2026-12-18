@@ -1,5 +1,5 @@
 <script setup>
-import { Kbd } from 'cape-ui/vue';
+import { Kbd } from '@cape-ui/cape-ui/vue';
 
 const shortcuts = [
     { action: 'Open the command palette', keys: ['⌘', 'K'] },

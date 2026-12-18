@@ -1,5 +1,5 @@
 <script setup>
-import { Card, Table } from 'cape-ui/vue';
+import { Card, Table } from '@cape-ui/cape-ui/vue';
 
 const people = ['Agnes Lindahl', 'Rafael Montoya', 'Yuki Tanabe', 'Dorothea Weiss', 'Samir Haddad'];
 const actions = ['Signed in', 'Exported the customer list', 'Changed a price', 'Invited a colleague', 'Archived a project', 'Updated the billing address'];

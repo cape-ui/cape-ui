@@ -1,7 +1,7 @@
 import '../style.css';
 import './house.css';
 import { createApp, defineComponent, h, nextTick, shallowRef } from 'vue';
-import * as Cape from 'cape-ui/vue';
+import * as Cape from '@cape-ui/cape-ui/vue';
 
 const NAMES = /\.(size|variant|radio|mediaRatio)$|^tabs\.variants\.\w+\.button\./;
 

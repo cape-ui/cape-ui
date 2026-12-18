@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Badge, Button, Card } from 'cape-ui/vue';
+import { Badge, Button, Card } from '@cape-ui/cape-ui/vue';
 
 const lines = [
     { name: 'Walnut desk organiser', quantity: 1, price: 48.0 },

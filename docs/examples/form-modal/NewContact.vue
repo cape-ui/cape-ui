@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, FormField, FormModal, TextField } from 'cape-ui/vue';
+import { Button, FormField, FormModal, TextField } from '@cape-ui/cape-ui/vue';
 
 const contacts = ref([{ name: 'Mira Okafor', email: 'mira@fernhill-studio.example' }]);
 const open = ref(false);

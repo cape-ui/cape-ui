@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { FormField, MultiSelect } from 'cape-ui/vue';
+import { FormField, MultiSelect } from '@cape-ui/cape-ui/vue';
 
 const channels = { email: 'Email', sms: 'Text message', push: 'Push notification', post: 'Letter' };
 

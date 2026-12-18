@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { FormField, TreeSelect } from 'cape-ui/vue';
+import { FormField, TreeSelect } from '@cape-ui/cape-ui/vue';
 
 const outline = [
     [0, 'Garden'], [1, 'Tools'], [2, 'Spades and forks'], [2, 'Pruning shears'], [2, 'Care and sharpening'],

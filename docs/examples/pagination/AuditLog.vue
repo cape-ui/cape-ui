@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Pagination } from 'cape-ui/vue';
+import { Pagination } from '@cape-ui/cape-ui/vue';
 
 const PEOPLE = ['Ines Calloway', 'Tobias Renner', 'Maud Okafor', 'Levi Strand'];
 const ACTIONS = ['changed the delivery address of', 'approved the refund for', 'added a note to', 'reopened'];

@@ -10,7 +10,7 @@ description: A panel that rises from the bottom edge or slides in from the right
 A panel that rises from the bottom edge or slides in from the right, for a menu, a form or a whole screen. Like a modal it shows what `open` says and asks to be closed with `close`.
 
 ```js
-import { Sheet } from 'cape-ui/vue';
+import { Sheet } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

@@ -9,7 +9,7 @@ description: The shape of content that has not arrived yet.
 The shape of content that has not arrived yet. It reserves the room, so nothing jumps when the data lands: a loading view is the finished view drawn in grey, not a spinner on an empty page.
 
 ```js
-import { Skeleton } from 'cape-ui/vue';
+import { Skeleton } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

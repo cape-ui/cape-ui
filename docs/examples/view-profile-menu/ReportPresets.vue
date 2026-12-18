@@ -1,6 +1,6 @@
 <script setup>
 import { computed, reactive } from 'vue';
-import { OptionStrip, ViewProfileMenu, useViewProfiles } from 'cape-ui/vue';
+import { OptionStrip, ViewProfileMenu, useViewProfiles } from '@cape-ui/cape-ui/vue';
 import { createViewsClient } from '../_support/views.js';
 
 const DEFAULTS = { period: 'month', split: 'region', view: '' };

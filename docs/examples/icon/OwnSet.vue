@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Badge, Icon, TextField, provideIcons } from 'cape-ui/vue';
+import { Badge, Icon, TextField, provideIcons } from '@cape-ui/cape-ui/vue';
 
 const line = 'stroke-linecap="round" stroke-linejoin="round"';
 

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, onMounted, ref, useSlots, watch } from 'vue';
-import { Alert, Button, Checkbox, FormField, Icon, Separator, TextField } from 'cape-ui/vue';
+import { Alert, Button, Checkbox, FormField, Icon, Separator, TextField } from '@cape-ui/cape-ui/vue';
 
 /**
  * A sign-in card: providers first, email and password folded beneath them, then the authenticator or recovery code.

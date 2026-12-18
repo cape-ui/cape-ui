@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, RemovableChip } from 'cape-ui/vue';
+import { Button, RemovableChip } from '@cape-ui/cape-ui/vue';
 
 const ALL = [
     { key: 'colour', label: 'Colour: sage green' },

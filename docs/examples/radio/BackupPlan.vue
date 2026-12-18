@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, Radio } from 'cape-ui/vue';
+import { Button, Radio } from '@cape-ui/cape-ui/vue';
 
 const plans = [
     { value: 'daily', title: 'Daily', detail: 'Every night at 02:00, kept for 14 days.' },

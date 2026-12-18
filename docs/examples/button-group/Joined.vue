@@ -1,5 +1,5 @@
 <script setup>
-import { Button, ButtonGroup } from 'cape-ui/vue';
+import { Button, ButtonGroup } from '@cape-ui/cape-ui/vue';
 </script>
 
 <template>

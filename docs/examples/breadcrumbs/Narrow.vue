@@ -1,5 +1,5 @@
 <script setup>
-import { Breadcrumbs } from 'cape-ui/vue';
+import { Breadcrumbs } from '@cape-ui/cape-ui/vue';
 
 const items = [
     { label: 'Projects', href: '#/projects' },

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
-import { Badge, Button, DataTable, SearchInput, SelectionBox, useDataTable, useSelection } from 'cape-ui/vue';
+import { Badge, Button, DataTable, SearchInput, SelectionBox, useDataTable, useSelection } from '@cape-ui/cape-ui/vue';
 import { createOrdersClient, ORDER_STATUSES, ORDER_STATUS_VARIANTS } from '../_support/orders.js';
 
 const DEFAULTS = { q: '', sort: 'number', dir: 'asc', page: 1, perPage: 5 };

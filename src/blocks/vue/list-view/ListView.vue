@@ -24,7 +24,7 @@ import {
     useFilterPanelDock,
     useTranslator,
     useViewProfiles,
-} from 'cape-ui/vue';
+} from '@cape-ui/cape-ui/vue';
 import RecordRow from './RecordRow.vue';
 import { COLUMNS, SORT_OPTIONS } from './columns.js';
 

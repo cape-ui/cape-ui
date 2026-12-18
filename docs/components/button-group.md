@@ -10,7 +10,7 @@ description: Joins neighbouring buttons into one strip.
 Joins the buttons placed directly inside it into one strip with shared seams. It is made for `variant="outlined"` buttons of one size; anything that is not a `Button` stays outside the group.
 
 ```js
-import { Button, ButtonGroup } from 'cape-ui/vue';
+import { Button, ButtonGroup } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

@@ -9,7 +9,7 @@ description: A rich-text field built on TipTap.
 A rich-text field with a small toolbar: bold, italic, strike-through and the two kinds of list. The labels of its buttons go through the translator. The value is HTML, and an empty document is the empty string.
 
 ```js
-import { WysiwygEditor } from 'cape-ui/vue/wysiwyg';
+import { WysiwygEditor } from '@cape-ui/cape-ui/vue/wysiwyg';
 ```
 
 ## Examples
@@ -29,8 +29,8 @@ npm install @tiptap/vue-3 @tiptap/starter-kit @tiptap/pm
 
 ```js flavour=html
 // Only with a build, after installing @tiptap/vue-3, @tiptap/starter-kit and @tiptap/pm.
-import { include } from 'cape-ui/elements';
-import { WysiwygEditor } from 'cape-ui/vue/wysiwyg';
+import { include } from '@cape-ui/cape-ui/elements';
+import { WysiwygEditor } from '@cape-ui/cape-ui/vue/wysiwyg';
 
 include({ WysiwygEditor });
 ```
@@ -44,8 +44,8 @@ The `tools` slot adds buttons of your own to the toolbar and receives the `edito
 ```vue flavour=vue
 <script setup>
 import { ref } from 'vue';
-import { Icon, IconButton } from 'cape-ui/vue';
-import { WysiwygEditor } from 'cape-ui/vue/wysiwyg';
+import { Icon, IconButton } from '@cape-ui/cape-ui/vue';
+import { WysiwygEditor } from '@cape-ui/cape-ui/vue/wysiwyg';
 
 const notes = ref('');
 </script>

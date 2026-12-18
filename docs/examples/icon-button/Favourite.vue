@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Icon, IconButton } from 'cape-ui/vue';
+import { Icon, IconButton } from '@cape-ui/cape-ui/vue';
 
 const recipes = ref([
     { name: 'Smoked beetroot soup', minutes: 35, starred: true },

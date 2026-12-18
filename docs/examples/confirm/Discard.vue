@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, ConfirmHost, TextArea, provideConfirm, useConfirm } from 'cape-ui/vue';
+import { Button, ConfirmHost, TextArea, provideConfirm, useConfirm } from '@cape-ui/cape-ui/vue';
 
 provideConfirm();
 

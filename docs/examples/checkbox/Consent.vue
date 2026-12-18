@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, Checkbox } from 'cape-ui/vue';
+import { Button, Checkbox } from '@cape-ui/cape-ui/vue';
 
 const terms = ref(false);
 const newsletter = ref(true);

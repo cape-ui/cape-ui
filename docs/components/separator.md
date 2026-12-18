@@ -9,7 +9,7 @@ description: A hairline between groups.
 A hairline between groups of content, lying or standing. It is decoration by default; set `decorative` to `false` when the split means something a screen reader should announce.
 
 ```js
-import { Separator } from 'cape-ui/vue';
+import { Separator } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

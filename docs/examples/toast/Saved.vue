@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, TextField, ToastHost, provideToasts, useToast } from 'cape-ui/vue';
+import { Button, TextField, ToastHost, provideToasts, useToast } from '@cape-ui/cape-ui/vue';
 
 provideToasts();
 

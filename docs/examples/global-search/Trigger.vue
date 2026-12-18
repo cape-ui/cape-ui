@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Modal, SearchTrigger, TextField } from 'cape-ui/vue';
+import { Modal, SearchTrigger, TextField } from '@cape-ui/cape-ui/vue';
 
 const commands = ['Create an order', 'Print today’s packing lists', 'Invite a colleague', 'Export customers as CSV', 'Switch warehouse'];
 

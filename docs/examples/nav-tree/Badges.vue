@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, NavTree } from 'cape-ui/vue';
+import { Button, NavTree } from '@cape-ui/cape-ui/vue';
 
 const waiting = ref(7);
 const current = ref('#/inbox');

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Alert, Button, Icon } from 'cape-ui/vue';
+import { Alert, Button, Icon } from '@cape-ui/cape-ui/vue';
 
 const state = ref('expiring');
 const renewing = ref(false);

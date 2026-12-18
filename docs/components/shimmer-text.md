@@ -9,7 +9,7 @@ description: Text a soft shine runs across while something is in progress.
 Text a soft shine runs across while something is in progress: "Thinking …", "Loading the report …". It says that work is going on where a spinner would be too loud. With reduced motion the text stays still.
 
 ```js
-import { ShimmerText } from 'cape-ui/vue';
+import { ShimmerText } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

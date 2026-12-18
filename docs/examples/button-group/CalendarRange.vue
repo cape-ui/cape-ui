@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, ButtonGroup } from 'cape-ui/vue';
+import { Button, ButtonGroup } from '@cape-ui/cape-ui/vue';
 
 const ranges = [
     { key: 'day', label: 'Day', summary: 'Thursday: 3 appointments, first at 09:30' },

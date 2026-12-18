@@ -1,5 +1,5 @@
 <script setup>
-import { Button, ToastHost, provideToasts, useToast } from 'cape-ui/vue';
+import { Button, ToastHost, provideToasts, useToast } from '@cape-ui/cape-ui/vue';
 
 provideToasts();
 

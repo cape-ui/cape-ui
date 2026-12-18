@@ -1,5 +1,5 @@
 <script setup>
-import { Badge } from 'cape-ui/vue';
+import { Badge } from '@cape-ui/cape-ui/vue';
 
 defineProps({
     row: { type: Object, required: true },

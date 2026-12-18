@@ -5,7 +5,7 @@ fill; a free view decides its own layout, and that freedom is where views drift 
 block is the shape that keeps them together.
 
 ```text
-node_modules/cape-ui/src/blocks/vue/free-view/
+node_modules/@cape-ui/cape-ui/src/blocks/vue/free-view/
 └── FreeView.vue
 ```
 

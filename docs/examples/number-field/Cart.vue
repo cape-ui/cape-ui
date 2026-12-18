@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { NumberField } from 'cape-ui/vue';
+import { NumberField } from '@cape-ui/cape-ui/vue';
 
 const lines = ref([
     { name: 'Linen apron, slate', price: 38, quantity: 1, stock: 4 },

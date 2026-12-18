@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted } from 'vue';
-import { Badge, DataTable, SearchInput, SelectMenu, SortButton, useDataTable, useViewWidth } from 'cape-ui/vue';
+import { Badge, DataTable, SearchInput, SelectMenu, SortButton, useDataTable, useViewWidth } from '@cape-ui/cape-ui/vue';
 import SecondTable from './SecondTable.vue';
 
 const DEFAULTS = { q: '', status: '', sort: 'number', dir: 'asc', page: 1, perPage: 10 };

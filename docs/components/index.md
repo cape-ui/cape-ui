@@ -9,7 +9,7 @@ Every component comes from one entry. Nothing is registered globally: import wha
 where it uses it.
 
 ```js
-import { Button, Modal, Combobox } from 'cape-ui/vue';
+import { Button, Modal, Combobox } from '@cape-ui/cape-ui/vue';
 ```
 
 Stylesheet and plugin setup are described under [Installation](/installation).

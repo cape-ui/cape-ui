@@ -9,7 +9,7 @@ description: A complete file manager as one component, backed by the application
 A file manager as one component: volumes, tabs, a folder tree, list and thumbnail views, notes and comments, previews, a trash, uploads and search. It draws and coordinates; the files live on a server. It receives the first folder and the addresses of its endpoints as options, and every later step is a request.
 
 ```js
-import { FileManager } from 'cape-ui/vue';
+import { FileManager } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples
@@ -42,7 +42,7 @@ options, the shapes and all requests are described in the
 
 ```vue flavour=vue
 <script setup>
-import { FileManager } from 'cape-ui/vue';
+import { FileManager } from '@cape-ui/cape-ui/vue';
 
 defineProps({
     endpoints: { type: Object, required: true },

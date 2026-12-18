@@ -10,7 +10,7 @@ description: A directive that answers a press with a spreading circle.
 A directive that answers a press with a circle that spreads from the pointer, the feedback `Button` and `IconButton` already have. Use it on a clickable surface of your own.
 
 ```js
-import { vRipple } from 'cape-ui/vue';
+import { vRipple } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

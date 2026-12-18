@@ -10,7 +10,7 @@ description: A dialog over the page that holds the keyboard until it is closed.
 A dialog over the page that holds the keyboard until it is closed. It only shows what `open` says: closing means answering its `close` event by setting `open` to false.
 
 ```js
-import { Modal } from 'cape-ui/vue';
+import { Modal } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

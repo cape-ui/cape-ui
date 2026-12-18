@@ -1,5 +1,5 @@
 import { createApp, h, ref } from 'vue';
-import { Lightbox } from 'cape-ui/vue';
+import { Lightbox } from '@cape-ui/cape-ui/vue';
 import '../style.css';
 
 const swatch = (hue) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000"><rect width="100%" height="100%" fill="hsl(${hue} 60% 50%)"/></svg>`)}`;

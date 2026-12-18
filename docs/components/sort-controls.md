@@ -9,7 +9,7 @@ description: Sorting from a column header, or from the toolbar where there is no
 Two controls for one sort order. `SortButton` sits in a column header; `SortMenu` sits in the toolbar and is the way to sort cards and lists, which have no header. Both only report the field that was picked: the direction is the caller's to flip.
 
 ```js
-import { SortButton, SortMenu } from 'cape-ui/vue';
+import { SortButton, SortMenu } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

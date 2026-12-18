@@ -1,5 +1,5 @@
 <script setup>
-import { Table } from 'cape-ui/vue';
+import { Table } from '@cape-ui/cape-ui/vue';
 
 const locations = [
     { name: 'Main warehouse', address: 'Granitveien 18\n7042 Trondheim\nNorway', hours: 'Mon to Fri 07:00 to 16:00' },

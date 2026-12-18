@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import * as library from 'cape-ui/vue';
+import * as library from '@cape-ui/cape-ui/vue';
 import Named from './Named.vue';
 
 const props = defineProps({

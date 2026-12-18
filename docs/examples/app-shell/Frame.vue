@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { AppShell, NavTree, PageFooter } from 'cape-ui/vue';
+import { AppShell, NavTree, PageFooter } from '@cape-ui/cape-ui/vue';
 
 const groups = [
     {

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Radio, RadioGroup } from 'cape-ui/vue';
+import { Radio, RadioGroup } from '@cape-ui/cape-ui/vue';
 
 const periods = [
     { value: 'monthly', label: 'Monthly', perSeat: 14, note: 'Billed every month, cancel any time.' },

@@ -1,5 +1,5 @@
 <script setup>
-import { TableOfContents } from 'cape-ui/vue';
+import { TableOfContents } from '@cape-ui/cape-ui/vue';
 
 const sections = [
     { id: 'handbook-first-day', label: 'Your first day', level: 1, text: 'Sunniva Brandt meets you at the gate of the Elmstead nursery at half past seven and walks you through the glasshouses before the watering starts.' },

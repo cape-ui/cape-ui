@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { SortButton } from 'cape-ui/vue';
+import { SortButton } from '@cape-ui/cape-ui/vue';
 
 const dir = ref('desc');
 

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { InlineEdit } from 'cape-ui/vue';
+import { InlineEdit } from '@cape-ui/cape-ui/vue';
 
 const cost = 31.4;
 const price = ref(49.9);

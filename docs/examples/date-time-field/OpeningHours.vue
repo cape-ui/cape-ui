@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { DateTimeField, FormField } from 'cape-ui/vue';
+import { DateTimeField, FormField } from '@cape-ui/cape-ui/vue';
 
 const opens = ref('09:00');
 const closes = ref('18:30');

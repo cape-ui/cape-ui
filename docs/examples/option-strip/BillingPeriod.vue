@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { OptionStrip } from 'cape-ui/vue';
+import { OptionStrip } from '@cape-ui/cape-ui/vue';
 
 const periods = [
     { value: 'monthly', label: 'Monthly' },

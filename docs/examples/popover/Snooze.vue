@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, MenuItem, Popover } from 'cape-ui/vue';
+import { Button, MenuItem, Popover } from '@cape-ui/cape-ui/vue';
 
 const trigger = ref(null);
 const open = ref(false);

@@ -9,7 +9,7 @@ description: A floating panel anchored to an element, the base of menus and pick
 A floating panel anchored to an element, the base of menus and pickers. You own the trigger and the `open` state; the popover places the panel and asks to be closed with `close`.
 
 ```js
-import { Popover } from 'cape-ui/vue';
+import { Popover } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

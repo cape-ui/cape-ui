@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, Checkbox, FormField, OptionStrip, Sheet, Switch } from 'cape-ui/vue';
+import { Button, Checkbox, FormField, OptionStrip, Sheet, Switch } from '@cape-ui/cape-ui/vue';
 
 const empty = { status: 'all', carriers: [], delayed: false };
 const applied = ref({ ...empty });

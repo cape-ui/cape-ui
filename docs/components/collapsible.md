@@ -9,7 +9,7 @@ description: A quiet line that folds its details open beneath it.
 A quiet line that folds its details open beneath it: a step in a log, an answer, a section of fine print. `open` is yours to hold, and the details are built on first opening, so a long list of closed lines stays cheap.
 
 ```js
-import { Collapsible } from 'cape-ui/vue';
+import { Collapsible } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

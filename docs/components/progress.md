@@ -9,7 +9,7 @@ description: A filled bar for how far something has come.
 A filled bar for how far something has come. The variant carries the verdict, so the bar can stand without a sentence beside it.
 
 ```js
-import { Progress } from 'cape-ui/vue';
+import { Progress } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

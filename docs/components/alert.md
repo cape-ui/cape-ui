@@ -10,7 +10,7 @@ description: A message inside the view, beside what it talks about.
 A message inside the view, beside what it talks about. The first line names the state, a muted sentence says what follows. Use it for something that stays true while the reader looks at the page; a passing result belongs in a toast.
 
 ```js
-import { Alert } from 'cape-ui/vue';
+import { Alert } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

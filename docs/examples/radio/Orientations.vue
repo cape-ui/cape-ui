@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Radio, RadioGroup } from 'cape-ui/vue';
+import { Radio, RadioGroup } from '@cape-ui/cape-ui/vue';
 
 const size = ref('m');
 const sizes = [

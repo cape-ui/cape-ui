@@ -1,5 +1,5 @@
 <script setup>
-import { Icon, IconButton } from 'cape-ui/vue';
+import { Icon, IconButton } from '@cape-ui/cape-ui/vue';
 </script>
 
 <template>

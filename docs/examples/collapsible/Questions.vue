@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Collapsible } from 'cape-ui/vue';
+import { Collapsible } from '@cape-ui/cape-ui/vue';
 
 const questions = [
     { id: 'cancel', label: 'Can I cancel at any time?', answer: 'Yes. The subscription runs until the end of the month you paid for and does not renew after that.' },

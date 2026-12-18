@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { FieldCaption, FormField, TextField } from 'cape-ui/vue';
+import { FieldCaption, FormField, TextField } from '@cape-ui/cape-ui/vue';
 
 const reference = ref('Gate B, ask for Halvard');
 </script>

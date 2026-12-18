@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, ButtonGroup } from 'cape-ui/vue';
+import { Button, ButtonGroup } from '@cape-ui/cape-ui/vue';
 
 const applicants = [
     { name: 'Mirela Tannhauser', role: 'Warehouse lead', city: 'Graz' },

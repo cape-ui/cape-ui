@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Avatar, Button, ShimmerText } from 'cape-ui/vue';
+import { Avatar, Button, ShimmerText } from '@cape-ui/cape-ui/vue';
 
 const question = 'Which of our three warehouses had the fewest late shipments in February?';
 const answer = ref('');

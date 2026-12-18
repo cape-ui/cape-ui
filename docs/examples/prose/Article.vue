@@ -1,5 +1,5 @@
 <script setup>
-import { Prose } from 'cape-ui/vue';
+import { Prose } from '@cape-ui/cape-ui/vue';
 </script>
 
 <template>

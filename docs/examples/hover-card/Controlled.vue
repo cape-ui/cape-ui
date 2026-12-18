@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { HoverCard, Switch } from 'cape-ui/vue';
+import { HoverCard, Switch } from '@cape-ui/cape-ui/vue';
 
 const previews = ref(true);
 const open = ref(false);

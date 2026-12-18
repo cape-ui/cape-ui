@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Badge, Button, ChatPrompt } from 'cape-ui/vue';
+import { Badge, Button, ChatPrompt } from '@cape-ui/cape-ui/vue';
 
 const draft = ref('');
 const internal = ref(false);

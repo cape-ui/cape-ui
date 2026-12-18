@@ -1,6 +1,6 @@
 <script setup>
 import { reactive, ref } from 'vue';
-import { Button, FilterPanel, FormField, NumberField, OptionStrip, Tabs } from 'cape-ui/vue';
+import { Button, FilterPanel, FormField, NumberField, OptionStrip, Tabs } from '@cape-ui/cape-ui/vue';
 
 const tabs = [
     { key: 'stock', label: 'Stock' },

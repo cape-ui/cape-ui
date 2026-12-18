@@ -9,7 +9,7 @@ description: A panel beside a list for the filters that do not fit its toolbar.
 A panel for the filters that would make a toolbar too dense: date ranges, thresholds, flags. In a list it sits beside the rows while there is room and floats over them otherwise.
 
 ```js
-import { FilterPanel, useFilterPanelDock } from 'cape-ui/vue';
+import { FilterPanel, useFilterPanelDock } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

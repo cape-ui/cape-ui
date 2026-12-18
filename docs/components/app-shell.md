@@ -10,7 +10,7 @@ description: The frame of a page with header, navigation, content, a column besi
 The frame of a page: a sticky header, a navigation column that becomes a drawer on small screens, the content, an optional column beside it and a footer. The page scrolls as a whole; only the navigation scrolls on its own. This documentation is built from it: the bar above, the tree on the left and the list of headings on the right are its slots.
 
 ```js
-import { AppShell } from 'cape-ui/vue';
+import { AppShell } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, Card, TextField } from 'cape-ui/vue';
+import { Button, Card, TextField } from '@cape-ui/cape-ui/vue';
 
 const shapes = ['sharp', 'compact', 'rounded', 'pill'];
 const guest = ref('Ines Okafor');

@@ -1,5 +1,5 @@
 <script setup>
-import { OptionStrip } from 'cape-ui/vue';
+import { OptionStrip } from '@cape-ui/cape-ui/vue';
 import { FLAVOURS, useCodeFlavour } from '../codeFlavour.js';
 
 const chosen = useCodeFlavour();

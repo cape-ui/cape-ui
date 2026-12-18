@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, ref } from 'vue';
-import { Button, Progress } from 'cape-ui/vue';
+import { Button, Progress } from '@cape-ui/cape-ui/vue';
 
 const SIZE = 48.6;
 const percent = ref(0);

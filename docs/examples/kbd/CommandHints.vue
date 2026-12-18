@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Kbd } from 'cape-ui/vue';
+import { Kbd } from '@cape-ui/cape-ui/vue';
 
 const commands = [
     { key: 'r', label: 'Reply', done: 'Reply started' },

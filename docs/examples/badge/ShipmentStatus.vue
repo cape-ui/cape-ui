@@ -1,5 +1,5 @@
 <script setup>
-import { Badge } from 'cape-ui/vue';
+import { Badge } from '@cape-ui/cape-ui/vue';
 
 const VARIANTS = { Delivered: 'success', 'In transit': 'info', 'Held at customs': 'warning', 'Delivery failed': 'danger', 'Label created': 'neutral' };
 

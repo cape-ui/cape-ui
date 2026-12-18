@@ -1,11 +1,11 @@
 # Framework-free core
 
 What a component does lives outside any framework. Opening and closing, the keyboard, searching a
-list, loading, positioning and picking are written once, in controllers exported from `cape-ui`.
+list, loading, positioning and picking are written once, in controllers exported from `@cape-ui/cape-ui`.
 The components of each framework draw the markup and hand clicks and keys on.
 
 ```js
-import { createCombobox } from 'cape-ui';
+import { createCombobox } from '@cape-ui/cape-ui';
 ```
 
 The core needs neither the components nor the styles of Cape UI. A component for another framework,
@@ -37,7 +37,7 @@ A select with markup and styles of its own. The page needs no build: save it as 
         </div>
 
         <script type="module">
-            import { createCombobox } from 'https://cdn.jsdelivr.net/npm/cape-ui/src/core/index.js';
+            import { createCombobox } from 'https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/src/core/index.js';
 
             const field = document.querySelector('#berth');
             const button = field.querySelector('button');

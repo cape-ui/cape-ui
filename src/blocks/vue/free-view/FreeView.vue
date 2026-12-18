@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, watch } from 'vue';
-import { Button, FormField, NumberField, Switch, TextField, useTranslator, useViewWidth } from 'cape-ui/vue';
+import { Button, FormField, NumberField, Switch, TextField, useTranslator, useViewWidth } from '@cape-ui/cape-ui/vue';
 
 /**
  * A view that is not a list: a settings page, a small dashboard, a form. Copy the folder, rename it after what it

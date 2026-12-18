@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Button, DateTimeField, FormField } from 'cape-ui/vue';
+import { Button, DateTimeField, FormField } from '@cape-ui/cape-ui/vue';
 
 const moment = ref(null);
 const booked = ref('');

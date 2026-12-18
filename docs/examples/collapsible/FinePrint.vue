@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Collapsible } from 'cape-ui/vue';
+import { Collapsible } from '@cape-ui/cape-ui/vue';
 
 const open = ref(false);
 </script>

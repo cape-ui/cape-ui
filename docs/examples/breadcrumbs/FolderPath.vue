@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Breadcrumbs, Button } from 'cape-ui/vue';
+import { Breadcrumbs, Button } from '@cape-ui/cape-ui/vue';
 
 const tree = {
     Documents: ['Contracts', 'Floor plans'],

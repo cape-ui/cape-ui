@@ -1,6 +1,6 @@
 <script setup>
 import { reactive, ref } from 'vue';
-import { Button, FormField, TextField } from 'cape-ui/vue';
+import { Button, FormField, TextField } from '@cape-ui/cape-ui/vue';
 
 const profile = reactive({ name: 'Anselm Corrigan', email: 'anselm@larkspur-studio.example', phone: '', website: 'https://larkspur-studio.example' });
 const saving = ref(false);

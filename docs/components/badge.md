@@ -10,7 +10,7 @@ description: A short label for a state or a count.
 A short label for a state or a count. The variant says how to read it; the words still have to stand on their own, because colour alone is not seen by everyone.
 
 ```js
-import { Badge } from 'cape-ui/vue';
+import { Badge } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

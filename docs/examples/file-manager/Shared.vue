@@ -1,5 +1,5 @@
 <script setup>
-import { FileManager, provideHttpClient } from 'cape-ui/vue';
+import { FileManager, provideHttpClient } from '@cape-ui/cape-ui/vue';
 import { createFilesClient, filesStart } from '../_support/files.js';
 
 const { endpoints, initial } = filesStart();

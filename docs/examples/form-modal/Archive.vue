@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Badge, Button, FormField, FormModal, TextField } from 'cape-ui/vue';
+import { Badge, Button, FormField, FormModal, TextField } from '@cape-ui/cape-ui/vue';
 
 const project = 'Lighthouse relaunch';
 const archived = ref(false);

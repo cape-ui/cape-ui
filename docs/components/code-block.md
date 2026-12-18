@@ -9,7 +9,7 @@ description: Source code on a dark panel with a button that copies it.
 Source code on a dark panel with a button that copies it. It does not highlight anything itself: it shows the text of `code`, or the markup a highlighter of your choice produced.
 
 ```js
-import { CodeBlock } from 'cape-ui/vue';
+import { CodeBlock } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples

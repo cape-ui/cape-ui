@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Button, Menu, MenuGroup, MenuItem, MenuSeparator, MenuSub } from 'cape-ui/vue';
+import { Button, Menu, MenuGroup, MenuItem, MenuSeparator, MenuSub } from '@cape-ui/cape-ui/vue';
 
 const density = ref('comfortable');
 const columns = ref(['price']);

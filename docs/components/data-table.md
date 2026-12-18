@@ -10,7 +10,7 @@ description: The shell of a server-driven list, with the state that feeds it.
 The shell of a server-driven list: toolbar, header, skeleton, empty and error states and pagination. The table state behind it fetches the rows; the columns and the rows themselves stay with the application.
 
 ```js
-import { DataTable, SelectionBox, useDataTable, useSelection } from 'cape-ui/vue';
+import { DataTable, SelectionBox, useDataTable, useSelection } from '@cape-ui/cape-ui/vue';
 ```
 
 ## Examples
@@ -156,7 +156,7 @@ Requests go through the request client the application provided, see
 through the `http` setting:
 
 ```js
-import { createHttpClient } from 'cape-ui';
+import { createHttpClient } from '@cape-ui/cape-ui';
 
 const http = createHttpClient({ headers: { 'X-Tenant': tenantId } });
 ```
