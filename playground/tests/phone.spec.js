@@ -35,3 +35,13 @@ test.describe('on a phone', () => {
         expect(faded).toBe(0);
     });
 });
+
+test.describe('global search on a phone', () => {
+    test('shows no key hints', async ({ page }) => {
+        await page.goto('/search.html');
+        await page.getByRole('button', { name: 'Search' }).tap();
+
+        await expect(page.getByRole('dialog').getByRole('textbox', { name: 'Search' })).toBeVisible();
+        await expect(page.getByRole('dialog').getByText('to navigate')).toBeHidden();
+    });
+});

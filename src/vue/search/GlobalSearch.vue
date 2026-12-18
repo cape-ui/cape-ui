@@ -93,7 +93,7 @@ const { controller, view } = useController(createGlobalSearch, {
             </div>
 
             <template #footer>
-                <div class="flex items-center gap-4 text-xs text-cape-neutral-500 dark:text-cape-neutral-400">
+                <div class="cape-global-search__hints flex items-center gap-4 text-xs text-cape-neutral-500 dark:text-cape-neutral-400">
                     <span><kbd class="font-sans">↑↓</kbd> {{ t('to navigate') }}</span>
                     <span v-if="view.showsTabs"><kbd class="font-sans">←→</kbd> {{ t('to filter') }}</span>
                     <span><kbd class="font-sans">↵</kbd> {{ t('to open') }}</span>
@@ -103,3 +103,17 @@ const { controller, view } = useController(createGlobalSearch, {
         </Modal>
     </div>
 </template>
+
+<style>
+/* The last layer: these rules win over the utilities beside them and lose to a plain rule of the application. */
+@layer theme, base, components, utilities, cape;
+
+@layer cape {
+    /* The footer holds nothing but keys, which a touch screen does not have. */
+    @media (pointer: coarse) {
+        .cape-modal__footer:has(> .cape-global-search__hints) {
+            display: none;
+        }
+    }
+}
+</style>

@@ -276,7 +276,7 @@ these rules without one.
 | FormField | `cape-form-field` `data-variant` `data-invalid` | `cape-form-field__head`, `cape-form-field__label`, `cape-form-field__required`, `cape-form-field__hint`, `cape-form-field__description`, `cape-form-field__control`, `cape-form-field__error` |
 | FormModal | `cape-form-modal` `data-state` | `cape-form-modal__footer` |
 | Gallery | `cape-gallery`, `cape-gallery-ambient` `data-ambient`, `cape-gallery-play-badge`, `cape-gallery-inline-arrow`, `cape-gallery-inline-controls` `data-playing`, `cape-gallery-inline-open` |  |
-| GlobalSearch | `cape-global-search` |  |
+| GlobalSearch | `cape-global-search` | `cape-global-search__hints` |
 | HoverCard | `cape-hover-card` | `cape-hover-card__panel` |
 | Icon | `cape-icon` `data-icon` |  |
 | IconButton | `cape-icon-button` `data-variant` `data-size` | `cape-icon-button__glyph` |

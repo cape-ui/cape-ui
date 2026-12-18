@@ -12,6 +12,7 @@ test.describe('search on a backend of the application\'s own', () => {
     test('opens from the trigger and from the shortcut', async ({ page }) => {
         await page.getByRole('button', { name: 'Search' }).click();
         await expect(dialog(page)).toBeVisible();
+        await expect(dialog(page).getByText('to navigate')).toBeVisible();
 
         await page.keyboard.press('Escape');
         await expect(dialog(page)).toBeHidden();
