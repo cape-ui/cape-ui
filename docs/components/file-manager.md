@@ -22,7 +22,7 @@ The regions: the volumes and the folder tree on the left, the tabs on top, the t
 ## Notes
 
 - Place it as the main content of a page, not inside a card: it fills the width of its container and the height of the window below its own top edge, with a minimum of 480 pixels.
-- It is made for a pointer and a wide screen. On a phone it is of limited use.
+- Narrower than 768 pixels it takes a form for a finger by itself, on a phone as in a narrow column of a wide page. See [On a phone](#on-a-phone).
 - `endpoints` and `initial` come from the application's server, which hands both over with the page. The names and shapes are listed in the [file manager contract](/contracts/file-manager).
 - Every request goes through the request client the application [provided](/installation#the-request-client); the example brings its own.
 - The component keeps the address bar current through `pageUrl` and listens for its keyboard shortcuts on the whole page. <kbd>?</kbd> lists them.
@@ -88,6 +88,23 @@ application.
 The component fills the width of its container and the height of the window below its own
 top edge, with a minimum of 480px. Its root carries the classes `cape-view` and
 `cape-file-manager`. Place it as the main content of a page, not inside a card.
+
+### On a phone
+
+The file manager measures its own width, not the window's. Below 768 pixels it changes form:
+
+- The header holds the way up, the open folder's name with its path underneath, the view settings
+  (three dots) and the plus for a new folder and uploads. A search field spans the width below it.
+- A tap on the folder name opens *Go to*, a sheet with every volume, its folders and its trash.
+- Each item is a row of two lines: the name, then the item count or the date and size. Its three
+  dots open a sheet with what can be done with it, Details included.
+- A tap opens a folder or previews a file. Holding a row for half a second starts selecting: rows
+  carry check boxes, a tap adds or removes one, and a bar at the bottom offers Download, Move to,
+  Copy and Move to trash.
+- Tabs, the folder column, the details column and the shortcut list are not shown. Nothing is
+  dragged.
+
+Nothing has to be set for it.
 
 ### Linking and history
 

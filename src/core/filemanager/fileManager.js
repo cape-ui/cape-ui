@@ -1,6 +1,7 @@
 import { memo } from '../state/memo.js';
 import { createStore, deferred } from '../state/store.js';
 import { createClipboard } from './clipboard.js';
+import { createCompact, isCompact, trailAbove } from './compact.js';
 import { downloadEach, downloadZip } from './downloads.js';
 import { createDragDrop } from './dragDrop.js';
 import { firstError } from './errors.js';
@@ -47,6 +48,8 @@ function initialState(settings, hydrating) {
         quickLookOpen: false,
         helpOpen: false,
         menu: null,
+        sheet: null,
+        selecting: false,
         moving: [],
         moveError: null,
         busy: false,
@@ -65,6 +68,8 @@ function initialState(settings, hydrating) {
     };
 }
 
+const NONE_EXPANDED = new Set();
+
 function createDerived(store) {
     const allFolders = memo(allFoldersOf);
     const rows = memo((contents, searchResults, query, sortBy, sortDirection, mode, expanded, children) => {
@@ -77,9 +82,9 @@ function createDerived(store) {
     const selectedItems = memo((list, selected) => list.filter((item) => selected.has(itemKey(item))));
 
     function currentRows() {
-        const { contents, searchResults, query, view, expanded, children } = store.get();
+        const { contents, searchResults, query, view, expanded, children, windowWidth } = store.get();
 
-        return rows(contents, searchResults, query, view.sortBy, view.sortDirection, view.mode, expanded, children);
+        return rows(contents, searchResults, query, view.sortBy, view.sortDirection, view.mode, isCompact(windowWidth) ? NONE_EXPANDED : expanded, children);
     }
 
     function currentSelectedItems() {
@@ -169,7 +174,7 @@ export function createFileManager({ read, emit, http, ask, elements = {}, afterR
 
     const marquee = createMarquee({
         pane: () => elements.pane?.() ?? null,
-        canStart: () => !store.get().trashVolume && !store.get().renamingKey && !store.get().loading,
+        canStart: () => !store.get().trashVolume && !store.get().renamingKey && !store.get().loading && !ctx.isCompact(),
         currentKeys: () => [...store.get().selected],
         onChange: (keys, anchor) => ctx.select(keys, anchor ?? store.get().anchorKey),
     });
@@ -187,7 +192,7 @@ export function createFileManager({ read, emit, http, ask, elements = {}, afterR
         undo.offer(message, step);
     };
 
-    [createSearch, createNavigation, createSelection, createSelectionKeys, createListing, createPanes, createTransfers, createClipboard, createNaming, createUploads, createDragDrop, createMenus, createShortcuts]
+    [createSearch, createNavigation, createSelection, createSelectionKeys, createListing, createPanes, createTransfers, createClipboard, createNaming, createUploads, createDragDrop, createMenus, createShortcuts, createCompact]
         .forEach((create) => Object.assign(ctx, create(ctx)));
 
     function view() {
@@ -196,6 +201,7 @@ export function createFileManager({ read, emit, http, ask, elements = {}, afterR
         const selectedItems = ctx.selectedItems();
         const selectedRow = selectedItems.length === 1 ? ctx.rowByKey().get(itemKey(selectedItems[0])) : null;
         const searching = isSearching(state.query, state.searchResults);
+        const volumeName = ctx.volumeName(contents.volume);
 
         return {
             ...state,
@@ -203,7 +209,11 @@ export function createFileManager({ read, emit, http, ask, elements = {}, afterR
             listing,
             limits: read().paneWidths,
             currentVolume: contents.volume,
-            currentVolumeName: ctx.volumeName(contents.volume),
+            currentVolumeName: volumeName,
+            compact: isCompact(state.windowWidth),
+            selecting: ctx.isSelecting(),
+            canGoUp: Boolean(state.trashVolume || contents.path.length),
+            trailAbove: trailAbove(volumeName, contents.path, Boolean(state.trashVolume)),
             canWrite: contents.canWrite,
             tabs: tabs.store.get().tabs,
             activeTab: tabs.store.get().active,
@@ -214,8 +224,8 @@ export function createFileManager({ read, emit, http, ask, elements = {}, afterR
             selectedItems,
             selectedSize: totalSize(selectedItems),
             singleFile: ctx.singleFile(),
-            folderName: contents.path.at(-1)?.name ?? ctx.volumeName(contents.volume),
-            location: [ctx.volumeName(contents.volume), ...(selectedRow ? selectedRow.path : contents.path.map((step) => step.name))].join(' › '),
+            folderName: contents.path.at(-1)?.name ?? volumeName,
+            location: [volumeName, ...(selectedRow ? selectedRow.path : contents.path.map((step) => step.name))].join(' › '),
             totalCount: contents.folders.length + contents.files.length,
             undoNotice: undo.store.get().notice,
             marqueeBox: marquee.store.get().box,
@@ -273,6 +283,7 @@ export function createFileManager({ read, emit, http, ask, elements = {}, afterR
     function mount() {
         cache.prefetchSubfolders(store.get().contents);
         ctx.fitToViewport();
+        ctx.watchWidth();
         window.addEventListener('resize', ctx.fitToViewport);
         ctx.startTrail();
         window.addEventListener('keydown', ctx.keydown);
@@ -285,6 +296,8 @@ export function createFileManager({ read, emit, http, ask, elements = {}, afterR
         ctx.stopTypeAhead();
         previews.destroy();
         marquee.destroy();
+        ctx.stopCompact();
+        ctx.stopWatchingWidth();
 
         if (typeof window !== 'undefined') {
             window.removeEventListener('resize', ctx.fitToViewport);
@@ -325,6 +338,7 @@ export function createFileManager({ read, emit, http, ask, elements = {}, afterR
         goForward: ctx.goForward,
         openFolder: ctx.openFolder,
         openItem: ctx.openItem,
+        itemDoubleClick: (item) => (ctx.isCompact() ? undefined : ctx.openItem(item)),
         openTrash: ctx.openTrash,
         toggleExpand: ctx.toggleExpand,
         onTrashRestored: ctx.onTrashRestored,
@@ -370,5 +384,20 @@ export function createFileManager({ read, emit, http, ask, elements = {}, afterR
         createFolderWithItems: ctx.createFolderWithItems,
         startRename: ctx.startRename,
         upload: ctx.upload,
+        pressStart: ctx.pressStart,
+        pressMove: ctx.pressMove,
+        pressEnd: ctx.pressEnd,
+        pressClick: ctx.pressClick,
+        endSelecting: ctx.endSelecting,
+        selectAll: ctx.selectAll,
+        actOnSelection: ctx.actOnSelection,
+        goUp: ctx.goUp,
+        goTo: ctx.goTo,
+        goToTrash: ctx.goToTrash,
+        openOptions: ctx.openOptions,
+        openAdding: ctx.openAdding,
+        openPlaces: ctx.openPlaces,
+        closeSheet: ctx.closeSheet,
+        runSheetEntry: ctx.runSheetEntry,
     };
 }

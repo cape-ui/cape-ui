@@ -34,16 +34,4 @@ test.describe('on a phone', () => {
         expect(await row.locator('button').count()).toBeGreaterThan(0);
         expect(faded).toBe(0);
     });
-
-    test('a small control answers a finger beside it', async ({ page }) => {
-        await page.goto('/filemanager.html');
-
-        const expand = page.locator('.cape-file-manager [data-item-key]').filter({ hasText: 'Contracts' }).getByRole('button', { name: 'Expand' });
-        const box = await expand.boundingBox();
-
-        expect(box.width).toBeLessThan(24);
-        await page.touchscreen.tap(box.x - 5, box.y + box.height / 2);
-
-        await expect(page.locator('.cape-file-manager [data-item-key]').filter({ hasText: 'Contracts' }).getByRole('button', { name: 'Collapse' })).toBeVisible();
-    });
 });

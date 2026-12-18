@@ -259,6 +259,7 @@ these rules without one.
 | ColorPicker | `cape-color-picker` `data-state` `data-disabled` | `cape-color-picker__swatch`, `cape-color-picker__plane`, `cape-color-picker__hue`, `cape-color-picker__alpha`, `cape-color-picker__presets`, `cape-color-picker__preset`, `cape-color-picker__value` |
 | ColumnPicker | `cape-column-picker` | `cape-column-picker__caption`, `cape-column-picker__reset` |
 | Combobox | `cape-combobox` `data-variant` `data-size` `data-state` `data-disabled` | `cape-combobox__trigger`, `cape-combobox__menu` `data-variant`, `cape-combobox__search`, `cape-combobox__list`, `cape-combobox__loading`, `cape-combobox__clear-option`, `cape-combobox__option` `data-state`, `cape-combobox__empty` |
+| CompactList |  | `cape-file-manager__compact-list` |
 | ConfirmHost |  | `cape-confirm__title` `data-variant`, `cape-confirm__message` |
 | ControlSlider | `cape-gallery-slider` `data-dragging` |  |
 | DataTable | `cape-data-table` | `cape-data-table__table` `data-dividers`, `cape-data-table__head` |
@@ -270,7 +271,7 @@ these rules without one.
 | FieldGroup | `cape-field-group` `data-variant` `data-muted` | `cape-field-group__label`, `cape-field-group__frame` |
 | FieldSegment | `cape-field-segment` `data-state` `data-interactive` `data-saving` `data-error` | `cape-field-segment__label`, `cape-field-segment__value`, `cape-field-segment__control` |
 | FileField | `cape-file-field` `data-state` `data-disabled` | `cape-file-field__zone`, `cape-file-field__list`, `cape-file-field__file`, `cape-file-field__remove` |
-| FileManager | `cape-view` `data-embedded`, `cape-file-manager` `data-embedded` | `cape-file-manager__info-toggle`, `cape-file-manager__info` |
+| FileManager | `cape-view` `data-embedded`, `cape-file-manager` `data-embedded` | `cape-file-manager__compact-header`, `cape-file-manager__info-toggle`, `cape-file-manager__info`, `cape-file-manager__selection-bar` |
 | FilterPanel | `cape-filter-panel` |  |
 | FormField | `cape-form-field` `data-variant` `data-invalid` | `cape-form-field__head`, `cape-form-field__label`, `cape-form-field__required`, `cape-form-field__hint`, `cape-form-field__description`, `cape-form-field__control`, `cape-form-field__error` |
 | FormModal | `cape-form-modal` `data-state` | `cape-form-modal__footer` |

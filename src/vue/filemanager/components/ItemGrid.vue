@@ -24,6 +24,8 @@ const props = defineProps({
     renameDraft: { type: String, default: '' },
     /** The smallest width of a tile in pixels; the grid fits as many per row as there is room for. */
     tileSize: { type: Number, required: true },
+    /** Whether tiles can be dragged onto folders, tabs and the trash. */
+    draggable: { type: Boolean, default: true },
 });
 
 const emit = defineEmits(['select', 'open', 'open-tab', 'contextmenu', 'dragstart', 'drop', 'rename-save', 'rename-cancel']);
@@ -44,7 +46,7 @@ const glyphStyle = computed(() => ({ width: `${Math.round(props.tileSize * 0.42)
             </div>
             <div
                 :data-item-key="itemKey(item)"
-                draggable="true"
+                :draggable="draggable ? 'true' : 'false'"
                 class="flex cursor-default flex-col items-center gap-1.5 rounded-cape-menu p-2"
                 :class="item.type === 'folder' && view.hoveredFolder === item.id ? 'bg-cape-primary-50 ring-2 ring-cape-primary-500 dark:bg-cape-primary-500/10' : ''"
                 @click.stop="emit('select', $event, item)"

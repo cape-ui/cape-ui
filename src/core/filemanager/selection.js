@@ -48,6 +48,12 @@ export function createSelection(ctx) {
     }
 
     function itemClick(event, item) {
+        if (ctx.isCompact()) {
+            ctx.itemTap(item);
+
+            return;
+        }
+
         const key = itemKey(item);
         const { selected, anchorKey } = store.get();
 

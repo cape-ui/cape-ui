@@ -2,6 +2,14 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
+## 1.1.0
+
+- The file manager works on a phone. Narrower than 768 pixels, measured on the manager itself, it
+  shows a header with the folder name as a switch to every place, two-line rows with a menu as a
+  sheet, and selecting by holding a row with actions in a bar at the bottom. A tap opens; on a
+  wide screen nothing changes.
+- The built-in icon `cape:outline:ellipsis-vertical`.
+
 ## 1.0.0
 
 - The package is called `@cape-ui/cape-ui`. Up to 0.1.0 it was `@aaix/cape-ui`; change the name in the install, the
