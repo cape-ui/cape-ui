@@ -146,6 +146,26 @@ test.describe('file manager on a phone', () => {
         await expect(manager(page).getByPlaceholder('Search in Shared')).toBeVisible();
     });
 
+    test('the trash shows two-line rows and puts an item back from its sheet', async ({ page }) => {
+        await hold(page, 'readme.txt');
+        await manager(page).getByRole('button', { name: 'Trash' }).tap();
+        await expect(row(page, 'readme.txt')).toHaveCount(0);
+
+        await manager(page).getByRole('button', { name: 'Shared' }).tap();
+        await sheet(page).getByRole('button', { name: 'Trash' }).tap();
+
+        const entry = manager(page).locator('.cape-file-manager__compact-trash li').filter({ hasText: 'readme.txt' });
+
+        await expect(entry).toBeVisible();
+        await expect(manager(page).getByRole('columnheader')).toHaveCount(0);
+
+        await entry.tap();
+        await sheet(page).getByRole('menuitem', { name: 'Put back' }).tap();
+
+        await expect(entry).toHaveCount(0);
+        expect(await requests(page)).toContainEqual({ method: 'POST', url: '/fm/trash/restore', body: { folders: [], files: [11] } });
+    });
+
     test('a small control in the places answers a finger beside it', async ({ page }) => {
         await manager(page).getByRole('button', { name: 'Shared' }).tap();
 

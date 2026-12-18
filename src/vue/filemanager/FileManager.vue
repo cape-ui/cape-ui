@@ -306,6 +306,7 @@ const selectionActions = computed(() => [
                         v-if="view.trashVolume"
                         :volume="view.trashVolume"
                         :endpoints="endpoints"
+                        :compact="view.compact"
                         @restored="controller.onTrashRestored"
                         @count="controller.onTrashCount"
                     />

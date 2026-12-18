@@ -1,5 +1,5 @@
 <script setup>
-import { computed, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useTranslator } from '../../context/translator.js';
 import { useHttpClient } from '../../context/http.js';
 import Button from '../../actions/Button.vue';
@@ -7,19 +7,23 @@ import Icon from '../../icons/Icon.vue';
 import IconButton from '../../actions/IconButton.vue';
 import PersonChip from '../../display/PersonChip.vue';
 import Skeleton from '../../display/Skeleton.vue';
+import Sheet from '../../overlays/Sheet.vue';
 import { useConfirm } from '../../overlays/confirm.js';
 import { useToast } from '../../overlays/toasts.js';
-import { formatDayAndTime, formatFileSize } from '../../../core/format/localised.js';
+import { formatDate, formatDayAndTime, formatFileSize } from '../../../core/format/localised.js';
 import { fileIcon, itemKey } from '../../../core/filemanager/items.js';
 import { createTrash } from '../../../core/filemanager/trash.js';
 import { useController } from '../../composables/useController.js';
 import ContextMenu from './ContextMenu.vue';
+import SheetMenu from './SheetMenu.vue';
 
 const props = defineProps({
     /** The key of the volume whose trash is shown. */
     volume: { type: String, required: true },
     /** The addresses of the server; the trash uses `trash`, `trashRestore`, `trashPurge` and `trashEmpty`. */
     endpoints: { type: Object, required: true },
+    /** Shows two-line rows whose actions open as a sheet, for a finger. */
+    compact: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(['restored', 'count']);
@@ -68,6 +72,18 @@ const menuEntries = computed(() => (menu.value?.entries ?? []).map((entry) => (e
 
 watch(() => controller.observed(), () => controller.sync(), { immediate: true });
 
+// A sheet keeps what it showed while it slides away.
+const shownSheet = ref(null);
+watch(() => view.value.sheet, (sheet) => {
+    if (sheet) {
+        shownSheet.value = sheet;
+    }
+});
+
+const sheetEntries = computed(() => (shownSheet.value?.entries ?? []).map((entry) => (entry.divider ? entry : { ...entry, ...MENU_LINES[entry.name](entry) })));
+const rowFacts = (entry) => [entry.originalPath.join(' › '), formatDate(entry.deletedAt)].filter(Boolean).join(' · ');
+const sheetFacts = (entry) => [entry.originalPath.join(' › '), formatDate(entry.deletedAt), entry.size === null ? '' : formatFileSize(entry.size)].filter(Boolean).join(' · ');
+
 const cellVariant = (entry) => (view.value.selected.has(itemKey(entry)) ? 'text-white' : 'text-cape-neutral-500 dark:text-cape-neutral-400');
 </script>
 
@@ -93,6 +109,25 @@ const cellVariant = (entry) => (view.value.selected.has(itemKey(entry)) ? 'text-
             <Icon name="cape:outline:trash" class="h-10 w-10 text-cape-neutral-300 dark:text-cape-neutral-600" />
             <p class="font-medium text-cape-neutral-900 dark:text-white">{{ t('The trash is empty') }}</p>
         </div>
+
+        <ul v-else-if="compact" class="cape-file-manager__compact-trash select-none py-1 [-webkit-touch-callout:none]">
+            <li
+                v-for="entry in view.entries"
+                :key="itemKey(entry)"
+                class="flex min-h-14 cursor-default items-center gap-3 py-1.5 pl-4 pr-2 active:bg-cape-neutral-100 dark:active:bg-white/5"
+                @click.stop="controller.openSheet(entry)"
+                @contextmenu.prevent.stop
+            >
+                <Icon :name="fileIcon(entry)" class="h-6 w-6 shrink-0" :class="entry.type === 'folder' ? 'text-cape-primary-500' : 'text-cape-neutral-400'" />
+                <span class="min-w-0 flex-1">
+                    <span class="block break-words text-[15px] text-cape-neutral-900 dark:text-white">{{ entry.name }}</span>
+                    <span class="block text-xs tabular-nums text-cape-neutral-500 dark:text-cape-neutral-400">{{ rowFacts(entry) }}</span>
+                </span>
+                <IconButton :label="t('Actions')" size="lg" @click.stop="controller.openSheet(entry)">
+                    <Icon name="cape:outline:ellipsis-horizontal" />
+                </IconButton>
+            </li>
+        </ul>
 
         <table v-else class="files-list w-full select-none text-sm">
             <thead class="sticky top-0 z-10 bg-white dark:bg-cape-neutral-900">
@@ -145,5 +180,17 @@ const cellVariant = (entry) => (view.value.selected.has(itemKey(entry)) ? 'text-
         </table>
 
         <ContextMenu :position="menu?.position ?? null" :entries="menuEntries" @close="controller.closeMenu" />
+        <Sheet :open="Boolean(view.sheet)" :title="shownSheet?.entry.name ?? ''" body-class="px-0 pt-1" divided @close="controller.closeSheet">
+            <template v-if="shownSheet" #title>
+                <span class="flex items-center gap-3">
+                    <Icon :name="fileIcon(shownSheet.entry)" class="h-7 w-7 shrink-0" :class="shownSheet.entry.type === 'folder' ? 'text-cape-primary-500' : 'text-cape-neutral-400'" />
+                    <span class="min-w-0">
+                        <span class="block break-words text-base font-semibold text-cape-neutral-900 dark:text-white">{{ shownSheet.entry.name }}</span>
+                        <span class="block text-xs tabular-nums text-cape-neutral-500 dark:text-cape-neutral-400">{{ sheetFacts(shownSheet.entry) }}</span>
+                    </span>
+                </span>
+            </template>
+            <SheetMenu :entries="sheetEntries" @run="controller.runSheetEntry" />
+        </Sheet>
     </div>
 </template>
