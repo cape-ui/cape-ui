@@ -31,7 +31,7 @@ const run = (entry) => runEntry(entry, () => emit('close'));
                         </span>
                     </template>
                     <span class="flex-1">{{ entry.label }}</span>
-                    <kbd v-if="entry.shortcut" class="font-sans text-xs text-cape-neutral-500 dark:text-cape-neutral-400">{{ entry.shortcut }}</kbd>
+                    <kbd v-if="entry.shortcut" class="font-sans text-xs pointer-coarse:hidden text-cape-neutral-500 dark:text-cape-neutral-400">{{ entry.shortcut }}</kbd>
                 </MenuItem>
             </template>
         </div>

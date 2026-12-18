@@ -2,6 +2,11 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
+## 1.1.1
+
+- On a touch screen the undo notice, the file manager's menus and the search button no longer show
+  keyboard shortcuts.
+
 ## 1.1.0
 
 - The file manager works on a phone. Narrower than 768 pixels, measured on the manager itself, it
