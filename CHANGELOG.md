@@ -8,6 +8,7 @@ Until 1.0.0 a minor version may change options, events and class names. Such cha
   imports, the stylesheet and the CDN links.
 - The primary colour is Cape's teal where an application sets none, as in the docs. It was blue; to keep
   blue, set `--color-cape-primary-50` to `-950`, see `docs/theming.md`.
+- Stepping a video frame by frame moves one frame on a slow device too; it skipped several.
 - A page from the CDN that also loads Tailwind CSS in the browser keeps the dark colours of the
   components, and knows the `cape-*` classes in its own markup.
 

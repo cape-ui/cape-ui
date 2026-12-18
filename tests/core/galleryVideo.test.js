@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { bufferedEnd, clampSeek, clampVolume, createVideo, frameTime, resumesAt, shortestFrame } from '../../src/core/gallery/video.js';
+import { averageFrame, bufferedEnd, clampSeek, clampVolume, createVideo, frameTime, resumesAt, shortestFrame } from '../../src/core/gallery/video.js';
 
 function tideFilm(overrides = {}) {
     const calls = [];
@@ -60,6 +60,14 @@ test('the frame length is the shortest gap seen', () => {
     assert.equal(shortestFrame(1 / 30, 0, 0.04), 0.04);
     assert.equal(shortestFrame(0.04, 3, 0.08), 0.04);
     assert.equal(shortestFrame(0.04, 3, 0.02), 0.02);
+});
+
+test('the frame length counts the frames a slow screen skipped', () => {
+    const length = averageFrame({ time: 1, frames: 30 }, { time: 1 + 4 / 30, frames: 34 });
+
+    assert.ok(Math.abs(length - 1 / 30) < 1e-9);
+    assert.equal(averageFrame({ time: 1, frames: 30 }, { time: 1.1, frames: 30 }), null);
+    assert.equal(averageFrame({ time: 1, frames: 30 }, { time: 0.5, frames: 40 }), null);
 });
 
 test('a film resumes only when more than its last second is left', () => {
