@@ -10,6 +10,8 @@ Within 1.x a minor version may change options, events and class names. Such chan
 - The lightbox keeps its counter, tools, caption, arrows and thumbnails readable over a white picture,
   zoomed in as well; they were white on white. A neighbouring picture no longer casts its shadow onto
   the one shown.
+- The file manager's preview frames a picture with a thin line, so a white one stands out from the light
+  background.
 
 ## 1.1.1
 
