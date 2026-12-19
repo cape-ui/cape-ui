@@ -242,6 +242,16 @@ test.describe('file manager on a backend of the application\'s own', () => {
         await expect(page.getByRole('dialog')).toContainText('readme.txt');
     });
 
+    test('frames a white picture in the preview, so it stands out from a light background', async ({ page }) => {
+        await row(page, 'Photos').dblclick();
+        await row(page, 'snowfield.svg').click();
+        await page.keyboard.press('Space');
+
+        const picture = page.getByRole('dialog').getByRole('img', { name: 'snowfield.svg' });
+        await expect(picture).toBeVisible();
+        expect(await picture.evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe('none');
+    });
+
     test('shows a file\'s details and takes a comment', async ({ page }) => {
         await row(page, 'readme.txt').click();
 

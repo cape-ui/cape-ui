@@ -1,6 +1,8 @@
 const VOLUME = { key: 'shared', name: 'Shared', canWrite: true };
 const NOW = '2026-12-01T09:00:00+00:00';
 
+const WHITE_PICTURE = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000"><rect width="1600" height="1000" fill="#ffffff"/></svg>')}`;
+
 let nextId = 100;
 
 let folders = [
@@ -14,6 +16,7 @@ let files = [
     { id: 12, folderId: 1, name: 'offer.pdf', mimeType: 'application/pdf', size: 482113, notes: null, comments: [] },
     { id: 13, folderId: 1, name: 'terms.pdf', mimeType: 'application/pdf', size: 90211, notes: null, comments: [] },
     { id: 14, folderId: 3, name: 'signed.pdf', mimeType: 'application/pdf', size: 120000, notes: null, comments: [] },
+    { id: 15, folderId: 2, name: 'snowfield.svg', mimeType: 'image/svg+xml', size: 2048, src: WHITE_PICTURE, notes: null, comments: [] },
 ];
 
 let trash = { folders: [], files: [] };
@@ -36,14 +39,14 @@ const present = {
         extension: file.name.split('.').pop().toUpperCase(),
         mimeType: file.mimeType,
         size: file.size,
-        isImage: false,
+        isImage: file.mimeType.startsWith('image/'),
         isPdf: file.mimeType === 'application/pdf',
         width: null,
         height: null,
         takenAt: null,
         camera: null,
-        thumbnailUrl: null,
-        url: `/files/${file.id}/content`,
+        thumbnailUrl: file.src ?? null,
+        url: file.src ?? `/files/${file.id}/content`,
         downloadUrl: `/files/${file.id}/content?download=1`,
         commentCount: file.comments.length,
         owner: 'Marina Tide',
