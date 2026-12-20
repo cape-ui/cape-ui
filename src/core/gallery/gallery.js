@@ -1,6 +1,7 @@
 import { createReactions } from '../state/reactions.js';
 import { createStore, deferred } from '../state/store.js';
-import { knownSample, ratioOf, sampleImage } from './ambient.js';
+import { knownSize, measureImage, ratioOf } from './ambient.js';
+import { listenForArrows } from './inlineKeys.js';
 import { isEmbed, isImage, isPlayable, isVideo, stillOf } from './media.js';
 import { MIN_DRAG, dominantAxis, speed } from './pointer.js';
 import { markImageReady } from './preload.js';
@@ -14,13 +15,14 @@ import { createWheelSwipe } from './wheelSwipe.js';
  *
  * `read` returns the current settings: `images`, `start`, `aspect`, `fit`, `loop`, `lightbox`
  * and `captions`. `emit` reports `change` with the position of a newly shown picture. `elements` returns the
- * rendered `stage` and `track`. `afterRender` runs a callback once the framework has drawn the
- * state it was called in. The `slider` and the `video` player it drives are its own.
+ * rendered `root`, `stage` and `track`; the arrow keys step the gallery whose `root` holds the focus or the
+ * pointer. `afterRender` runs a callback once the framework has drawn the state it was called in. The
+ * `slider` and the `video` player it drives are its own.
  *
- * @param {{read: () => object, emit: (name: string, index: number) => void, elements?: {stage?: () => HTMLElement|null, track?: () => HTMLElement|null}, afterRender?: (callback: () => void) => void}} host
+ * @param {{read: () => object, emit: (name: string, index: number) => void, elements?: {root?: () => HTMLElement|null, stage?: () => HTMLElement|null, track?: () => HTMLElement|null}, afterRender?: (callback: () => void) => void}} host
  */
 export function createGallery({ read, emit, elements = {}, afterRender = deferred }) {
-    const store = createStore({ width: 0, lightboxIndex: null, sampled: {}, videoPlaying: false, embedPlaying: false });
+    const store = createStore({ width: 0, lightboxIndex: null, measured: {}, videoPlaying: false, embedPlaying: false });
     const reactions = createReactions();
     const video = createVideo();
     const slider = createSlider({
@@ -34,6 +36,8 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     let watchedStage = null;
     let mounted = false;
     let drag = null;
+    let hovered = false;
+    let stopArrows = null;
 
     const stops = [
         store.subscribe(reactions.schedule),
@@ -84,15 +88,15 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
         return isVideo(image) ? 'frame' : 'blank';
     }
 
-    function sampleOf(image) {
-        return store.get().sampled[stillOf(image)] ?? knownSample(image);
+    function sizeOf(image) {
+        return store.get().measured[stillOf(image)] ?? knownSize(image);
     }
 
     function slide(position, image, ratio) {
         const { fit } = read();
-        const sample = image ? sampleOf(image) : null;
+        const size = image ? sizeOf(image) : null;
 
-        return { position, image, shows: shown(position, image), fit: stageFit(fit, sample, ratio), ambient: stageAmbient(fit, image, sample, ratio) };
+        return { position, image, shows: shown(position, image), fit: stageFit(fit, size, ratio), ambient: stageAmbient(fit, image, size, ratio) };
     }
 
     function view() {
@@ -131,19 +135,21 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
         };
     }
 
-    async function stillLoaded(image, event) {
+    function stillLoaded(image, event) {
         if (isImage(image)) {
             markImageReady(image.src);
         }
 
-        if (read().fit !== 'ambient' || knownSample(image)) {
+        if (read().fit !== 'ambient' || knownSize(image)) {
             return;
         }
 
         const src = stillOf(image);
-        const sample = await sampleImage(src, event.target);
+        const size = measureImage(src, event.target);
 
-        store.set({ sampled: { ...store.get().sampled, [src]: sample } });
+        if (size) {
+            store.set({ measured: { ...store.get().measured, [src]: size } });
+        }
     }
 
     function watchStage() {
@@ -167,6 +173,19 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     function mount() {
         mounted = true;
         watchStage();
+        stopArrows = listenForArrows({
+            contains: (node) => Boolean(node && elements.root?.()?.contains(node)),
+            hovered: () => hovered,
+            step: (direction) => slider.step(direction),
+        });
+    }
+
+    function pointerEnter(event) {
+        hovered = event.pointerType !== 'touch';
+    }
+
+    function pointerLeave() {
+        hovered = false;
     }
 
     function catchTrack() {
@@ -268,6 +287,7 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
 
     function destroy() {
         mounted = false;
+        stopArrows?.();
         resizeObserver?.disconnect();
         reactions.stop();
         stops.forEach((stop) => stop());
@@ -289,6 +309,8 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
         pointerDown,
         pointerMove,
         pointerUp,
+        pointerEnter,
+        pointerLeave,
         wheel,
         originOf,
         openLightbox,

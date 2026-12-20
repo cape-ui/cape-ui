@@ -23,12 +23,12 @@ The parts: the stage, the arrows, the counter, the caption and the `Thumbnails` 
 
 ```example gallery/Fits
 How a picture fills the stage
-`fit` decides what happens to a picture that is not the shape of the stage. `contain` shows it whole with plain bars beside it. `ambient`, the default, is `contain` with the bars in the picture's own edge colours. `cover` crops it to fill.
+`fit` decides what happens to a picture that is not the shape of the stage. `contain` shows it whole with plain bars beside it. `ambient`, the default, is `contain` with the bars filled from the picture's own edge. `cover` crops it to fill.
 ```
 
 ```example gallery/Ambient
 Pictures of different shapes
-A gallery shows every picture whole. A portrait or a panorama keeps its frame, and the bars beside it take the picture's own edge colours.
+A gallery shows every picture whole. A portrait or a panorama keeps its frame, and the bars beside it continue the picture's own edge, softly blurred.
 ```
 
 ```example gallery/FromList
@@ -100,25 +100,29 @@ Every image is a plain object; only `src` is required.
 | `downloads` | Sizes to choose from, see [Download](#download). |
 | `type` | `'video'` for a video, `'embed'` for a player of another site. When unset, a `.mp4`, `.m4v`, `.mov`, `.webm` or `.ogv` file counts as a video. |
 | `poster` | Still image of a video or a player, shown before it plays; see [Videos](#videos) and [Embedded players](#embedded-players). |
-| `ambient` | Stored edge colours for `fit="ambient"`, see [Ambient bars](#ambient-bars). |
+| `ambient` | The picture's stored size for `fit="ambient"`, see [Ambient bars](#ambient-bars). |
 
 Map whatever your data source sends into this shape.
 
-The stage swipes on touch and by pointer drag.
+The stage swipes on touch and by pointer drag. While the pointer rests on a gallery, or the focus is
+inside it, <kbd>←</kbd> <kbd>→</kbd> step it. The gallery holding the focus goes first; the one under
+the pointer only steps while nothing else on the page has the focus. A field, a modifier key or an
+open lightbox keeps the keys.
 
 ### Ambient bars
 
 
-`fit="ambient"`, the default, is `contain` with coloured bars: a picture that does not fit the
-stage keeps its whole frame, and the bars beside it take the picture's own edge colours. A portrait gets bars left and right, a panorama
-above and below. A picture within 5% of the stage ratio is cropped to fill instead.
+`fit="ambient"`, the default, is `contain` with bars that continue the picture: a picture that does
+not fit the stage keeps its whole frame, and each bar shows the picture's outermost edge, stretched
+across it and softly blurred. A portrait gets bars left and right, a panorama above and below. A
+picture within 5% of the stage ratio is cropped to fill instead.
 
-The gallery reads the colours from the loaded picture. A picture from another origin is read
-again with CORS; without CORS headers its bars stay neutral. To skip the reading, pass what
-was stored:
+The bars draw the picture itself and read none of its pixels, so a picture from any server gets them,
+with or without CORS headers. Which bars a picture needs is known once it has loaded. To know it
+before, pass the stored size:
 
 ```js
-{ src: '…', ambient: { left: '#6b8b00', right: '#698279', top: '#874d01', bottom: '#8a4b7c', width: 900, height: 1600 } }
+{ src: '…', ambient: { width: 900, height: 1600 } }
 ```
 
 ### `Lightbox`

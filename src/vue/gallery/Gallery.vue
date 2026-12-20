@@ -20,7 +20,7 @@ const props = defineProps({
     aspect: { type: String, default: '3 / 2' },
     /**
      * What happens to a picture that is not the shape of the stage. `contain` shows it whole
-     * with plain bars; `ambient` is `contain` with the bars in the picture's own edge colours;
+     * with plain bars; `ambient` is `contain` with the bars filled from the picture's own edge;
      * `cover` crops it to fill and has no bars.
      */
     fit: { type: String, default: 'ambient' },
@@ -46,20 +46,28 @@ const emit = defineEmits([
 ]);
 
 const text = computed(() => ({ ...GALLERY_LABELS, ...props.labels }));
+const root = ref(null);
 const stage = ref(null);
 const track = ref(null);
 
 const { controller, view } = useController(createGallery, {
     read: () => props,
     emit,
-    elements: { stage: () => stage.value, track: () => track.value },
+    elements: { root: () => root.value, stage: () => stage.value, track: () => track.value },
 });
 
 const video = useVideo(controller.video);
 </script>
 
 <template>
-    <div v-if="images.length" class="cape-gallery space-y-2" :data-cape-lightbox="lightbox ? '' : undefined">
+    <div
+        v-if="images.length"
+        ref="root"
+        class="cape-gallery space-y-2"
+        :data-cape-lightbox="lightbox ? '' : undefined"
+        @pointerenter="controller.pointerEnter"
+        @pointerleave="controller.pointerLeave"
+    >
         <div
             ref="stage"
             class="group relative overflow-hidden rounded-cape-card bg-cape-neutral-100 ring-1 ring-cape-neutral-200 dark:bg-white/5 dark:ring-white/10"
@@ -230,28 +238,67 @@ const video = useVideo(controller.video);
         background-color: rgb(0 0 0 / 0.45);
     }
 
+    /*
+     * Each bar shows the outermost 4% of the picture, stretched across the bar and blurred, so it
+     * continues the picture's own edge without reading a pixel. The bars reach past the slide by
+     * the blur's width, where the slide cuts them off, so the blur never fades into the stage.
+     */
     .cape-gallery-ambient {
-        background-image: linear-gradient(
-            var(--cape-gallery-ambient-angle, 90deg),
-            color-mix(in oklab, var(--cape-gallery-ambient-from), white 68%) 0%,
-            color-mix(in oklab, var(--cape-gallery-ambient-from), white 42%) 26%,
-            color-mix(in oklab, var(--cape-gallery-ambient-to), white 42%) 74%,
-            color-mix(in oklab, var(--cape-gallery-ambient-to), white 68%) 100%
-        );
+        --cape-gallery-ambient-reach: 96px;
+        isolation: isolate;
+        overflow: hidden;
     }
 
-    .cape-gallery-ambient[data-ambient='y'] {
-        --cape-gallery-ambient-angle: 180deg;
+    .cape-gallery-ambient::before,
+    .cape-gallery-ambient::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        background-image: var(--cape-gallery-ambient-image);
+        background-repeat: no-repeat;
+        filter: blur(44px) saturate(1.2);
+        opacity: 0.62;
     }
 
-    .dark .cape-gallery-ambient {
-        background-image: linear-gradient(
-            var(--cape-gallery-ambient-angle, 90deg),
-            color-mix(in oklab, var(--cape-gallery-ambient-from), black 70%) 0%,
-            color-mix(in oklab, var(--cape-gallery-ambient-from), black 48%) 26%,
-            color-mix(in oklab, var(--cape-gallery-ambient-to), black 48%) 74%,
-            color-mix(in oklab, var(--cape-gallery-ambient-to), black 70%) 100%
-        );
+    .dark .cape-gallery-ambient::before,
+    .dark .cape-gallery-ambient::after {
+        opacity: 0.55;
+    }
+
+    .cape-gallery-ambient[data-ambient='x']::before,
+    .cape-gallery-ambient[data-ambient='x']::after {
+        top: calc(var(--cape-gallery-ambient-reach) * -1);
+        bottom: calc(var(--cape-gallery-ambient-reach) * -1);
+        width: calc(var(--cape-gallery-ambient-bar) + var(--cape-gallery-ambient-reach) * 2);
+        background-size: 2500% 100%;
+    }
+
+    .cape-gallery-ambient[data-ambient='x']::before {
+        left: calc(var(--cape-gallery-ambient-reach) * -1);
+        background-position: left center;
+    }
+
+    .cape-gallery-ambient[data-ambient='x']::after {
+        right: calc(var(--cape-gallery-ambient-reach) * -1);
+        background-position: right center;
+    }
+
+    .cape-gallery-ambient[data-ambient='y']::before,
+    .cape-gallery-ambient[data-ambient='y']::after {
+        left: calc(var(--cape-gallery-ambient-reach) * -1);
+        right: calc(var(--cape-gallery-ambient-reach) * -1);
+        height: calc(var(--cape-gallery-ambient-bar) + var(--cape-gallery-ambient-reach) * 2);
+        background-size: 100% 2500%;
+    }
+
+    .cape-gallery-ambient[data-ambient='y']::before {
+        top: calc(var(--cape-gallery-ambient-reach) * -1);
+        background-position: center top;
+    }
+
+    .cape-gallery-ambient[data-ambient='y']::after {
+        bottom: calc(var(--cape-gallery-ambient-reach) * -1);
+        background-position: center bottom;
     }
 
     .cape-gallery-play-badge {

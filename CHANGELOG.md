@@ -2,6 +2,13 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
+## 1.1.4
+
+- The bars of `fit="ambient"` continue the picture's own edge, stretched and blurred, instead of two
+  colours read from it. A picture from a server without CORS headers gets them too; its bars were grey.
+  The stored `ambient` of an entry needs only `width` and `height` now; colours in it are ignored.
+- While the pointer rests on a gallery, or the focus is inside it, <kbd>←</kbd> <kbd>→</kbd> step it.
+
 ## 1.1.3
 
 - The gallery and the lightbox show a player of another site, such as YouTube or Vimeo: an entry

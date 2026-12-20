@@ -4,6 +4,7 @@ import { createGallery } from '../../src/core/gallery/gallery.js';
 import { dominantAxis, distance, midpoint, speed } from '../../src/core/gallery/pointer.js';
 import { SLIDE_DURATION } from '../../src/core/gallery/slider.js';
 import { stageAmbient, stageFit } from '../../src/core/gallery/stageFit.js';
+import { barShare, cssUrl, knownSize } from '../../src/core/gallery/ambient.js';
 
 const PORTRAIT = { left: '#336699', right: '#993366', top: '#222222', bottom: '#dddddd', width: 400, height: 900 };
 const NEAR_STAGE = { ...PORTRAIT, width: 1500, height: 1010 };
@@ -42,6 +43,30 @@ test('a picture is cropped only when asked to or when it nearly has the shape of
     assert.equal(stageFit('ambient', NEAR_STAGE, 1.5), 'cover');
     assert.equal(stageFit('ambient', PORTRAIT, 1.5), 'contain');
     assert.equal(stageFit('contain', NEAR_STAGE, 1.5), 'contain');
+});
+
+test('an ambient bar is the share of the stage the picture leaves free on each side', () => {
+    assert.equal(barShare({ width: 1000, height: 1500 }, 1.5).toFixed(4), '0.2778');
+    assert.equal(barShare({ width: 1800, height: 600 }, 1.5).toFixed(4), '0.2500');
+    assert.equal(barShare({ width: 1500, height: 1000 }, 1.5), 0);
+});
+
+test('the bars draw the picture itself, its address written safely into the style', () => {
+    const style = stageAmbient('ambient', HARBOUR[1], PORTRAIT, 1.5).style;
+
+    assert.equal(style['--cape-gallery-ambient-bar'], '35.185%');
+    assert.equal(style['--cape-gallery-ambient-image'], 'url("harbour/lighthouse.jpg")');
+    assert.equal(cssUrl('quay "north" \\ end.jpg'), 'url("quay \\"north\\" \\\\ end.jpg")');
+});
+
+test('a loaded picture is measured for its bars and the measure is kept', () => {
+    const { gallery } = mount({ images: [{ src: 'harbour/mast.jpg', type: 'image' }, ...HARBOUR] });
+
+    assert.equal(gallery.view().slides[1].ambient, null);
+
+    gallery.stillLoaded(gallery.view().slides[1].image, { target: { naturalWidth: 600, naturalHeight: 1200 } });
+    assert.equal(gallery.view().slides[1].ambient.axis, 'x');
+    assert.equal(knownSize({ src: 'harbour/mast.jpg' }).width, 600);
 });
 
 test('ambient bars stand beside a picture that leaves room, never beside a video', () => {
