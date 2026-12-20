@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
+    await page.route('https://interactive-examples.mdn.mozilla.net/**', (route) => route.fulfill({ path: 'public/videos/flower.webm', contentType: 'video/webm' }));
     await page.route('https://picsum.photos/**', (route) => {
         const [, , id, width, height] = new URL(route.request().url()).pathname.split('/');
 
@@ -271,7 +272,7 @@ test.describe('lightbox', () => {
     });
 
     test('reserves no gutter when the page has no scrollbar', async ({ page }) => {
-        await page.setViewportSize({ width: 1280, height: 2600 });
+        await page.setViewportSize({ width: 1280, height: 3400 });
         await openLightbox(page);
 
         expect(await page.evaluate(() => document.documentElement.style.scrollbarGutter)).toBe('');
@@ -445,6 +446,22 @@ test.describe('video', () => {
         await expect(lightbox(page)).toBeVisible();
     }
 
+    test('fills the bars beside a video from its poster, before and while it plays on the stage', async ({ page }) => {
+        await media(page).getByRole('button', { name: 'Video 2' }).click();
+        await media(page).locator('[style*="transition: none"]').first().waitFor();
+        const still = media(page).locator('[style*="translate3d(0%"]');
+
+        await expect(still).toHaveAttribute('data-ambient', 'y');
+        await expect(still).toHaveAttribute('style', /--cape-gallery-ambient-image: url\("\.\/videos\/flower\.jpg"\)/);
+
+        await inline(page).scrollIntoViewIfNeeded();
+        const playing = inline(page).locator('[style*="translate3d(0%"]');
+
+        await expect(playing).toHaveAttribute('data-ambient', 'y');
+        await expect(playing).toHaveAttribute('style', /--cape-gallery-ambient-bar: 7\.813%/);
+        await expect(inline(page).getByLabel('Bee on a flower')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    });
+
     test('names a video in the thumbnail strip', async ({ page }) => {
         const thumbnails = media(page).locator('.cape-gallery-thumbnails button');
 
@@ -550,13 +567,54 @@ test.describe('embedded player', () => {
         await expect(lightbox(page).getByRole('button', { name: 'Zoom in' })).toHaveCount(0);
         await expect(lightbox(page).getByRole('button', { name: 'Download' })).toHaveCount(0);
 
-        const box = await lightbox(page).locator('.cape-gallery-embed-frame').first().boundingBox();
+        const box = await lightbox(page).locator('.cape-gallery-embed-frame').filter({ has: page.locator('iframe') }).boundingBox();
         expect(box.width / box.height).toBeCloseTo(16 / 9, 1);
         expect(box.width).toBeGreaterThan(900);
 
         await lightbox(page).getByRole('button', { name: 'Next image' }).click();
-        await expect(lightbox(page)).toContainText('2 / 3');
+        await expect(lightbox(page)).toContainText('2 / 4');
         await expect(player).toHaveCount(0);
+    });
+
+    test('stands on the stage in a frame of its own shape, the stage keeping its size and filling the sides from the poster', async ({ page }) => {
+        await inline(page).scrollIntoViewIfNeeded();
+        await inline(page).locator('[style*="transition: none"]').first().waitFor();
+        const stage = inline(page).locator('.group');
+        const before = await stage.boundingBox();
+        const frameOf = () => stage.locator('.cape-gallery-embed-frame:visible');
+
+        const wide = await frameOf().boundingBox();
+        expect(wide.width).toBeCloseTo(before.width, 0);
+        expect(wide.width / wide.height).toBeCloseTo(16 / 9, 1);
+
+        await inline(page).locator('.cape-gallery-thumbnails button').nth(3).click();
+        await expect(inline(page).locator('span.tabular-nums')).toHaveText('4 / 4');
+        await inline(page).locator('[style*="transition: none"]').first().waitFor();
+
+        const upright = await frameOf().boundingBox();
+        expect(upright.height).toBeCloseTo(before.height, 0);
+        expect(upright.width / upright.height).toBeCloseTo(9 / 16, 1);
+        await expect(stage.locator('[data-ambient="x"]')).toHaveCount(1);
+
+        await stage.click({ position: { x: 20, y: 30 } });
+        const player = stage.locator('iframe');
+        await expect(player).toHaveAttribute('src', './player.html?autoplay=1');
+        const playing = await player.boundingBox();
+        expect(playing.width).toBeCloseTo(upright.width, 0);
+        expect(await stage.boundingBox()).toEqual(before);
+    });
+
+    test('takes its own shape in the lightbox', async ({ page }) => {
+        await embeds(page).scrollIntoViewIfNeeded();
+        await embeds(page).locator('.cape-gallery-thumbnails button').nth(3).click();
+        await expect(embeds(page).locator('span.tabular-nums')).toHaveText('4 / 4');
+        await embeds(page).locator('[style*="transition: none"]').first().waitFor();
+        await embeds(page).click({ position: { x: 120, y: 80 } });
+        await expect(lightbox(page).locator('iframe')).toHaveCount(1);
+
+        const box = await lightbox(page).locator('.cape-gallery-embed-frame').filter({ has: page.locator('iframe') }).boundingBox();
+        expect(box.width / box.height).toBeCloseTo(9 / 16, 1);
+        expect(box.height).toBeGreaterThan(600);
     });
 
     test('closes with Escape and unloads the player', async ({ page }) => {
@@ -584,7 +642,7 @@ test.describe('embedded player', () => {
         await inline(page).hover();
         await inline(page).getByRole('button', { name: 'Next image' }).click();
         await expect(inline(page).locator('iframe')).toHaveCount(0);
-        await expect(inline(page).locator('span.tabular-nums')).toHaveText('2 / 3');
+        await expect(inline(page).locator('span.tabular-nums')).toHaveText('2 / 4');
     });
 });
 
@@ -685,5 +743,42 @@ test.describe('ambient bars', () => {
 
         await expect(current(page).locator('img')).toHaveClass(/object-cover/);
         await expect(current(page)).not.toHaveClass(/cape-gallery-ambient/);
+    });
+
+    test('fills the bars beside a video without a poster from its first frame', async ({ page }) => {
+        const bare = page.locator('#ambient-video');
+        const slide = bare.locator('[style*="translate3d(0%"]');
+
+        await bare.scrollIntoViewIfNeeded();
+        await expect(slide).toHaveAttribute('data-ambient', 'y');
+        await expect(slide.locator('canvas.cape-gallery-ambient-edge')).toHaveCount(2);
+        await expect(slide.locator('video')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+
+        await expect.poll(() => slide.locator('canvas[data-edge="end"]').evaluate((canvas) => {
+            const pixel = canvas.getContext('2d').getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data;
+
+            return canvas.height === 8 && pixel[3] > 0;
+        })).toBe(true);
+    });
+
+    test('fills them from a video of another server without CORS headers, drawing and never reading it', async ({ page }) => {
+        const errors = [];
+        const foreign = page.locator('#ambient-foreign');
+        const slide = foreign.locator('[style*="translate3d(0%"]');
+
+        page.on('pageerror', (error) => errors.push(error.message));
+        await foreign.scrollIntoViewIfNeeded();
+        await expect(slide).toHaveAttribute('data-ambient', 'y');
+
+        await expect.poll(() => slide.locator('canvas[data-edge="start"]').evaluate((canvas) => {
+            try {
+                canvas.getContext('2d').getImageData(0, 0, 1, 1);
+
+                return 'readable';
+            } catch (error) {
+                return `${error.name} ${canvas.width}x${canvas.height}`;
+            }
+        })).toBe('SecurityError 64x8');
+        expect(errors).toEqual([]);
     });
 });

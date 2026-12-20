@@ -9,7 +9,15 @@ const tour = {
     caption: 'Walk along the cliffs',
 };
 
-const images = [tour, ...pictures(3)];
+const climb = {
+    type: 'embed',
+    src: player('Up the lighthouse stairs'),
+    poster: picture({ hue: 25, width: 720, height: 1280 }),
+    aspect: '9 / 16',
+    caption: 'Up the lighthouse stairs',
+};
+
+const images = [tour, ...pictures(3), climb];
 </script>
 
 <template>

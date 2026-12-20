@@ -277,6 +277,7 @@ test('an embedded player waits for the play button, offers no zoom or download a
 
     assert.equal(lightbox.view().slides[1].kind, 'poster');
     assert.equal(lightbox.view().slides[1].source, 'regatta/finish-film.jpg');
+    assert.equal(lightbox.view().slides[1].frame['--cape-gallery-player-ratio'], String(16 / 9));
     assert.equal(lightbox.view().currentIsPlayable, true);
     assert.equal(lightbox.view().currentIsVideo, false);
     assert.equal(lightbox.view().showPlayButton, true);

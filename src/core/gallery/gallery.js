@@ -1,12 +1,12 @@
 import { createReactions } from '../state/reactions.js';
 import { createStore, deferred } from '../state/store.js';
-import { knownSize, measureImage, ratioOf } from './ambient.js';
+import { knownSize, measureImage, paintEdge, ratioOf, takeFrame } from './ambient.js';
 import { listenForArrows } from './inlineKeys.js';
 import { isEmbed, isImage, isPlayable, isVideo, stillOf } from './media.js';
 import { MIN_DRAG, dominantAxis, speed } from './pointer.js';
 import { markImageReady } from './preload.js';
 import { createSlider, trackStyle } from './slider.js';
-import { stageAmbient, stageFit } from './stageFit.js';
+import { playerSize, stageAmbient, stageFit, stagePlayer } from './stageFit.js';
 import { createVideo } from './video.js';
 import { createWheelSwipe } from './wheelSwipe.js';
 
@@ -38,6 +38,7 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     let drag = null;
     let hovered = false;
     let stopArrows = null;
+    const edges = new Map();
 
     const stops = [
         store.subscribe(reactions.schedule),
@@ -71,14 +72,12 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
             return null;
         }
 
-        if (position === 0 && playsInline()) {
-            if (isVideo(image)) {
-                return 'video';
-            }
+        if (isEmbed(image)) {
+            return position === 0 && playsInline() && store.get().embedPlaying ? 'embed' : 'poster';
+        }
 
-            if (store.get().embedPlaying) {
-                return 'embed';
-            }
+        if (position === 0 && playsInline() && isVideo(image)) {
+            return 'video';
         }
 
         if (stillOf(image)) {
@@ -89,14 +88,21 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     }
 
     function sizeOf(image) {
-        return store.get().measured[stillOf(image)] ?? knownSize(image);
+        return store.get().measured[measureKey(image)] ?? knownSize(image);
     }
 
     function slide(position, image, ratio) {
         const { fit } = read();
-        const size = image ? sizeOf(image) : null;
+        const size = !image ? null : isEmbed(image) ? playerSize(image) : sizeOf(image);
 
-        return { position, image, shows: shown(position, image), fit: stageFit(fit, size, ratio), ambient: stageAmbient(fit, image, size, ratio) };
+        return {
+            position,
+            image,
+            shows: shown(position, image),
+            fit: stageFit(fit, size, ratio),
+            ambient: stageAmbient(fit, image, size, ratio),
+            player: image ? stagePlayer(fit, image, ratio) : null,
+        };
     }
 
     function view() {
@@ -144,10 +150,46 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
             return;
         }
 
-        const src = stillOf(image);
-        const size = measureImage(src, event.target);
+        remember(stillOf(image), measureImage(stillOf(image), event.target));
+    }
 
-        if (size) {
+    function videoLoaded(image, event) {
+        const { videoWidth: width, videoHeight: height } = event.target;
+
+        if (read().fit === 'ambient' && width > 0 && height > 0) {
+            remember(measureKey(image), { width, height });
+        }
+    }
+
+    function frameLoaded(image, event) {
+        if (read().fit !== 'ambient' || stillOf(image) || !takeFrame(image.src, event.target)) {
+            return;
+        }
+
+        for (const [canvas, target] of edges) {
+            if (!canvas.isConnected) {
+                edges.delete(canvas);
+            } else if (target.src === image.src) {
+                paintEdge(canvas, target.src, target.axis, target.side);
+            }
+        }
+    }
+
+    function edge(canvas, image, axis, side) {
+        if (canvas && image) {
+            edges.set(canvas, { src: image.src, axis, side });
+            paintEdge(canvas, image.src, axis, side);
+        }
+    }
+
+    function measureKey(image) {
+        return stillOf(image) ?? image.src;
+    }
+
+    function remember(src, size) {
+        const known = store.get().measured[src];
+
+        if (size && (known?.width !== size.width || known?.height !== size.height)) {
             store.set({ measured: { ...store.get().measured, [src]: size } });
         }
     }
@@ -287,6 +329,7 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
 
     function destroy() {
         mounted = false;
+        edges.clear();
         stopArrows?.();
         resizeObserver?.disconnect();
         reactions.stop();
@@ -306,6 +349,9 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
         step: slider.step,
         goTo: slider.goTo,
         stillLoaded,
+        videoLoaded,
+        frameLoaded,
+        edge,
         pointerDown,
         pointerMove,
         pointerUp,

@@ -30,10 +30,13 @@ const images = photos.map(([id, caption, width, height]) => ({
 const video = { type: 'video', src: './videos/flower.webm', caption: 'Bee on a flower', filename: 'bee-on-a-flower.webm' };
 
 const media = [images[0], { ...video, poster: './videos/flower.jpg' }, images[3]];
-const inlineMedia = [video, images[6]];
+const inlineMedia = [{ ...video, poster: './videos/flower.jpg' }, images[6]];
+const bareMedia = [video, images[5]];
+const foreignMedia = [{ ...video, src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm' }, images[5]];
 
 const tour = { type: 'embed', src: './player.html?autoplay=1', poster: 'https://picsum.photos/id/1011/1280/720', caption: 'Harbour tour' };
-const embeds = [tour, images[1], images[4]];
+const short = { type: 'embed', src: './player.html?autoplay=1', poster: 'https://picsum.photos/id/1025/720/1280', aspect: '9 / 16', caption: 'Pug, upright' };
+const embeds = [tour, images[1], images[4], short];
 
 const ambientMedia = [
     [1025, 'Pug in a blanket', 1000, 1500],
@@ -111,6 +114,11 @@ function openFromList(index) {
             <h2 class="text-base font-semibold">Ambient bars</h2>
             <p class="text-sm text-gray-600 dark:text-gray-400">Portrait and panorama pictures fill the bars with their own edge colours</p>
             <Gallery id="ambient" :images="ambientMedia" fit="ambient" />
+            <p class="text-sm text-gray-600 dark:text-gray-400">A video without a poster fills them from its first frame: from this server, and from another one without CORS headers</p>
+            <div class="grid gap-4 sm:grid-cols-2">
+                <Gallery id="ambient-video" :images="bareMedia" />
+                <Gallery id="ambient-foreign" :images="foreignMedia" />
+            </div>
         </section>
 
         <p class="text-xs text-gray-500 dark:text-gray-400">

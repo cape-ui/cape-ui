@@ -12,7 +12,7 @@ import Thumbnails from './Thumbnails.vue';
 import VideoControls from './VideoControls.vue';
 
 const props = defineProps({
-    /** The pictures and videos. Each item: `{ src, thumb?, preview?, caption?, alt?, filename?, downloads?, type?, poster? }`; only `src` is required. A player of another site is `{ type: 'embed', src, poster }` with the player's address as `src`. */
+    /** The pictures and videos. Each item: `{ src, thumb?, preview?, caption?, alt?, filename?, downloads?, type?, poster? }`; only `src` is required. A player of another site is `{ type: 'embed', src, poster, aspect? }` with the player's address as `src` and its shape as `aspect`, `16 / 9` unless given. */
     images: { type: Array, required: true },
     /** The position of the open picture in `images`, counted from 0; `null` while closed. Set it to open the lightbox. */
     index: { type: Number, default: null },
@@ -168,7 +168,7 @@ defineExpose({ close: controller.close });
                             :key="slide.image.src"
                             class="cape-gallery-embed-frame relative overflow-hidden rounded-lg bg-black shadow-[0_30px_80px_-20px_rgb(0_0_0/0.75)]"
                             :class="slide.position === 0 ? 'cape-gallery-image will-change-transform' : ''"
-                            :style="slide.position === 0 ? view.currentStyle : view.neighbourStyle"
+                            :style="[slide.frame, slide.position === 0 ? view.currentStyle : view.neighbourStyle]"
                         >
                             <iframe
                                 v-if="slide.kind === 'embed'"
@@ -359,10 +359,10 @@ defineExpose({ close: controller.close });
         }
     }
 
-    /* A player has no size of its own: it takes the widest 16:9 box the slide's padding leaves. */
+    /* A player has no size of its own: it takes the widest box of its shape the space around it leaves. */
     .cape-gallery-embed-frame {
-        aspect-ratio: 16 / 9;
-        width: min(100cqw, 100cqh * 16 / 9);
+        aspect-ratio: var(--cape-gallery-player-ratio, 16 / 9);
+        width: min(100cqw, 100cqh * var(--cape-gallery-player-ratio, 16 / 9));
     }
 
     .cape-gallery-progress {
