@@ -1,8 +1,9 @@
 import { createStore } from '../state/store.js';
 import { downloadFile, filenameOf } from './download.js';
+import { isEmbed } from './media.js';
 
 export function downloadEntries(image, downloadable) {
-    if (!downloadable || !image) {
+    if (!downloadable || !image || isEmbed(image)) {
         return [];
     }
 

@@ -1,19 +1,45 @@
 const VIDEO_FILE = /\.(mp4|m4v|mov|webm|ogv)$/i;
 
-export function isVideo(item) {
+export const EMBED_ALLOW = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+
+export function kindOf(item) {
+    if (item?.type === 'video' || item?.type === 'embed') {
+        return item.type;
+    }
+
     if (item?.type) {
-        return item.type === 'video';
+        return 'image';
     }
 
     try {
-        return VIDEO_FILE.test(new URL(item?.src ?? '', window.location.href).pathname);
+        return VIDEO_FILE.test(new URL(item?.src ?? '', window.location.href).pathname) ? 'video' : 'image';
     } catch {
-        return false;
+        return 'image';
     }
 }
 
+export function isVideo(item) {
+    return kindOf(item) === 'video';
+}
+
+export function isEmbed(item) {
+    return kindOf(item) === 'embed';
+}
+
+export function isImage(item) {
+    return kindOf(item) === 'image';
+}
+
+export function isPlayable(item) {
+    return kindOf(item) !== 'image';
+}
+
 export function stillOf(item) {
-    return isVideo(item) ? item.poster ?? null : item?.src ?? null;
+    return isPlayable(item) ? item.poster ?? null : item?.src ?? null;
+}
+
+export function thumbnailOf(item) {
+    return item?.thumb ?? stillOf(item);
 }
 
 export function firstFrame(src) {

@@ -41,9 +41,15 @@ A lightbox and a strip of your own
 `Lightbox` is closed while `index` is `null`; set it to open, and it reports every step, so the strip follows. `Thumbnails` is the strip on its own.
 ```
 
+```example gallery/Embeds
+A player of another site
+An entry with `type: 'embed'` shows its `poster` with a play badge until it is clicked. On the left the player opens in the lightbox, on the right, with `lightbox` set to `false`, it plays on the stage. Stepping away unloads it.
+```
+
 ## Notes
 
 - An entry of the list is `{ src, thumb?, caption?, alt?, filename?, downloads?, type?, poster? }`; map whatever the data source sends into that shape.
+- A player of another site, such as YouTube or Vimeo, is `{ type: 'embed', src, poster }`, with the address of the player as `src`; see [Embedded players](#embedded-players).
 - The gallery does not read the plugin's translator. Pass translated wording through `labels`; `GALLERY_LABELS` holds the English originals.
 - `openLightbox` mounts a separate application, so pass `labels` with the call as well.
 
@@ -85,15 +91,15 @@ Every image is a plain object; only `src` is required.
 
 | Key | Purpose |
 | --- | --- |
-| `src` | The full-size image, also what the download saves. |
-| `thumb` | A small version for the thumbnail strip; falls back to `src`. |
+| `src` | The full-size image, also what the download saves. For an embedded player, its address. |
+| `thumb` | A small version for the thumbnail strip; falls back to `poster`, then to `src`. |
 | `preview` | An already loaded version the lightbox opens with at once; `src` replaces it once decoded. |
 | `caption` | Shown on the stage and in the lightbox. |
 | `alt` | Alternative text; falls back to the caption. |
 | `filename` | Name of the saved file; falls back to the last part of the URL. |
 | `downloads` | Sizes to choose from, see [Download](#download). |
-| `type` | `'video'` for a video. When unset, a `.mp4`, `.m4v`, `.mov`, `.webm` or `.ogv` file counts as one. |
-| `poster` | Still image of a video, shown before it plays; see [Videos](#videos). |
+| `type` | `'video'` for a video, `'embed'` for a player of another site. When unset, a `.mp4`, `.m4v`, `.mov`, `.webm` or `.ogv` file counts as a video. |
+| `poster` | Still image of a video or a player, shown before it plays; see [Videos](#videos) and [Embedded players](#embedded-players). |
 | `ambient` | Stored edge colours for `fit="ambient"`, see [Ambient bars](#ambient-bars). |
 
 Map whatever your data source sends into this shape.
@@ -254,6 +260,36 @@ seek bar, mute and volume.
 Prefer MP4 (H.264) or WebM: every browser plays them. A video on another domain plays without
 CORS headers, but needs them to be saved in place by the download button.
 
+### Embedded players
+
+A player of another site, such as YouTube or Vimeo, sits in the same list with `type: 'embed'`.
+`src` is the address the site gives for embedding:
+
+```js
+{
+    type: 'embed',
+    src: 'https://www.youtube-nocookie.com/embed/<id>?autoplay=1&rel=0',
+    poster: 'https://…/tour-1280.jpg',
+    caption: 'Walk along the cliffs',
+}
+```
+
+The gallery knows no site. It builds no address and loads nothing from the site until someone
+starts the player: before that, the stage and the thumbnail strip show the `poster` with a play
+badge, as for a video. Without a `poster` they show a dark frame.
+
+- A click on the stage opens the lightbox, where the player starts at once while `autoplay` is on,
+  and behind a play button otherwise. With `lightbox` set to `false` the player starts on the stage.
+- The player is loaded only to be played, so its address should start playback by itself
+  (`autoplay=1` for YouTube and Vimeo).
+- In the lightbox the player stands in a 16:9 frame; the poster fills the same frame, cropped where
+  its shape differs.
+- Stepping away, closing the lightbox or changing the list unloads the player, which stops it.
+- Swipe, the arrows, the counter and the strip keep working around the player. Over the player
+  itself, pointer and keys belong to it.
+- The slideshow does not start a player; its poster stands for the interval like a picture.
+- There is no zoom, no download and no ambient bars for a player.
+
 ### Download
 
 
@@ -321,6 +357,7 @@ them in place. Keys you leave out keep their English fallback.
 | Export | Purpose |
 | --- | --- |
 | `isVideo(item)` | Whether an entry of the list counts as a video. |
+| `isEmbed(item)` | Whether an entry of the list is an embedded player. |
 | `GALLERY_LABELS` | The English labels. |
 
 The gallery's own classes start with `cape-gallery-`.

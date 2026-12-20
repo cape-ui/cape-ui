@@ -1,5 +1,5 @@
 import { createStore, deferred } from '../state/store.js';
-import { isVideo } from './media.js';
+import { isImage } from './media.js';
 import { isImageReady, markImageReady } from './preload.js';
 import { SLIDE_DURATION, SLIDE_EASING } from './slider.js';
 
@@ -68,7 +68,7 @@ export function createPreview({ current, media, busy, afterRender = deferred }) 
         const decoded = store.get().decoded.has(item?.src);
 
         if (standing.item !== item || standing.decoded !== decoded) {
-            standing = { item, decoded, value: !!item?.preview && !isVideo(item) && !isDecoded(item.src) };
+            standing = { item, decoded, value: !!item?.preview && isImage(item) && !isDecoded(item.src) };
         }
 
         return standing.value;

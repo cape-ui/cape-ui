@@ -50,3 +50,22 @@ export function pictures(count = SCENES.length) {
         filename: `${slug(caption)}.svg`,
     }));
 }
+
+/**
+ * A drawn placeholder for the player of another site, as an HTML data URL: a dark page with a title
+ * and a running progress line. The examples embed it instead of a real player, so nothing is
+ * loaded from another host.
+ */
+export function player(title) {
+    const page = [
+        '<!doctype html><html><head><meta charset="utf-8"><style>',
+        'html,body{margin:0;height:100%;background:#0b0f14;color:#e5e7eb;font:500 15px/1.4 system-ui,sans-serif}',
+        'body{display:grid;place-items:center}',
+        '.bar{position:fixed;left:12px;right:12px;bottom:12px;height:4px;border-radius:2px;background:rgb(255 255 255/.15);overflow:hidden}',
+        '.bar::after{content:"";display:block;height:100%;width:0;background:#ef4444;animation:run 30s linear forwards}',
+        '@keyframes run{to{width:100%}}',
+        `</style></head><body><p>${title}</p><div class="bar"></div></body></html>`,
+    ].join('');
+
+    return `data:text/html;charset=utf-8,${encodeURIComponent(page)}`;
+}

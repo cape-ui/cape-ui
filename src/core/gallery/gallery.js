@@ -1,7 +1,7 @@
 import { createReactions } from '../state/reactions.js';
 import { createStore, deferred } from '../state/store.js';
 import { knownSample, ratioOf, sampleImage } from './ambient.js';
-import { isVideo, stillOf } from './media.js';
+import { isEmbed, isImage, isPlayable, isVideo, stillOf } from './media.js';
 import { MIN_DRAG, dominantAxis, speed } from './pointer.js';
 import { markImageReady } from './preload.js';
 import { createSlider, trackStyle } from './slider.js';
@@ -20,7 +20,7 @@ import { createWheelSwipe } from './wheelSwipe.js';
  * @param {{read: () => object, emit: (name: string, index: number) => void, elements?: {stage?: () => HTMLElement|null, track?: () => HTMLElement|null}, afterRender?: (callback: () => void) => void}} host
  */
 export function createGallery({ read, emit, elements = {}, afterRender = deferred }) {
-    const store = createStore({ width: 0, lightboxIndex: null, sampled: {}, videoPlaying: false });
+    const store = createStore({ width: 0, lightboxIndex: null, sampled: {}, videoPlaying: false, embedPlaying: false });
     const reactions = createReactions();
     const video = createVideo();
     const slider = createSlider({
@@ -42,8 +42,11 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     ];
 
     reactions.on(() => slider.store.get().index, (index) => emit('change', index));
-    reactions.on(() => slider.store.get().target, () => video.pause());
-    reactions.onSetting(() => read().images, () => slider.reset(0));
+    reactions.on(() => slider.store.get().target, stopPlayers);
+    reactions.onSetting(() => read().images, () => {
+        stopPlayers();
+        slider.reset(0);
+    });
     reactions.onSetting(() => read().images.length > 0, () => afterRender(watchStage));
 
     function current() {
@@ -51,7 +54,34 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     }
 
     function playsInline() {
-        return isVideo(current()) && !read().lightbox;
+        return isPlayable(current()) && !read().lightbox;
+    }
+
+    function stopPlayers() {
+        video.pause();
+        store.set({ embedPlaying: false });
+    }
+
+    function shown(position, image) {
+        if (!image) {
+            return null;
+        }
+
+        if (position === 0 && playsInline()) {
+            if (isVideo(image)) {
+                return 'video';
+            }
+
+            if (store.get().embedPlaying) {
+                return 'embed';
+            }
+        }
+
+        if (stillOf(image)) {
+            return 'still';
+        }
+
+        return isVideo(image) ? 'frame' : 'blank';
     }
 
     function sampleOf(image) {
@@ -62,7 +92,7 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
         const { fit } = read();
         const sample = image ? sampleOf(image) : null;
 
-        return { position, image, fit: stageFit(fit, sample, ratio), ambient: stageAmbient(fit, image, sample, ratio) };
+        return { position, image, shows: shown(position, image), fit: stageFit(fit, sample, ratio), ambient: stageAmbient(fit, image, sample, ratio) };
     }
 
     function view() {
@@ -72,8 +102,10 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
         const ratio = ratioOf(settings.aspect);
         const prevIndex = slider.prevIndex();
         const nextIndex = slider.nextIndex();
-        const currentIsVideo = isVideo(current());
-        const inline = currentIsVideo && !settings.lightbox;
+        const currentIsPlayable = isPlayable(current());
+        const inline = currentIsPlayable && !settings.lightbox;
+        const inlineVideo = inline && isVideo(current());
+        const playerShown = inlineVideo || (inline && state.embedPlaying);
 
         return {
             index: sliding.index,
@@ -88,10 +120,11 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
                 slide(1, nextIndex === null ? null : settings.images[nextIndex], ratio),
             ],
             caption: settings.captions ? settings.images[sliding.target]?.caption ?? '' : '',
-            currentIsVideo,
-            playsInline: inline,
+            currentIsPlayable,
+            inlineVideo,
+            playerShown,
             videoPlaying: state.videoPlaying,
-            showPlayBadge: currentIsVideo && !sliding.animating && !(inline && state.videoPlaying),
+            showPlayBadge: currentIsPlayable && !sliding.animating && !(inline && (state.videoPlaying || state.embedPlaying)),
             // A stage rarely starts on a whole pixel, so a neighbour standing exactly beside it would bleed a hairline of itself into the edge.
             resting: sliding.offset === 0 && !sliding.animating,
             trackStyle: trackStyle(sliding),
@@ -99,7 +132,7 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     }
 
     async function stillLoaded(image, event) {
-        if (!isVideo(image)) {
+        if (isImage(image)) {
             markImageReady(image.src);
         }
 
@@ -189,6 +222,8 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
 
         if (drag.axis === 'x') {
             slider.release(drag.base + event.clientX - drag.x, drag.velocity);
+        } else if (!drag.axis && playsInline() && isEmbed(current())) {
+            store.set({ embedPlaying: true });
         } else if (!drag.axis && playsInline()) {
             video.toggle();
         } else if (!drag.axis && read().lightbox) {

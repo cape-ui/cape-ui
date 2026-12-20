@@ -4,7 +4,7 @@ import { computed, ref } from 'vue';
 import { useVideo } from './composables/useVideo.js';
 import { createGallery } from '../../core/gallery/gallery.js';
 import { GALLERY_LABELS, format, itemLabel } from '../../core/gallery/labels.js';
-import { firstFrame, stillOf } from '../../core/gallery/media.js';
+import { EMBED_ALLOW, firstFrame, stillOf } from '../../core/gallery/media.js';
 import { useController } from '../composables/useController.js';
 import IconButton from '../actions/IconButton.vue';
 import Lightbox from './Lightbox.vue';
@@ -12,7 +12,7 @@ import Thumbnails from './Thumbnails.vue';
 import VideoControls from './VideoControls.vue';
 
 const props = defineProps({
-    /** The pictures and videos. Each item: `{ src, thumb?, preview?, caption?, alt?, filename?, downloads?, type?, poster?, ambient? }`; only `src` is required. Nothing is shown while the list is empty. */
+    /** The pictures and videos. Each item: `{ src, thumb?, preview?, caption?, alt?, filename?, downloads?, type?, poster?, ambient? }`; only `src` is required. A player of another site is `{ type: 'embed', src, poster }` with the player's address as `src`. Nothing is shown while the list is empty. */
     images: { type: Array, required: true },
     /** The position in `images` shown first, counted from 0. */
     start: { type: Number, default: 0 },
@@ -28,7 +28,7 @@ const props = defineProps({
     loop: { type: Boolean, default: true },
     /** Shows the strip of small pictures below the stage. It only appears with more than one picture. */
     thumbnails: { type: Boolean, default: true },
-    /** A click or tap on the stage opens the full-screen view. With `false` a video plays on the stage itself. */
+    /** A click or tap on the stage opens the full-screen view. With `false` a video or an embedded player plays on the stage itself. */
     lightbox: { type: Boolean, default: true },
     /** Shows the `caption` of the current picture on the stage. */
     captions: { type: Boolean, default: true },
@@ -63,7 +63,7 @@ const video = useVideo(controller.video);
         <div
             ref="stage"
             class="group relative overflow-hidden rounded-cape-card bg-cape-neutral-100 ring-1 ring-cape-neutral-200 dark:bg-white/5 dark:ring-white/10"
-            :class="view.currentIsVideo ? 'cursor-pointer' : lightbox ? 'cursor-zoom-in' : ''"
+            :class="view.currentIsPlayable ? 'cursor-pointer' : lightbox ? 'cursor-zoom-in' : ''"
             :style="{ aspectRatio: aspect }"
             style="touch-action: pan-y"
             @pointerdown="controller.pointerDown"
@@ -82,7 +82,7 @@ const video = useVideo(controller.video);
                     :style="{ transform: `translate3d(${slide.position * 100}%, 0, 0)`, visibility: slide.position !== 0 && view.resting ? 'hidden' : undefined, ...slide.ambient?.style }"
                 >
                     <video
-                        v-if="slide.image && slide.position === 0 && view.playsInline"
+                        v-if="slide.shows === 'video'"
                         :ref="video.bind"
                         :key="slide.image.src"
                         :src="slide.image.src"
@@ -94,8 +94,18 @@ const video = useVideo(controller.video);
                         :class="fit === 'cover' ? 'object-cover' : 'object-contain'"
                         v-on="video.listeners"
                     />
+                    <iframe
+                        v-else-if="slide.shows === 'embed'"
+                        :key="slide.image.src"
+                        :src="slide.image.src"
+                        :title="slide.image.alt ?? slide.image.caption ?? itemLabel(text, slide.image, view.index)"
+                        :allow="EMBED_ALLOW"
+                        allowfullscreen
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        class="cape-gallery-embed size-full border-0 bg-black"
+                    />
                     <img
-                        v-else-if="slide.image && stillOf(slide.image)"
+                        v-else-if="slide.shows === 'still'"
                         :key="slide.image.src"
                         :src="stillOf(slide.image)"
                         :alt="slide.position === 0 ? (slide.image.alt ?? slide.image.caption ?? '') : ''"
@@ -105,7 +115,7 @@ const video = useVideo(controller.video);
                         @load="controller.stillLoaded(slide.image, $event)"
                     />
                     <video
-                        v-else-if="slide.image"
+                        v-else-if="slide.shows === 'frame'"
                         :key="slide.image.src"
                         :src="firstFrame(slide.image.src)"
                         :aria-label="slide.position === 0 ? (slide.image.alt ?? slide.image.caption ?? undefined) : undefined"
@@ -115,6 +125,7 @@ const video = useVideo(controller.video);
                         class="pointer-events-none size-full bg-black"
                         :class="fit === 'cover' ? 'object-cover' : 'object-contain'"
                     />
+                    <div v-else-if="slide.shows === 'blank'" class="size-full bg-black" />
                 </div>
             </div>
 
@@ -141,7 +152,7 @@ const video = useVideo(controller.video);
             </template>
 
             <div
-                v-if="view.playsInline"
+                v-if="view.inlineVideo"
                 class="cape-gallery-inline-controls absolute inset-x-2 bottom-2 rounded-full bg-black/55 p-0.5 text-white backdrop-blur-sm"
                 :data-playing="video.playing ? '' : undefined"
             >
@@ -149,14 +160,14 @@ const video = useVideo(controller.video);
             </div>
 
             <span
-                v-if="view.caption && !view.playsInline"
+                v-if="view.caption && !view.playerShown"
                 class="pointer-events-none absolute bottom-2 left-1/2 max-w-[calc(100%-10rem)] -translate-x-1/2 truncate rounded-full bg-black/55 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-sm"
             >
                 {{ view.caption }}
             </span>
 
             <span
-                v-if="images.length > 1 && !view.playsInline"
+                v-if="images.length > 1 && !view.playerShown"
                 class="pointer-events-none absolute bottom-2 right-2 rounded-full bg-black/55 px-2 py-0.5 text-xs font-medium tabular-nums text-white backdrop-blur-sm"
             >
                 {{ format(text.counter, { current: view.target + 1, total: images.length }) }}

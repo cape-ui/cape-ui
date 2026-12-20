@@ -4,7 +4,7 @@ import { createStore, deferred } from '../state/store.js';
 import { createDownloadMenu, downloadEntries } from './downloadMenu.js';
 import { createIdleChrome } from './idleChrome.js';
 import { keyAction, leftToSlider, trapFocus } from './lightboxKeys.js';
-import { firstFrame, isVideo, stillOf } from './media.js';
+import { firstFrame, isEmbed, isImage, isPlayable, isVideo, stillOf } from './media.js';
 import { UNCLIPPED, layoutRect, originMorph } from './originMorph.js';
 import { MIN_DRAG, speed } from './pointer.js';
 import { createPreview } from './preview.js';
@@ -79,6 +79,7 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
         dismiss: { y: 0, animate: false },
         videoPlaying: false,
         videoWaiting: false,
+        embedPlaying: false,
     });
     const reactions = createReactions();
     const timers = new Set();
@@ -99,7 +100,7 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
         media: () => currentMedia,
         stage: () => elements.stage?.() ?? null,
         maxZoom: () => read().maxZoom,
-        locked: currentIsVideo,
+        locked: currentIsPlayable,
     });
     const slideshow = createSlideshow({
         advance: () => slider.step(1),
@@ -128,12 +129,13 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
     ];
 
     reactions.on(() => slider.store.get().index, () => downloadMenu.close());
-    reactions.on([() => store.get().isOpen, setting(current), setting(() => current()?.src), setting(() => current()?.preview)], ([open, , src, shown]) => preview.shownChanged(open, src, shown));
+    reactions.on([() => store.get().isOpen, setting(current), setting(() => current()?.src), setting(() => (isImage(current()) ? current()?.preview : undefined))], ([open, , src, shown]) => preview.shownChanged(open, src, shown));
     reactions.onSetting([() => read().index, () => read().images], indexChanged);
     reactions.on(() => slider.store.get().index, arrived);
     reactions.on(() => slider.store.get().target, (target) => {
         if (target !== slider.store.get().index) {
             video.pause();
+            store.set({ embedPlaying: false });
         }
     });
     reactions.on(() => store.get().videoPlaying, (isPlaying) => {
@@ -169,6 +171,10 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
         return isVideo(current());
     }
 
+    function currentIsPlayable() {
+        return isPlayable(current());
+    }
+
     function targetIsVideo() {
         return isVideo(read().images[slider.store.get().target]);
     }
@@ -199,13 +205,21 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
         return {
             transform: resting(),
             transition: zoom.store.get().animate || dismiss.animate ? slideTransition(true) : intro.transition,
-            cursor: currentIsVideo() ? (chrome.store.get().hidden ? 'none' : 'pointer') : zoom.zoomed() ? 'grab' : 'zoom-in',
+            cursor: currentIsPlayable() ? (chrome.store.get().hidden ? 'none' : 'pointer') : zoom.zoomed() ? 'grab' : 'zoom-in',
         };
     }
 
     function slideOf(position, image) {
         if (!image) {
             return { position, image: null, kind: null, source: null };
+        }
+
+        if (isEmbed(image)) {
+            // The player waits until the picture has grown into place and leaves before it shrinks back, so it never plays inside a moving frame.
+            const { embedPlaying, isVisible, intro } = store.get();
+            const playing = position === 0 && embedPlaying && isVisible && !intro.transform;
+
+            return { position, image, kind: playing ? 'embed' : 'poster', source: playing ? image.src : stillOf(image) };
         }
 
         if (position === 0) {
@@ -230,6 +244,8 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
 
         const image = current();
         const onVideo = isVideo(image);
+        const onEmbed = isEmbed(image);
+        const ready = state.isVisible && !state.closing && state.dismiss.y === 0 && !state.intro.transform;
         const prevIndex = slider.prevIndex();
         const nextIndex = slider.nextIndex();
         const zoomed = zoom.zoomed();
@@ -248,6 +264,7 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
             nextIndex,
             current: image,
             currentIsVideo: onVideo,
+            currentIsPlayable: onVideo || onEmbed,
             slides: [
                 slideOf(-1, prevIndex === null ? null : settings.images[prevIndex]),
                 slideOf(0, image),
@@ -267,7 +284,7 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
             chromeVisible,
             arrowsVisible: chromeVisible && !zoomed,
             videoPlaying: state.videoPlaying,
-            showPlayButton: onVideo && !state.videoPlaying && state.isVisible && !state.closing && state.dismiss.y === 0 && !state.intro.transform,
+            showPlayButton: ready && (onVideo ? !state.videoPlaying : onEmbed && !state.embedPlaying),
             showSpinner: state.videoWaiting && state.videoPlaying,
             showThumbnails,
             thumbnailSpace: showThumbnails || (settings.thumbnails && settings.reserveThumbnails),
@@ -301,8 +318,9 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
 
         const image = currentMedia;
         const isVideoElement = image?.tagName === 'VIDEO';
+        const loads = isVideoElement || image?.tagName === 'IMG';
 
-        if (image && !(isVideoElement ? image.readyState >= 1 : image.complete)) {
+        if (loads && !(isVideoElement ? image.readyState >= 1 : image.complete)) {
             await new Promise((resolve) => {
                 image.addEventListener(isVideoElement ? 'loadedmetadata' : 'load', resolve, { once: true });
                 image.addEventListener('error', resolve, { once: true });
@@ -351,6 +369,7 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
         slider.reset(index);
         zoom.reset(false);
         setDismiss({ y: 0 });
+        store.set({ embedPlaying: false });
         chrome.store.set({ hidden: false });
         read().immersive && chrome.wake();
         store.set({ isOpen: true });
@@ -366,6 +385,8 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
         if (isVideo(item) && (read().autoplay || slideshow.store.get().playing)) {
             video.queuePlay(item.src);
         }
+
+        store.set({ embedPlaying: isEmbed(item) && read().autoplay && !slideshow.store.get().playing });
     }
 
     function close() {
@@ -384,7 +405,7 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
         video.pause();
         chrome.rest();
         downloadMenu.close();
-        store.set({ closing: true });
+        store.set({ closing: true, embedPlaying: false });
         const end = currentMedia ? fromOrigin(currentMedia) : null;
 
         setIntro({ transition: 'none', transform: resting(), clip: end ? UNCLIPPED : '', opacity: 1 });
@@ -520,7 +541,7 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
         if (pointers.size === 2) {
             const [a, b] = [...pointers.values()];
 
-            gesture = currentIsVideo() ? null : { type: 'pinch', ...zoom.startPinch(a, b) };
+            gesture = currentIsPlayable() ? null : { type: 'pinch', ...zoom.startPinch(a, b) };
             slider.release(0, 0);
 
             return;
@@ -638,7 +659,9 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
         lastTap = { time: isDouble ? 0 : now, x: event.clientX, y: event.clientY };
 
         if (tap.pointerType === 'mouse') {
-            if (tap.onImage && currentIsVideo()) {
+            if (tap.onImage && isEmbed(current())) {
+                play();
+            } else if (tap.onImage && currentIsVideo()) {
                 video.toggle();
             } else if (tap.onImage) {
                 toggleZoom(event.clientX, event.clientY);
@@ -662,7 +685,16 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
         }, DOUBLE_TAP_MS);
     }
 
-    // ----- Video -----
+    // ----- Video and embedded players -----
+
+    function play() {
+        if (isEmbed(current())) {
+            slideshow.stop();
+            store.set({ embedPlaying: true });
+        } else {
+            video.play();
+        }
+    }
 
     function rootPointerMove(event) {
         if (event.pointerType === 'mouse' && hidesWhenIdle()) {
@@ -831,6 +863,6 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
         toggleFullscreen,
         pressDownload: downloadMenu.press,
         download: downloadMenu.pick,
-        playVideo: () => video.play(),
+        playVideo: play,
     };
 }

@@ -271,7 +271,7 @@ test.describe('lightbox', () => {
     });
 
     test('reserves no gutter when the page has no scrollbar', async ({ page }) => {
-        await page.setViewportSize({ width: 1280, height: 2000 });
+        await page.setViewportSize({ width: 1280, height: 2600 });
         await openLightbox(page);
 
         expect(await page.evaluate(() => document.documentElement.style.scrollbarGutter)).toBe('');
@@ -519,6 +519,72 @@ test.describe('video', () => {
 
         await expect(inline(page).getByLabel('Bee on a flower')).toHaveJSProperty('paused', false);
         await expect(lightbox(page)).toHaveCount(0);
+    });
+});
+
+test.describe('embedded player', () => {
+    const embeds = (page) => page.locator('#embeds');
+    const inline = (page) => page.locator('#embeds-inline');
+
+    async function openEmbed(page) {
+        await embeds(page).scrollIntoViewIfNeeded();
+        await embeds(page).locator('[style*="transition: none"]').first().waitFor();
+        await embeds(page).click({ position: { x: 120, y: 80 } });
+        await expect(lightbox(page)).toBeVisible();
+    }
+
+    test('shows the poster with a play badge on the stage and in the strip', async ({ page }) => {
+        await expect(embeds(page).locator('iframe')).toHaveCount(0);
+        await expect(embeds(page).locator('.cape-gallery-play-badge')).toBeVisible();
+        await expect(embeds(page).locator('.cape-gallery-thumbnails button').first()).toHaveAttribute('aria-label', 'Video 1');
+        await expect(embeds(page).locator('.cape-gallery-thumbnails button').first().locator('img')).toHaveAttribute('src', /picsum/);
+    });
+
+    test('plays in the lightbox in a 16:9 frame, without zoom or download, and unloads on stepping away', async ({ page }) => {
+        await openEmbed(page);
+        const player = lightbox(page).locator('iframe.cape-gallery-embed');
+
+        await expect(player).toHaveAttribute('src', './player.html?autoplay=1');
+        await expect(player).toHaveAttribute('title', 'Harbour tour');
+        await expect(player).toHaveAttribute('allow', /autoplay/);
+        await expect(lightbox(page).getByRole('button', { name: 'Zoom in' })).toHaveCount(0);
+        await expect(lightbox(page).getByRole('button', { name: 'Download' })).toHaveCount(0);
+
+        const box = await lightbox(page).locator('.cape-gallery-embed-frame').first().boundingBox();
+        expect(box.width / box.height).toBeCloseTo(16 / 9, 1);
+        expect(box.width).toBeGreaterThan(900);
+
+        await lightbox(page).getByRole('button', { name: 'Next image' }).click();
+        await expect(lightbox(page)).toContainText('2 / 3');
+        await expect(player).toHaveCount(0);
+    });
+
+    test('closes with Escape and unloads the player', async ({ page }) => {
+        await openEmbed(page);
+        await expect(lightbox(page).locator('iframe')).toHaveCount(1);
+
+        await page.keyboard.press('Escape');
+
+        await expect(lightbox(page)).toBeHidden();
+        await expect(page.locator('iframe')).toHaveCount(0);
+    });
+
+    test('plays in place when the lightbox is off and unloads on stepping away', async ({ page }) => {
+        await inline(page).scrollIntoViewIfNeeded();
+        await inline(page).locator('[style*="transition: none"]').first().waitFor();
+        await expect(inline(page)).toContainText('Harbour tour');
+
+        await inline(page).click({ position: { x: 120, y: 80 } });
+
+        await expect(inline(page).locator('iframe')).toHaveAttribute('src', './player.html?autoplay=1');
+        await expect(inline(page).locator('.cape-gallery-play-badge')).toHaveCount(0);
+        await expect(inline(page).locator('span.tabular-nums')).toHaveCount(0);
+        await expect(lightbox(page)).toHaveCount(0);
+
+        await inline(page).hover();
+        await inline(page).getByRole('button', { name: 'Next image' }).click();
+        await expect(inline(page).locator('iframe')).toHaveCount(0);
+        await expect(inline(page).locator('span.tabular-nums')).toHaveText('2 / 3');
     });
 });
 

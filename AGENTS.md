@@ -364,6 +364,10 @@ order of the toolbar and the root element with `useViewWidth()`.
   plain bars (`contain`) or for cropping every picture to the stage (`cover`).
 - A picture is `{ src, thumb?, preview?, caption?, alt? }`. `src` is the full version, `thumb`
   the small one for strips, `preview` a version the page has already loaded.
+- A player of another site (YouTube, Vimeo) is an entry `{ type: 'embed', src, poster, caption? }` in the same
+  list: `src` is the site's embed address, with its own parameter to start playing (`autoplay=1`), `poster` the
+  still shown until someone starts it. Never build an `<iframe>` of your own for it, and never a `type` named
+  after a site.
 - `openLightbox(images, { start, origin, labels })` shows pictures from a list of your own.
   `origin` is `(index) => DOMRect` of the thumbnail, so the picture grows out of it. Pass the
   whole list and `start`, not only the clicked picture, so the viewer can step through them.
