@@ -607,6 +607,43 @@ test.describe('stage edge', () => {
     });
 });
 
+test.describe('arrow keys on the page', () => {
+    const media = (page) => page.locator('#media');
+
+    test('step the gallery under the pointer while nothing has the focus', async ({ page }) => {
+        await gallery(page).locator('.group').hover();
+        await page.keyboard.press('ArrowRight');
+        await expect(counter(page)).toHaveText('2 / 8');
+
+        await page.keyboard.press('ArrowLeft');
+        await expect(counter(page)).toHaveText('1 / 8');
+        await expect(lightbox(page)).toHaveCount(0);
+    });
+
+    test('step the gallery holding the focus, not the one under the pointer', async ({ page }) => {
+        await gallery(page).locator('.cape-gallery-thumbnails button').first().focus();
+        await media(page).hover();
+
+        await page.keyboard.press('ArrowRight');
+
+        await expect(counter(page)).toHaveText('2 / 8');
+        await expect(media(page).locator('span.tabular-nums')).toHaveText('1 / 3');
+    });
+
+    test('leave the gallery alone while a field elsewhere has the focus or a modifier is held', async ({ page }) => {
+        await page.evaluate(() => document.querySelector('main').prepend(Object.assign(document.createElement('input'), { id: 'note' })));
+        await page.locator('#note').focus();
+        await gallery(page).locator('.group').hover();
+
+        await page.keyboard.press('ArrowRight');
+        await page.locator('#note').blur();
+        await page.keyboard.press('Shift+ArrowRight');
+        await page.waitForTimeout(500);
+
+        await expect(counter(page)).toHaveText('1 / 8');
+    });
+});
+
 test.describe('ambient bars', () => {
     const ambient = (page) => page.locator('#ambient');
     const current = (page) => ambient(page).locator('[style*="translate3d(0%"]');
@@ -616,10 +653,21 @@ test.describe('ambient bars', () => {
         await ambient(page).getByRole('button', { name: 'Next image' }).click();
     }
 
-    test('colours the bars beside a portrait from its edges', async ({ page }) => {
+    test('fills the bars beside a portrait from its own edge, without reading the picture', async ({ page }) => {
+        const read = [];
+
+        page.on('request', (request) => request.url().includes('picsum') && request.headers().origin && read.push(request.url()));
+        await page.reload();
+        await ambient(page).scrollIntoViewIfNeeded();
+
         await expect(current(page)).toHaveAttribute('data-ambient', 'x');
-        await expect(current(page)).toHaveAttribute('style', /--cape-gallery-ambient-from: #[0-9a-f]{6}/);
+        await expect(current(page)).toHaveAttribute('style', /--cape-gallery-ambient-image: url\("https:\/\/picsum\.photos\/id\/1025\/1000\/1500"\)/);
+        await expect(current(page)).toHaveAttribute('style', /--cape-gallery-ambient-bar: 27\.778%/);
         await expect(current(page).locator('img')).toHaveClass(/object-contain/);
+
+        const bar = await current(page).evaluate((slide) => getComputedStyle(slide, '::before').backgroundImage);
+        expect(bar).toContain('picsum.photos/id/1025/1000/1500');
+        expect(read).toEqual([]);
     });
 
     test('puts the bars of a panorama above and below', async ({ page }) => {
