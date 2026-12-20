@@ -1,6 +1,6 @@
 {
     "name": "@cape-ui/cape-ui",
-    "version": "1.1.4",
+    "version": "1.1.5",
     "description": "Composable by nature. A UI library with a framework-free core, as components and as HTML elements, styled with Tailwind CSS 4.",
     "keywords": [
         "ui",
