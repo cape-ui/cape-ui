@@ -550,13 +550,54 @@ test.describe('embedded player', () => {
         await expect(lightbox(page).getByRole('button', { name: 'Zoom in' })).toHaveCount(0);
         await expect(lightbox(page).getByRole('button', { name: 'Download' })).toHaveCount(0);
 
-        const box = await lightbox(page).locator('.cape-gallery-embed-frame').first().boundingBox();
+        const box = await lightbox(page).locator('.cape-gallery-embed-frame').filter({ has: page.locator('iframe') }).boundingBox();
         expect(box.width / box.height).toBeCloseTo(16 / 9, 1);
         expect(box.width).toBeGreaterThan(900);
 
         await lightbox(page).getByRole('button', { name: 'Next image' }).click();
-        await expect(lightbox(page)).toContainText('2 / 3');
+        await expect(lightbox(page)).toContainText('2 / 4');
         await expect(player).toHaveCount(0);
+    });
+
+    test('stands on the stage in a frame of its own shape, the stage keeping its size and filling the sides from the poster', async ({ page }) => {
+        await inline(page).scrollIntoViewIfNeeded();
+        await inline(page).locator('[style*="transition: none"]').first().waitFor();
+        const stage = inline(page).locator('.group');
+        const before = await stage.boundingBox();
+        const frameOf = () => stage.locator('.cape-gallery-embed-frame:visible');
+
+        const wide = await frameOf().boundingBox();
+        expect(wide.width).toBeCloseTo(before.width, 0);
+        expect(wide.width / wide.height).toBeCloseTo(16 / 9, 1);
+
+        await inline(page).locator('.cape-gallery-thumbnails button').nth(3).click();
+        await expect(inline(page).locator('span.tabular-nums')).toHaveText('4 / 4');
+        await inline(page).locator('[style*="transition: none"]').first().waitFor();
+
+        const upright = await frameOf().boundingBox();
+        expect(upright.height).toBeCloseTo(before.height, 0);
+        expect(upright.width / upright.height).toBeCloseTo(9 / 16, 1);
+        await expect(stage.locator('[data-ambient="x"]')).toHaveCount(1);
+
+        await stage.click({ position: { x: 20, y: 30 } });
+        const player = stage.locator('iframe');
+        await expect(player).toHaveAttribute('src', './player.html?autoplay=1');
+        const playing = await player.boundingBox();
+        expect(playing.width).toBeCloseTo(upright.width, 0);
+        expect(await stage.boundingBox()).toEqual(before);
+    });
+
+    test('takes its own shape in the lightbox', async ({ page }) => {
+        await embeds(page).scrollIntoViewIfNeeded();
+        await embeds(page).locator('.cape-gallery-thumbnails button').nth(3).click();
+        await expect(embeds(page).locator('span.tabular-nums')).toHaveText('4 / 4');
+        await embeds(page).locator('[style*="transition: none"]').first().waitFor();
+        await embeds(page).click({ position: { x: 120, y: 80 } });
+        await expect(lightbox(page).locator('iframe')).toHaveCount(1);
+
+        const box = await lightbox(page).locator('.cape-gallery-embed-frame').filter({ has: page.locator('iframe') }).boundingBox();
+        expect(box.width / box.height).toBeCloseTo(9 / 16, 1);
+        expect(box.height).toBeGreaterThan(600);
     });
 
     test('closes with Escape and unloads the player', async ({ page }) => {
@@ -584,7 +625,7 @@ test.describe('embedded player', () => {
         await inline(page).hover();
         await inline(page).getByRole('button', { name: 'Next image' }).click();
         await expect(inline(page).locator('iframe')).toHaveCount(0);
-        await expect(inline(page).locator('span.tabular-nums')).toHaveText('2 / 3');
+        await expect(inline(page).locator('span.tabular-nums')).toHaveText('2 / 4');
     });
 });
 

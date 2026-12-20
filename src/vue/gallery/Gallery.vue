@@ -12,7 +12,7 @@ import Thumbnails from './Thumbnails.vue';
 import VideoControls from './VideoControls.vue';
 
 const props = defineProps({
-    /** The pictures and videos. Each item: `{ src, thumb?, preview?, caption?, alt?, filename?, downloads?, type?, poster?, ambient? }`; only `src` is required. A player of another site is `{ type: 'embed', src, poster }` with the player's address as `src`. Nothing is shown while the list is empty. */
+    /** The pictures and videos. Each item: `{ src, thumb?, preview?, caption?, alt?, filename?, downloads?, type?, poster?, ambient? }`; only `src` is required. A player of another site is `{ type: 'embed', src, poster, aspect? }` with the player's address as `src` and its shape as `aspect`, `16 / 9` unless given. Nothing is shown while the list is empty. */
     images: { type: Array, required: true },
     /** The position in `images` shown first, counted from 0. */
     start: { type: Number, default: 0 },
@@ -85,7 +85,7 @@ const video = useVideo(controller.video);
                     v-for="slide in view.slides"
                     :key="slide.position"
                     class="absolute inset-0"
-                    :class="{ 'cape-gallery-ambient': slide.ambient }"
+                    :class="{ 'cape-gallery-ambient': slide.ambient, 'flex items-center justify-center [container-type:size]': slide.player }"
                     :data-ambient="slide.ambient?.axis"
                     :style="{ transform: `translate3d(${slide.position * 100}%, 0, 0)`, visibility: slide.position !== 0 && view.resting ? 'hidden' : undefined, ...slide.ambient?.style }"
                 >
@@ -102,16 +102,29 @@ const video = useVideo(controller.video);
                         :class="fit === 'cover' ? 'object-cover' : 'object-contain'"
                         v-on="video.listeners"
                     />
-                    <iframe
-                        v-else-if="slide.shows === 'embed'"
+                    <div
+                        v-else-if="slide.player"
                         :key="slide.image.src"
-                        :src="slide.image.src"
-                        :title="slide.image.alt ?? slide.image.caption ?? itemLabel(text, slide.image, view.index)"
-                        :allow="EMBED_ALLOW"
-                        allowfullscreen
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        class="cape-gallery-embed size-full border-0 bg-black"
-                    />
+                        class="cape-gallery-embed-frame relative overflow-hidden bg-black"
+                        :style="slide.player"
+                    >
+                        <iframe
+                            v-if="slide.shows === 'embed'"
+                            :src="slide.image.src"
+                            :title="slide.image.alt ?? slide.image.caption ?? itemLabel(text, slide.image, view.index)"
+                            :allow="EMBED_ALLOW"
+                            allowfullscreen
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            class="cape-gallery-embed size-full border-0"
+                        />
+                        <img
+                            v-else-if="stillOf(slide.image)"
+                            :src="stillOf(slide.image)"
+                            :alt="slide.position === 0 ? (slide.image.alt ?? slide.image.caption ?? '') : ''"
+                            draggable="false"
+                            class="pointer-events-none size-full select-none object-cover"
+                        />
+                    </div>
                     <img
                         v-else-if="slide.shows === 'still'"
                         :key="slide.image.src"

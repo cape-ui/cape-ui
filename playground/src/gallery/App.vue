@@ -33,7 +33,8 @@ const media = [images[0], { ...video, poster: './videos/flower.jpg' }, images[3]
 const inlineMedia = [video, images[6]];
 
 const tour = { type: 'embed', src: './player.html?autoplay=1', poster: 'https://picsum.photos/id/1011/1280/720', caption: 'Harbour tour' };
-const embeds = [tour, images[1], images[4]];
+const short = { type: 'embed', src: './player.html?autoplay=1', poster: 'https://picsum.photos/id/1025/720/1280', aspect: '9 / 16', caption: 'Pug, upright' };
+const embeds = [tour, images[1], images[4], short];
 
 const ambientMedia = [
     [1025, 'Pug in a blanket', 1000, 1500],

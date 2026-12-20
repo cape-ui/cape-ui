@@ -43,13 +43,13 @@ A lightbox and a strip of your own
 
 ```example gallery/Embeds
 A player of another site
-An entry with `type: 'embed'` shows its `poster` with a play badge until it is clicked. On the left the player opens in the lightbox, on the right, with `lightbox` set to `false`, it plays on the stage. Stepping away unloads it.
+An entry with `type: 'embed'` shows its `poster` with a play badge until it is clicked. On the left the player opens in the lightbox, on the right, with `lightbox` set to `false`, it plays on the stage. Stepping away unloads it. The last entry is upright, `aspect: '9 / 16'`.
 ```
 
 ## Notes
 
 - An entry of the list is `{ src, thumb?, caption?, alt?, filename?, downloads?, type?, poster? }`; map whatever the data source sends into that shape.
-- A player of another site, such as YouTube or Vimeo, is `{ type: 'embed', src, poster }`, with the address of the player as `src`; see [Embedded players](#embedded-players).
+- A player of another site, such as YouTube or Vimeo, is `{ type: 'embed', src, poster, aspect? }`, with the address of the player as `src` and its shape as `aspect`; see [Embedded players](#embedded-players).
 - The gallery does not read the plugin's translator. Pass translated wording through `labels`; `GALLERY_LABELS` holds the English originals.
 - `openLightbox` mounts a separate application, so pass `labels` with the call as well.
 
@@ -100,6 +100,7 @@ Every image is a plain object; only `src` is required.
 | `downloads` | Sizes to choose from, see [Download](#download). |
 | `type` | `'video'` for a video, `'embed'` for a player of another site. When unset, a `.mp4`, `.m4v`, `.mov`, `.webm` or `.ogv` file counts as a video. |
 | `poster` | Still image of a video or a player, shown before it plays; see [Videos](#videos) and [Embedded players](#embedded-players). |
+| `aspect` | The shape of an embedded player, such as `'9 / 16'`; `16 / 9` when unset. See [Embedded players](#embedded-players). |
 | `ambient` | The picture's stored size for `fit="ambient"`, see [Ambient bars](#ambient-bars). |
 
 Map whatever your data source sends into this shape.
@@ -286,13 +287,18 @@ badge, as for a video. Without a `poster` they show a dark frame.
   and behind a play button otherwise. With `lightbox` set to `false` the player starts on the stage.
 - The player is loaded only to be played, so its address should start playback by itself
   (`autoplay=1` for YouTube and Vimeo).
-- In the lightbox the player stands in a 16:9 frame; the poster fills the same frame, cropped where
-  its shape differs.
+- The player stands in a frame of its own shape, 16:9 unless the entry gives another as `aspect`
+  in the notation of the stage, such as `'9 / 16'` for an upright video. The site's address does not
+  tell it, so the gallery cannot find out by itself. The poster fills the same frame, cropped where
+  its shape differs, so nothing moves when the player replaces it.
+- On the stage the frame stands inside the stage, which keeps its shape. With `fit="ambient"` the
+  space beside the frame is filled from the poster's edge, as for a picture; with `cover` the frame
+  takes the stage's shape.
 - Stepping away, closing the lightbox or changing the list unloads the player, which stops it.
 - Swipe, the arrows, the counter and the strip keep working around the player. Over the player
   itself, pointer and keys belong to it.
 - The slideshow does not start a player; its poster stands for the interval like a picture.
-- There is no zoom, no download and no ambient bars for a player.
+- There is no zoom and no download for a player.
 
 ### Download
 

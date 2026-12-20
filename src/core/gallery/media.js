@@ -1,6 +1,16 @@
+import { ratioOf } from './ambient.js';
+
 const VIDEO_FILE = /\.(mp4|m4v|mov|webm|ogv)$/i;
 
 export const EMBED_ALLOW = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+
+export function playerRatio(item) {
+    return ratioOf(item?.aspect, 16 / 9);
+}
+
+export function playerFrame(ratio) {
+    return { '--cape-gallery-player-ratio': String(ratio) };
+}
 
 export function kindOf(item) {
     if (item?.type === 'video' || item?.type === 'embed') {

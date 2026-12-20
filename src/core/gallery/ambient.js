@@ -2,10 +2,10 @@ const CROP_TOLERANCE = 0.05;
 
 const sizes = new Map();
 
-export function ratioOf(aspect) {
+export function ratioOf(aspect, fallback = 3 / 2) {
     const [width, height = 1] = String(aspect).split('/').map(Number);
 
-    return width > 0 && height > 0 ? width / height : 3 / 2;
+    return width > 0 && height > 0 ? width / height : fallback;
 }
 
 export function knownSize(image) {

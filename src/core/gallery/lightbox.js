@@ -4,7 +4,7 @@ import { createStore, deferred } from '../state/store.js';
 import { createDownloadMenu, downloadEntries } from './downloadMenu.js';
 import { createIdleChrome } from './idleChrome.js';
 import { keyAction, leftToSlider, trapFocus } from './lightboxKeys.js';
-import { firstFrame, isEmbed, isImage, isPlayable, isVideo, stillOf } from './media.js';
+import { firstFrame, isEmbed, isImage, isPlayable, isVideo, playerFrame, playerRatio, stillOf } from './media.js';
 import { UNCLIPPED, layoutRect, originMorph } from './originMorph.js';
 import { MIN_DRAG, speed } from './pointer.js';
 import { createPreview } from './preview.js';
@@ -219,7 +219,7 @@ export function createLightbox({ read, emit, elements = {}, afterRender = deferr
             const { embedPlaying, isVisible, intro } = store.get();
             const playing = position === 0 && embedPlaying && isVisible && !intro.transform;
 
-            return { position, image, kind: playing ? 'embed' : 'poster', source: playing ? image.src : stillOf(image) };
+            return { position, image, kind: playing ? 'embed' : 'poster', source: playing ? image.src : stillOf(image), frame: playerFrame(playerRatio(image)) };
         }
 
         if (position === 0) {

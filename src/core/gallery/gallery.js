@@ -6,7 +6,7 @@ import { isEmbed, isImage, isPlayable, isVideo, stillOf } from './media.js';
 import { MIN_DRAG, dominantAxis, speed } from './pointer.js';
 import { markImageReady } from './preload.js';
 import { createSlider, trackStyle } from './slider.js';
-import { stageAmbient, stageFit } from './stageFit.js';
+import { playerSize, stageAmbient, stageFit, stagePlayer } from './stageFit.js';
 import { createVideo } from './video.js';
 import { createWheelSwipe } from './wheelSwipe.js';
 
@@ -71,14 +71,12 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
             return null;
         }
 
-        if (position === 0 && playsInline()) {
-            if (isVideo(image)) {
-                return 'video';
-            }
+        if (isEmbed(image)) {
+            return position === 0 && playsInline() && store.get().embedPlaying ? 'embed' : 'poster';
+        }
 
-            if (store.get().embedPlaying) {
-                return 'embed';
-            }
+        if (position === 0 && playsInline() && isVideo(image)) {
+            return 'video';
         }
 
         if (stillOf(image)) {
@@ -94,9 +92,16 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
 
     function slide(position, image, ratio) {
         const { fit } = read();
-        const size = image ? sizeOf(image) : null;
+        const size = !image ? null : isEmbed(image) ? playerSize(image) : sizeOf(image);
 
-        return { position, image, shows: shown(position, image), fit: stageFit(fit, size, ratio), ambient: stageAmbient(fit, image, size, ratio) };
+        return {
+            position,
+            image,
+            shows: shown(position, image),
+            fit: stageFit(fit, size, ratio),
+            ambient: stageAmbient(fit, image, size, ratio),
+            player: image ? stagePlayer(fit, image, ratio) : null,
+        };
     }
 
     function view() {
