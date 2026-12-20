@@ -2,7 +2,7 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
-## 1.1.5
+## 1.1.6
 
 - `OptionStrip` shows an option's `count` as a badge, with the hook `cape-option-strip__count`.
   `collapsible` lets a strip span its container and, once the labels no longer fit, show only the
