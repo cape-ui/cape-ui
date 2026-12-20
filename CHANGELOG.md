@@ -2,7 +2,7 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
-## Unreleased
+## 1.1.7
 
 - An embedded player takes its shape from `aspect` on its entry, such as `'9 / 16'` for an upright
   video, and stays 16:9 without it. On the stage it stands in a frame of that shape inside the
