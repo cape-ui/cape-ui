@@ -107,7 +107,7 @@ const SCENES = {
     },
     optionStrip: {
         pieces: ['segmented', 'pills'].flatMap((variant) => ['sm', 'md'].flatMap((size) => [
-            ['OptionStrip', { variant, size, modelValue: 'a', options: [{ value: 'a', label: 'List', icon: ICON }, { value: 'b', label: 'Cards', icon: ICON }] }],
+            ['OptionStrip', { variant, size, modelValue: 'a', options: [{ value: 'a', label: 'List', icon: ICON, count: 4 }, { value: 'b', label: 'Cards', icon: ICON, count: 2 }] }],
             ['OptionStrip', { variant, size, modelValue: 'a', options: [{ value: 'a', label: 'List', icon: ICON, hideLabel: true }, { value: 'b', label: 'Cards', icon: ICON, hideLabel: true }] }],
         ])),
     },
