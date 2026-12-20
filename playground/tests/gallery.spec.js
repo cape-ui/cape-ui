@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
+    await page.route('https://interactive-examples.mdn.mozilla.net/**', (route) => route.fulfill({ path: 'public/videos/flower.webm', contentType: 'video/webm' }));
     await page.route('https://picsum.photos/**', (route) => {
         const [, , id, width, height] = new URL(route.request().url()).pathname.split('/');
 
@@ -758,5 +759,26 @@ test.describe('ambient bars', () => {
 
             return canvas.height === 8 && pixel[3] > 0;
         })).toBe(true);
+    });
+
+    test('fills them from a video of another server without CORS headers, drawing and never reading it', async ({ page }) => {
+        const errors = [];
+        const foreign = page.locator('#ambient-foreign');
+        const slide = foreign.locator('[style*="translate3d(0%"]');
+
+        page.on('pageerror', (error) => errors.push(error.message));
+        await foreign.scrollIntoViewIfNeeded();
+        await expect(slide).toHaveAttribute('data-ambient', 'y');
+
+        await expect.poll(() => slide.locator('canvas[data-edge="start"]').evaluate((canvas) => {
+            try {
+                canvas.getContext('2d').getImageData(0, 0, 1, 1);
+
+                return 'readable';
+            } catch (error) {
+                return `${error.name} ${canvas.width}x${canvas.height}`;
+            }
+        })).toBe('SecurityError 64x8');
+        expect(errors).toEqual([]);
     });
 });
