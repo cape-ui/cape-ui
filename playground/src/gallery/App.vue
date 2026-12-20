@@ -31,6 +31,7 @@ const video = { type: 'video', src: './videos/flower.webm', caption: 'Bee on a f
 
 const media = [images[0], { ...video, poster: './videos/flower.jpg' }, images[3]];
 const inlineMedia = [{ ...video, poster: './videos/flower.jpg' }, images[6]];
+const bareMedia = [video, images[5]];
 
 const tour = { type: 'embed', src: './player.html?autoplay=1', poster: 'https://picsum.photos/id/1011/1280/720', caption: 'Harbour tour' };
 const short = { type: 'embed', src: './player.html?autoplay=1', poster: 'https://picsum.photos/id/1025/720/1280', aspect: '9 / 16', caption: 'Pug, upright' };
@@ -112,6 +113,9 @@ function openFromList(index) {
             <h2 class="text-base font-semibold">Ambient bars</h2>
             <p class="text-sm text-gray-600 dark:text-gray-400">Portrait and panorama pictures fill the bars with their own edge colours</p>
             <Gallery id="ambient" :images="ambientMedia" fit="ambient" />
+            <p class="text-sm text-gray-600 dark:text-gray-400">A video without a poster fills them from its first frame</p>
+            <Gallery id="ambient-video" class="max-w-xl" :images="bareMedia" />
+
         </section>
 
         <p class="text-xs text-gray-500 dark:text-gray-400">

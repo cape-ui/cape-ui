@@ -271,7 +271,7 @@ test.describe('lightbox', () => {
     });
 
     test('reserves no gutter when the page has no scrollbar', async ({ page }) => {
-        await page.setViewportSize({ width: 1280, height: 2600 });
+        await page.setViewportSize({ width: 1280, height: 3400 });
         await openLightbox(page);
 
         expect(await page.evaluate(() => document.documentElement.style.scrollbarGutter)).toBe('');
@@ -742,5 +742,21 @@ test.describe('ambient bars', () => {
 
         await expect(current(page).locator('img')).toHaveClass(/object-cover/);
         await expect(current(page)).not.toHaveClass(/cape-gallery-ambient/);
+    });
+
+    test('fills the bars beside a video without a poster from its first frame', async ({ page }) => {
+        const bare = page.locator('#ambient-video');
+        const slide = bare.locator('[style*="translate3d(0%"]');
+
+        await bare.scrollIntoViewIfNeeded();
+        await expect(slide).toHaveAttribute('data-ambient', 'y');
+        await expect(slide.locator('canvas.cape-gallery-ambient-edge')).toHaveCount(2);
+        await expect(slide.locator('video')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+
+        await expect.poll(() => slide.locator('canvas[data-edge="end"]').evaluate((canvas) => {
+            const pixel = canvas.getContext('2d').getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data;
+
+            return canvas.height === 8 && pixel[3] > 0;
+        })).toBe(true);
     });
 });

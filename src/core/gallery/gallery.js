@@ -1,6 +1,6 @@
 import { createReactions } from '../state/reactions.js';
 import { createStore, deferred } from '../state/store.js';
-import { knownSize, measureImage, ratioOf } from './ambient.js';
+import { knownSize, measureImage, paintEdge, ratioOf, takeFrame } from './ambient.js';
 import { listenForArrows } from './inlineKeys.js';
 import { isEmbed, isImage, isPlayable, isVideo, stillOf } from './media.js';
 import { MIN_DRAG, dominantAxis, speed } from './pointer.js';
@@ -38,6 +38,7 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     let drag = null;
     let hovered = false;
     let stopArrows = null;
+    const edges = new Map();
 
     const stops = [
         store.subscribe(reactions.schedule),
@@ -87,7 +88,7 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     }
 
     function sizeOf(image) {
-        return store.get().measured[stillOf(image)] ?? knownSize(image);
+        return store.get().measured[measureKey(image)] ?? knownSize(image);
     }
 
     function slide(position, image, ratio) {
@@ -155,9 +156,34 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     function videoLoaded(image, event) {
         const { videoWidth: width, videoHeight: height } = event.target;
 
-        if (read().fit === 'ambient' && stillOf(image) && width > 0 && height > 0) {
-            remember(stillOf(image), { width, height });
+        if (read().fit === 'ambient' && width > 0 && height > 0) {
+            remember(measureKey(image), { width, height });
         }
+    }
+
+    function frameLoaded(image, event) {
+        if (read().fit !== 'ambient' || stillOf(image) || !takeFrame(image.src, event.target)) {
+            return;
+        }
+
+        for (const [canvas, target] of edges) {
+            if (!canvas.isConnected) {
+                edges.delete(canvas);
+            } else if (target.src === image.src) {
+                paintEdge(canvas, target.src, target.axis, target.side);
+            }
+        }
+    }
+
+    function edge(canvas, image, axis, side) {
+        if (canvas && image) {
+            edges.set(canvas, { src: image.src, axis, side });
+            paintEdge(canvas, image.src, axis, side);
+        }
+    }
+
+    function measureKey(image) {
+        return stillOf(image) ?? image.src;
     }
 
     function remember(src, size) {
@@ -303,6 +329,7 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
 
     function destroy() {
         mounted = false;
+        edges.clear();
         stopArrows?.();
         resizeObserver?.disconnect();
         reactions.stop();
@@ -323,6 +350,8 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
         goTo: slider.goTo,
         stillLoaded,
         videoLoaded,
+        frameLoaded,
+        edge,
         pointerDown,
         pointerMove,
         pointerUp,

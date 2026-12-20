@@ -89,6 +89,16 @@ const video = useVideo(controller.video);
                     :data-ambient="slide.ambient?.axis"
                     :style="{ transform: `translate3d(${slide.position * 100}%, 0, 0)`, visibility: slide.position !== 0 && view.resting ? 'hidden' : undefined, ...slide.ambient?.style }"
                 >
+                    <template v-if="slide.ambient?.fromFrame">
+                        <canvas
+                            v-for="side in ['start', 'end']"
+                            :key="side"
+                            :ref="(element) => controller.edge(element, slide.image, slide.ambient.axis, side)"
+                            class="cape-gallery-ambient-edge"
+                            :data-edge="side"
+                            aria-hidden="true"
+                        />
+                    </template>
                     <video
                         v-if="slide.shows === 'video'"
                         :ref="video.bind"
@@ -102,6 +112,7 @@ const video = useVideo(controller.video);
                         :class="[slide.fit === 'cover' ? 'object-cover' : 'object-contain', slide.ambient ? '' : 'bg-black']"
                         v-on="video.listeners"
                         @loadedmetadata="controller.videoLoaded(slide.image, $event)"
+                        @loadeddata="controller.frameLoaded(slide.image, $event)"
                     />
                     <div
                         v-else-if="slide.player"
@@ -144,8 +155,10 @@ const video = useVideo(controller.video);
                         preload="metadata"
                         muted
                         playsinline
-                        class="pointer-events-none size-full bg-black"
-                        :class="fit === 'cover' ? 'object-cover' : 'object-contain'"
+                        class="pointer-events-none size-full"
+                        :class="[slide.fit === 'cover' ? 'object-cover' : 'object-contain', slide.ambient ? '' : 'bg-black']"
+                        @loadedmetadata="controller.videoLoaded(slide.image, $event)"
+                        @loadeddata="controller.frameLoaded(slide.image, $event)"
                     />
                     <div v-else-if="slide.shows === 'blank'" class="size-full bg-black" />
                 </div>
@@ -254,7 +267,8 @@ const video = useVideo(controller.video);
 
     /*
      * Each bar shows the outermost 4% of the picture, stretched across the bar and blurred, so it
-     * continues the picture's own edge without reading a pixel. The bars reach past the slide by
+     * continues the picture's own edge without reading a pixel. A video without a poster draws the
+     * same strip of its first frame into a canvas per bar. The bars reach past the slide by
      * the blur's width, where the slide cuts them off, so the blur never fades into the stage.
      */
     .cape-gallery-ambient {
@@ -264,53 +278,65 @@ const video = useVideo(controller.video);
     }
 
     .cape-gallery-ambient::before,
-    .cape-gallery-ambient::after {
-        content: '';
+    .cape-gallery-ambient::after,
+    .cape-gallery-ambient-edge {
         position: absolute;
         z-index: -1;
-        background-image: var(--cape-gallery-ambient-image);
-        background-repeat: no-repeat;
         filter: blur(44px) saturate(1.2);
         opacity: 0.62;
     }
 
+    .cape-gallery-ambient::before,
+    .cape-gallery-ambient::after {
+        content: '';
+        background-image: var(--cape-gallery-ambient-image);
+        background-repeat: no-repeat;
+    }
+
     .dark .cape-gallery-ambient::before,
-    .dark .cape-gallery-ambient::after {
+    .dark .cape-gallery-ambient::after,
+    .dark .cape-gallery-ambient-edge {
         opacity: 0.55;
     }
 
     .cape-gallery-ambient[data-ambient='x']::before,
-    .cape-gallery-ambient[data-ambient='x']::after {
+    .cape-gallery-ambient[data-ambient='x']::after,
+    .cape-gallery-ambient[data-ambient='x'] > .cape-gallery-ambient-edge {
         top: calc(var(--cape-gallery-ambient-reach) * -1);
-        bottom: calc(var(--cape-gallery-ambient-reach) * -1);
+        height: calc(100% + var(--cape-gallery-ambient-reach) * 2);
         width: calc(var(--cape-gallery-ambient-bar) + var(--cape-gallery-ambient-reach) * 2);
         background-size: 2500% 100%;
     }
 
-    .cape-gallery-ambient[data-ambient='x']::before {
+    .cape-gallery-ambient[data-ambient='x']::before,
+    .cape-gallery-ambient[data-ambient='x'] > [data-edge='start'] {
         left: calc(var(--cape-gallery-ambient-reach) * -1);
         background-position: left center;
     }
 
-    .cape-gallery-ambient[data-ambient='x']::after {
+    .cape-gallery-ambient[data-ambient='x']::after,
+    .cape-gallery-ambient[data-ambient='x'] > [data-edge='end'] {
         right: calc(var(--cape-gallery-ambient-reach) * -1);
         background-position: right center;
     }
 
     .cape-gallery-ambient[data-ambient='y']::before,
-    .cape-gallery-ambient[data-ambient='y']::after {
+    .cape-gallery-ambient[data-ambient='y']::after,
+    .cape-gallery-ambient[data-ambient='y'] > .cape-gallery-ambient-edge {
         left: calc(var(--cape-gallery-ambient-reach) * -1);
-        right: calc(var(--cape-gallery-ambient-reach) * -1);
+        width: calc(100% + var(--cape-gallery-ambient-reach) * 2);
         height: calc(var(--cape-gallery-ambient-bar) + var(--cape-gallery-ambient-reach) * 2);
         background-size: 100% 2500%;
     }
 
-    .cape-gallery-ambient[data-ambient='y']::before {
+    .cape-gallery-ambient[data-ambient='y']::before,
+    .cape-gallery-ambient[data-ambient='y'] > [data-edge='start'] {
         top: calc(var(--cape-gallery-ambient-reach) * -1);
         background-position: center top;
     }
 
-    .cape-gallery-ambient[data-ambient='y']::after {
+    .cape-gallery-ambient[data-ambient='y']::after,
+    .cape-gallery-ambient[data-ambient='y'] > [data-edge='end'] {
         bottom: calc(var(--cape-gallery-ambient-reach) * -1);
         background-position: center bottom;
     }

@@ -9,7 +9,9 @@ Within 1.x a minor version may change options, events and class names. Such chan
   unchanged stage, with the space beside it filled from the poster's edge under `fit="ambient"`;
   before, the player filled the stage and drew its own black bars, and the poster had grey ones.
 - A video with a `poster` gets the bars of `fit="ambient"` from it on the stage, before and while it
-  plays, instead of grey bars beside the poster and black ones beside the playing video.
+  plays, instead of grey bars beside the poster and black ones beside the playing video. A video
+  without a `poster` gets them from its first frame, drawn into two canvases with the hook
+  `cape-gallery-ambient-edge`.
 
 ## 1.1.6
 

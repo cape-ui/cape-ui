@@ -119,8 +119,9 @@ across it and softly blurred. A portrait gets bars left and right, a panorama ab
 picture within 5% of the stage ratio is cropped to fill instead.
 
 A video and an embedded player get the same bars from their `poster`, before and while they play on
-the stage; without a `poster` they have none. A video's bars follow the video's own shape once it
-has loaded.
+the stage. A video without a `poster` takes them from its first frame, which is drawn and never read,
+so a video from any server gets them too; an embedded player without a `poster` has none. A video's
+bars follow the video's own shape once it has loaded.
 
 The bars draw the picture itself and read none of its pixels, so a picture from any server gets them,
 with or without CORS headers. Which bars a picture needs is known once it has loaded. To know it

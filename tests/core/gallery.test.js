@@ -73,8 +73,55 @@ test('ambient bars stand beside a picture that leaves room, and beside a video f
     assert.equal(stageAmbient('ambient', HARBOUR[1], PORTRAIT, 1.5).axis, 'x');
     assert.equal(stageAmbient('ambient', HARBOUR[1], NEAR_STAGE, 1.5), null);
     assert.equal(stageAmbient('ambient', HARBOUR[2], PORTRAIT, 1.5).style['--cape-gallery-ambient-image'], 'url("harbour/ferry.jpg")');
-    assert.equal(stageAmbient('ambient', { src: 'harbour/ferry.mp4', type: 'video' }, PORTRAIT, 1.5), null);
+    assert.equal(stageAmbient('ambient', HARBOUR[2], PORTRAIT, 1.5).fromFrame, false);
     assert.equal(stageAmbient('contain', HARBOUR[1], PORTRAIT, 1.5), null);
+});
+
+test('a video without a poster takes its bars from a frame of its own', () => {
+    const bare = stageAmbient('ambient', { src: 'harbour/ferry.mp4', type: 'video' }, PORTRAIT, 1.5);
+
+    assert.equal(bare.fromFrame, true);
+    assert.equal(bare.axis, 'x');
+    assert.equal(bare.style['--cape-gallery-ambient-image'], undefined);
+    assert.equal(stageAmbient('ambient', { src: 'harbour/quay', type: 'embed' }, PORTRAIT, 1.5), null);
+});
+
+test('the frame is taken once and its outermost strip painted into each bar', (t) => {
+    const drawn = [];
+    const canvas = () => ({ width: 0, height: 0, isConnected: true, getContext: function () { return { drawImage: (...args) => drawn.push({ into: this, args }) }; } });
+
+    globalThis.document = { createElement: canvas };
+    t.after(() => delete globalThis.document);
+
+    const film = { src: 'harbour/dredger.mp4', type: 'video' };
+    const { gallery } = mount({ images: [film, ...HARBOUR] });
+    const video = { videoWidth: 1600, videoHeight: 900, readyState: 2 };
+    const start = canvas();
+    const end = canvas();
+
+    gallery.edge(start, film, 'x', 'start');
+    assert.equal(drawn.length, 0);
+
+    gallery.frameLoaded(film, { target: video });
+    assert.equal(drawn[0].args[0], video);
+    assert.deepEqual(drawn[0].args.slice(1), [0, 0, 160, 90]);
+    assert.deepEqual(drawn[1].args.slice(1), [0, 0, 6, 90, 0, 0, 8, 64]);
+
+    gallery.edge(end, film, 'x', 'end');
+    assert.deepEqual(drawn[2].args.slice(1), [154, 0, 6, 90, 0, 0, 8, 64]);
+
+    gallery.frameLoaded(film, { target: video });
+    assert.equal(drawn.filter((call) => call.args[0] === video).length, 1);
+});
+
+test('a video without a poster is measured by its own address', () => {
+    const film = { src: 'harbour/tug.mp4', type: 'video' };
+    const { gallery } = mount({ images: [film, ...HARBOUR] });
+
+    assert.equal(gallery.view().slides[1].ambient, null);
+
+    gallery.videoLoaded(film, { target: { videoWidth: 720, videoHeight: 1280 } });
+    assert.equal(gallery.view().slides[1].ambient.fromFrame, true);
 });
 
 test('a video playing on the stage takes its bars from its own measure, beside its poster', () => {
