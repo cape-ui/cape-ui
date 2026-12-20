@@ -2,7 +2,7 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
-## Unreleased
+## 1.1.4
 
 - The bars of `fit="ambient"` continue the picture's own edge, stretched and blurred, instead of two
   colours read from it. A picture from a server without CORS headers gets them too; its bars were grey.
