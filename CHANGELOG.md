@@ -2,7 +2,7 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
-## Unreleased
+## 1.1.3
 
 - The gallery and the lightbox show a player of another site, such as YouTube or Vimeo: an entry
   `{ type: 'embed', src, poster }` shows its poster with a play badge and loads the player only once
