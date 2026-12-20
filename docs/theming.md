@@ -297,7 +297,7 @@ these rules without one.
 | MultiSelect | `cape-multi-select` `data-variant` `data-size` `data-state` `data-count` | `cape-multi-select__trigger`, `cape-multi-select__list`, `cape-multi-select__option` `data-state`, `cape-multi-select__empty`, `cape-multi-select__clear-option` |
 | NavTree | `cape-nav-tree` `data-size` | `cape-nav-tree__group` `data-state`, `cape-nav-tree__heading`, `cape-nav-tree__items`, `cape-nav-tree__item` `data-state` |
 | NumberField | `cape-number-field` `data-variant` `data-size` `data-disabled` | `cape-number-field__step`, `cape-number-field__affix` |
-| OptionStrip | `cape-option-strip` `data-variant` `data-size` `data-disabled` | `cape-option-strip__surface`, `cape-option-strip__option` `data-state`, `cape-option-strip__marker` |
+| OptionStrip | `cape-option-strip` `data-variant` `data-size` `data-disabled` `data-collapsed` | `cape-option-strip__surface`, `cape-option-strip__option` `data-state`, `cape-option-strip__count`, `cape-option-strip__marker` |
 | PageFooter | `cape-page-footer` | `cape-page-footer__start`, `cape-page-footer__end` |
 | PageLinks | `cape-page-links` | `cape-page-links__link` |
 | Pagination | `cape-pagination` | `cape-pagination__per-page`, `cape-pagination__arrow`, `cape-pagination__number` `data-state`, `cape-pagination__page` |

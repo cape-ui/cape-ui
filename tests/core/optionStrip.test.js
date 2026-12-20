@@ -3,9 +3,11 @@ import { test } from 'node:test';
 import {
     canPick,
     createOptionStrip,
+    hasCount,
     isStrideKey,
     isTaken,
     reachableOptions,
+    showsIconOnly,
     strideTarget,
     tabStopValue,
     valueAfterPick,
@@ -94,4 +96,18 @@ test('the surface slides only in one frame with one answer', () => {
     assert.equal(mount({ variant: 'pills' }).strip.view().slides, false);
     assert.equal(mount({ multiple: true, modelValue: [] }).strip.view().slides, false);
     assert.equal(isTaken({ multiple: true, modelValue: null }, 'ebb'), false);
+});
+
+test('a count of nought is shown, a missing one is not', () => {
+    assert.equal(hasCount({ count: 0 }), true);
+    assert.equal(hasCount({ count: null }), false);
+    assert.equal(hasCount({}), false);
+});
+
+test('a collapsed strip shows only the icon of options that have one', () => {
+    assert.equal(showsIconOnly({ icon: 'cape:solid:clock' }, true), true);
+    assert.equal(showsIconOnly({ icon: 'cape:solid:clock' }, false), false);
+    assert.equal(showsIconOnly({ label: 'Ebb' }, true), false);
+    assert.equal(showsIconOnly({ hideLabel: true }, false), true);
+    assert.equal(mount().strip.view().collapsed, false);
 });

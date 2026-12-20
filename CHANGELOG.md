@@ -2,6 +2,13 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
+## 1.1.5
+
+- `OptionStrip` shows an option's `count` as a badge, with the hook `cape-option-strip__count`.
+  `collapsible` lets a strip span its container and, once the labels no longer fit, show only the
+  icon and count of options with an `icon`, the label as tooltip; `data-collapsed` marks that state.
+  Themes gain `count` in `optionStrip.sizes` and `countOn` / `countOff` in `optionStrip.variants`.
+
 ## 1.1.4
 
 - The bars of `fit="ambient"` continue the picture's own edge, stretched and blurred, instead of two

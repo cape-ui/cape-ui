@@ -1,0 +1,33 @@
+<div style="width: 320px; min-width: 112px; max-width: 100%; resize: horizontal; overflow: hidden; padding: 12px; border: 1px solid var(--color-cape-neutral-200); border-radius: var(--radius-cape-card)">
+    <cape-option-strip size="sm" collapsible value="open" aria-label="Tasks"></cape-option-strip>
+    <div id="tasks" style="margin-top: 8px">
+        <div>Order new mooring lines</div>
+        <div>Repaint the slipway markings</div>
+        <div>Book the crane for spring</div>
+        <div hidden>Renew the harbour permit</div>
+        <div hidden>Service the outboard</div>
+    </div>
+</div>
+
+<script>
+    const tasks = [
+        { title: 'Order new mooring lines', done: false },
+        { title: 'Repaint the slipway markings', done: false },
+        { title: 'Book the crane for spring', done: false },
+        { title: 'Renew the harbour permit', done: true },
+        { title: 'Service the outboard', done: true },
+    ];
+    const strip = document.querySelector('cape-option-strip');
+    const rows = [...document.getElementById('tasks').children];
+
+    strip.options = [
+        { value: 'open', label: 'Open', icon: 'cape:outline:clipboard-document', count: tasks.filter((task) => !task.done).length },
+        { value: 'done', label: 'Done', icon: 'cape:outline:check-circle', count: tasks.filter((task) => task.done).length },
+    ];
+
+    strip.addEventListener('change', () => {
+        rows.forEach((row, at) => {
+            row.hidden = tasks[at].done !== (strip.value === 'done');
+        });
+    });
+</script>

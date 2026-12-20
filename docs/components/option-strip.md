@@ -35,7 +35,7 @@ A strip puts its options in one frame; the surface slides to the answer taken.
 
 ```example option-strip/QuickFilters
 Quick filters above a list
-`multiple` makes every option a pill and a switch of its own, and the value an array. There is no "All" pill: none taken already means all. `count` shows a number beside the label.
+`multiple` makes every option a pill and a switch of its own, and the value an array. There is no "All" pill: none taken already means all. `count` shows a number as a badge beside the label.
 ```
 
 ```example option-strip/ShoeSize
@@ -46,6 +46,11 @@ With `clearable` a second click on the taken option lets go of it; `variant="pil
 ```example option-strip/ViewMode
 Icons only
 An option's `icon` is the name of an icon, such as `cape:solid:mode-list` or one of your own set, or a component; `hideLabel` keeps the label as tooltip and accessible name.
+```
+
+```example option-strip/NarrowPanel
+A strip in a narrow panel
+`collapsible` lets the strip span its container. Once the labels no longer fit, options with an icon show only the icon and their count, and the label moves into the tooltip; the labels return when there is room again. Drag the panel's corner to try it.
 ```
 
 ## API

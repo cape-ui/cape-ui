@@ -74,8 +74,8 @@ export const OPTION_STRIP_FRAMES = {
 
 // The frame is one pixel taller than its options on either side, so the surface never touches the track's edge.
 export const OPTION_STRIP_SIZES = {
-    md: { frame: 'h-cape-control-sm', option: 'h-cape-control-xs px-2.5', iconOnly: 'h-cape-control-xs px-2', glyph: 'h-4 w-4' },
-    sm: { frame: 'h-cape-control-xs', option: 'h-cape-control-2xs px-2', iconOnly: 'h-cape-control-2xs px-1.5', glyph: 'h-3.5 w-3.5' },
+    md: { frame: 'h-cape-control-sm', option: 'h-cape-control-xs px-2.5', iconOnly: 'h-cape-control-xs px-2', glyph: 'h-4 w-4', count: 'min-w-5 px-1.5 text-xs/5' },
+    sm: { frame: 'h-cape-control-xs', option: 'h-cape-control-2xs px-2', iconOnly: 'h-cape-control-2xs px-1.5', glyph: 'h-3.5 w-3.5', count: 'min-w-4 px-1 text-[0.625rem]/4' },
 };
 
 export const OPTION_STRIP_VARIANTS = {
@@ -84,11 +84,15 @@ export const OPTION_STRIP_VARIANTS = {
         on: 'font-semibold text-cape-neutral-900 dark:text-white',
         off: 'font-medium text-cape-neutral-500 hover:text-cape-neutral-700 dark:text-cape-neutral-400 dark:hover:text-cape-neutral-200',
         surface: 'bg-white shadow-sm dark:bg-cape-neutral-700 dark:shadow-none dark:ring-1 dark:ring-inset dark:ring-white/10',
+        countOn: 'bg-cape-primary-500/10 text-cape-primary-700 dark:bg-cape-primary-500/20 dark:text-cape-primary-300',
+        countOff: 'bg-cape-neutral-200/70 text-cape-neutral-500 dark:bg-white/10 dark:text-cape-neutral-400',
     },
     pills: {
         base: 'inline-flex items-center gap-1.5 rounded-full text-xs font-medium ring-1 ring-inset transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cape-primary-500',
         on: 'bg-cape-primary-500/10 text-cape-primary-700 ring-cape-primary-500/25 hover:bg-cape-primary-500/15 dark:text-cape-primary-300',
         off: 'bg-transparent text-cape-neutral-500 ring-cape-neutral-200 hover:bg-cape-neutral-50 hover:text-cape-neutral-700 dark:text-cape-neutral-400 dark:ring-white/10 dark:hover:bg-white/5 dark:hover:text-cape-neutral-200',
+        countOn: 'bg-cape-primary-500/15 text-cape-primary-700 dark:bg-cape-primary-500/20 dark:text-cape-primary-300',
+        countOff: 'bg-cape-neutral-100 text-cape-neutral-500 dark:bg-white/10 dark:text-cape-neutral-400',
     },
 };
 

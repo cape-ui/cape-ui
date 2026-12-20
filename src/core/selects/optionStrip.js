@@ -17,6 +17,14 @@ export function isTaken(settings, value) {
         : settings.modelValue === value;
 }
 
+export function hasCount(option) {
+    return option.count !== undefined && option.count !== null;
+}
+
+export function showsIconOnly(option, collapsed) {
+    return option.hideLabel === true || (collapsed && Boolean(option.icon));
+}
+
 export function isClosed(settings, option) {
     return settings.disabled || option.disabled === true;
 }
@@ -73,16 +81,17 @@ export function strideTarget(key, from, last) {
  * The behaviour of a strip of options, free of any framework.
  *
  * `read` returns the current settings: `options`, `modelValue`, `multiple`, `clearable`,
- * `disabled` and the `variant` the strip is drawn in. `emit` receives the name of the event and
+ * `disabled`, `collapsible` and the `variant` the strip is drawn in. `emit` receives the name of the event and
  * the new value. `elements` returns the rendered `strip` once it exists.
  *
  * @param {{read: () => object, emit: (name: string, value: unknown) => void, elements?: {strip?: () => HTMLElement|null}, afterRender?: (callback: () => void) => void}} host
  */
 export function createOptionStrip({ read, emit, elements = {}, afterRender = deferred }) {
-    const store = createStore({ x: 0, width: 0, shown: false, still: true, moving: false });
+    const store = createStore({ x: 0, width: 0, shown: false, still: true, moving: false, collapsed: false });
 
     let watcher = null;
     let settle = null;
+    let labeledWidth = 0;
 
     /*
      * One frame, one answer: rather than lighting up a different segment, the surface travels to it.
@@ -99,7 +108,7 @@ export function createOptionStrip({ read, emit, elements = {}, afterRender = def
     }
 
     function view() {
-        return { surface: store.get(), slides: slides() };
+        return { surface: store.get(), slides: slides(), collapsed: store.get().collapsed };
     }
 
     function pick(value) {
@@ -181,13 +190,60 @@ export function createOptionStrip({ read, emit, elements = {}, afterRender = def
         }
     }
 
+    // From the options alone: the sliding surface would stretch a scroll width it does not need.
+    function optionsWidth(strip) {
+        const options = strip.querySelectorAll('.cape-option-strip__option');
+
+        if (options.length === 0) {
+            return 0;
+        }
+
+        const first = options[0].getBoundingClientRect();
+        const last = options[options.length - 1].getBoundingClientRect();
+        const stripBox = strip.getBoundingClientRect();
+        const unscale = stripBox.width ? strip.offsetWidth / stripBox.width : 1;
+        const style = getComputedStyle(strip);
+
+        return (last.right - first.left) * unscale + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    }
+
+    function fit() {
+        const strip = elements.strip?.() ?? null;
+
+        if (!read().collapsible || strip === null) {
+            store.set({ collapsed: false });
+
+            return;
+        }
+
+        if (!store.get().collapsed) {
+            const needed = optionsWidth(strip);
+
+            if (needed > strip.clientWidth + 1) {
+                labeledWidth = needed;
+                store.set({ collapsed: true });
+            }
+
+            return;
+        }
+
+        if (strip.clientWidth >= labeledWidth) {
+            store.set({ collapsed: false });
+        }
+    }
+
     function remeasure() {
-        afterRender(measure);
+        afterRender(() => {
+            fit();
+            afterRender(measure);
+        });
     }
 
     const reactions = createReactions();
 
-    reactions.onSetting([() => read().modelValue, () => read().options, () => read().variant], remeasure, { deep: true });
+    // New labels need their width measured afresh, which only the labelled strip can tell.
+    reactions.onSetting(() => read().options, () => store.set({ collapsed: false }), { deep: true });
+    reactions.onSetting([() => read().modelValue, () => read().options, () => read().variant, () => read().collapsible], remeasure, { deep: true });
 
     function mount() {
         const strip = elements.strip?.();
