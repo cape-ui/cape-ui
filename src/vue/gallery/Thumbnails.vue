@@ -1,12 +1,12 @@
 <script setup>
 import Icon from '../icons/Icon.vue';
 import { ref } from 'vue';
-import { firstFrame, isVideo } from '../../core/gallery/media.js';
+import { firstFrame, isPlayable, isVideo, thumbnailOf } from '../../core/gallery/media.js';
 import { createThumbnails } from '../../core/gallery/thumbnails.js';
 import { useController } from '../composables/useController.js';
 
 const props = defineProps({
-    /** The same list the gallery or lightbox shows. A thumbnail uses `thumb` and falls back to `src`. */
+    /** The same list the gallery or lightbox shows. A thumbnail uses `thumb` and falls back to `poster`, then to `src`. */
     images: { type: Array, required: true },
     /** The position of the picture marked as current, counted from 0; the strip scrolls it into view. */
     index: { type: Number, required: true },
@@ -47,7 +47,7 @@ const { controller, view } = useController(createThumbnails, {
             @click="emit('select', position)"
         >
             <video
-                v-if="isVideo(image) && !(image.thumb ?? image.poster)"
+                v-if="isVideo(image) && !thumbnailOf(image)"
                 :src="firstFrame(image.src)"
                 preload="metadata"
                 muted
@@ -55,8 +55,9 @@ const { controller, view } = useController(createThumbnails, {
                 aria-hidden="true"
                 class="pointer-events-none aspect-[3/2] h-12 w-auto bg-black object-cover sm:h-14"
             />
-            <img v-else :src="image.thumb ?? image.poster ?? image.src" alt="" loading="lazy" draggable="false" class="aspect-[3/2] h-12 w-auto object-cover sm:h-14" />
-            <span v-if="isVideo(image)" class="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <img v-else-if="thumbnailOf(image)" :src="thumbnailOf(image)" alt="" loading="lazy" draggable="false" class="aspect-[3/2] h-12 w-auto object-cover sm:h-14" />
+            <span v-else aria-hidden="true" class="block aspect-[3/2] h-12 bg-black sm:h-14" />
+            <span v-if="isPlayable(image)" class="pointer-events-none absolute inset-0 flex items-center justify-center">
                 <span class="flex size-6 items-center justify-center rounded-full bg-black/55 text-white ring-1 ring-white/20 backdrop-blur-sm">
                     <Icon name="cape:solid:play" class="size-3 translate-x-px" />
                 </span>

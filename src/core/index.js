@@ -121,4 +121,4 @@ export { createHttpClient, httpClient } from './http/client.js';
 
 // ----- Gallery -----
 export { GALLERY_LABELS } from './gallery/labels.js';
-export { isVideo } from './gallery/media.js';
+export { isEmbed, isVideo } from './gallery/media.js';

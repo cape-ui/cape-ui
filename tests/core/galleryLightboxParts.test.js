@@ -30,6 +30,7 @@ test('a picture offers its listed sizes, or itself, under the best file name kno
     assert.deepEqual(downloadEntries({ src: 'charts/bay.png', filename: 'bay.png' }, true), [{ label: '', src: 'charts/bay.png', filename: 'bay.png' }]);
     assert.deepEqual(downloadEntries(CHART, false), []);
     assert.deepEqual(downloadEntries(null, true), []);
+    assert.deepEqual(downloadEntries({ type: 'embed', src: 'https://player.charts.test/embed/bay', poster: 'charts/bay.png' }, true), []);
 });
 
 test('a single file is saved at once and the button is busy meanwhile', async () => {

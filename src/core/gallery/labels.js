@@ -1,4 +1,4 @@
-import { isVideo } from './media.js';
+import { isPlayable } from './media.js';
 
 export const GALLERY_LABELS = {
     dialog: 'Image viewer',
@@ -30,5 +30,5 @@ export function format(template, values) {
 }
 
 export function itemLabel(text, item, position) {
-    return format(isVideo(item) ? text.video : text.image, { number: position + 1 });
+    return format(isPlayable(item) ? text.video : text.image, { number: position + 1 });
 }

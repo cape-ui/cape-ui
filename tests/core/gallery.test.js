@@ -143,7 +143,8 @@ test('with the full-screen view off a video plays on the stage and shows no capt
     const calls = [];
 
     gallery.video.bind({ paused: true, play: () => (calls.push('play'), Promise.resolve()), pause: () => calls.push('pause') });
-    assert.equal(gallery.view().playsInline, true);
+    assert.equal(gallery.view().inlineVideo, true);
+    assert.equal(gallery.view().playerShown, true);
     assert.equal(gallery.view().showPlayBadge, true);
 
     gallery.pointerDown(pointer(300));
@@ -152,6 +153,53 @@ test('with the full-screen view off a video plays on the stage and shows no capt
 
     gallery.video.listeners.play();
     assert.equal(gallery.view().showPlayBadge, false);
+});
+
+const TOUR = { type: 'embed', src: 'https://player.harbour.test/embed/tour?autoplay=1', poster: 'harbour/tour.jpg', caption: 'Harbour tour' };
+
+test('an embedded player shows its poster with the play badge until the stage is clicked', () => {
+    const { gallery } = mount({ images: [TOUR, ...HARBOUR] });
+
+    assert.equal(gallery.view().slides[1].shows, 'still');
+    assert.equal(gallery.view().showPlayBadge, true);
+    assert.equal(gallery.view().slides[1].ambient, null);
+
+    gallery.pointerDown(pointer(300));
+    gallery.pointerUp(pointer(300));
+    assert.equal(gallery.view().lightboxIndex, 0);
+    assert.equal(gallery.view().slides[1].shows, 'still');
+});
+
+test('with the full-screen view off an embedded player loads on the stage and unloads on stepping away', (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const { gallery } = mount({ images: [TOUR, ...HARBOUR], lightbox: false });
+
+    assert.equal(gallery.view().playerShown, false);
+    assert.equal(gallery.view().caption, 'Harbour tour');
+
+    gallery.pointerDown(pointer(300));
+    gallery.pointerUp(pointer(300));
+    assert.equal(gallery.view().slides[1].shows, 'embed');
+    assert.equal(gallery.view().playerShown, true);
+    assert.equal(gallery.view().inlineVideo, false);
+    assert.equal(gallery.view().showPlayBadge, false);
+
+    gallery.step(1);
+    gallery.sync();
+    assert.equal(gallery.view().slides[1].shows, 'still');
+
+    t.mock.timers.tick(SLIDE_DURATION);
+    gallery.step(-1);
+    gallery.sync();
+    t.mock.timers.tick(SLIDE_DURATION);
+    assert.equal(gallery.view().index, 0);
+    assert.equal(gallery.view().slides[1].shows, 'still');
+});
+
+test('an embedded player without a poster stands as a dark frame', () => {
+    const { gallery } = mount({ images: [{ type: 'embed', src: 'https://player.harbour.test/embed/quay' }, ...HARBOUR] });
+
+    assert.equal(gallery.view().slides[1].shows, 'blank');
 });
 
 test('a stage that appears with the first pictures is measured then', () => {

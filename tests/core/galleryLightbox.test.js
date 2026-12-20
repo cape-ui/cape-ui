@@ -253,6 +253,79 @@ test('a video in front offers no zoom and takes Space for itself', async (t) => 
     lightbox.destroy();
 });
 
+const FILM = { type: 'embed', src: 'https://player.regatta.test/embed/finish?autoplay=1', poster: 'regatta/finish-film.jpg', caption: 'Finish from the committee boat' };
+
+function frame() {
+    return { tagName: 'DIV', style: {}, getBoundingClientRect: () => ({ left: 0, top: 0, width: 640, height: 360 }) };
+}
+
+function grownIn(t) {
+    t.mock.timers.tick(16);
+    t.mock.timers.tick(16);
+    t.mock.timers.tick(350);
+}
+
+test('an embedded player waits for the play button, offers no zoom or download and unloads on leaving', async (t) => {
+    page(t);
+    const { lightbox, settings } = mount({ images: [FILM, ...REGATTA], autoplay: false });
+
+    settings.index = 0;
+    lightbox.sync();
+    lightbox.bindMedia(frame());
+    await settled();
+    grownIn(t);
+
+    assert.equal(lightbox.view().slides[1].kind, 'poster');
+    assert.equal(lightbox.view().slides[1].source, 'regatta/finish-film.jpg');
+    assert.equal(lightbox.view().currentIsPlayable, true);
+    assert.equal(lightbox.view().currentIsVideo, false);
+    assert.equal(lightbox.view().showPlayButton, true);
+    assert.deepEqual(lightbox.view().downloads, []);
+
+    lightbox.playVideo();
+    assert.equal(lightbox.view().slides[1].kind, 'embed');
+    assert.equal(lightbox.view().slides[1].source, FILM.src);
+    assert.equal(lightbox.view().showPlayButton, false);
+
+    lightbox.next();
+    lightbox.sync();
+    t.mock.timers.tick(400);
+    lightbox.sync();
+    assert.equal(lightbox.view().target, 1);
+    assert.equal(lightbox.view().slides[0].kind, 'poster');
+
+    lightbox.destroy();
+});
+
+test('an embedded player starts once the picture has grown into place, and not during a slideshow', async (t) => {
+    page(t);
+    const { lightbox, settings } = mount({ images: [REGATTA[0], FILM] });
+
+    settings.index = 1;
+    lightbox.sync();
+    lightbox.bindMedia(frame());
+    await settled();
+    assert.equal(lightbox.view().slides[1].kind, 'poster');
+
+    grownIn(t);
+    assert.equal(lightbox.view().slides[1].kind, 'embed');
+
+    lightbox.previous();
+    lightbox.sync();
+    t.mock.timers.tick(400);
+    lightbox.sync();
+    lightbox.toggleSlideshow();
+    t.mock.timers.tick(4000);
+    lightbox.sync();
+    t.mock.timers.tick(400);
+    lightbox.sync();
+    assert.equal(lightbox.view().target, 1);
+    assert.equal(lightbox.view().slides[1].kind, 'poster');
+    assert.equal(lightbox.view().slideshowPlaying, true);
+
+    lightbox.destroy();
+});
+
 test('a viewer removed while it closes hands the page back once, not twice', async (t) => {
     const { heard, root } = page(t);
     const { lockPageScroll, unlockPageScroll } = await import('../../src/core/behaviour/scrollLock.js');

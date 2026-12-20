@@ -32,6 +32,9 @@ const video = { type: 'video', src: './videos/flower.webm', caption: 'Bee on a f
 const media = [images[0], { ...video, poster: './videos/flower.jpg' }, images[3]];
 const inlineMedia = [video, images[6]];
 
+const tour = { type: 'embed', src: './player.html?autoplay=1', poster: 'https://picsum.photos/id/1011/1280/720', caption: 'Harbour tour' };
+const embeds = [tour, images[1], images[4]];
+
 const ambientMedia = [
     [1025, 'Pug in a blanket', 1000, 1500],
     [1062, 'Dog on a sofa', 1000, 1500],
@@ -86,6 +89,20 @@ function openFromList(index) {
                 <div class="space-y-1">
                     <p class="text-sm text-gray-600 dark:text-gray-400">Plays in place, lightbox off</p>
                     <Gallery id="inline" :images="inlineMedia" :lightbox="false" />
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-2">
+            <h2 class="text-base font-semibold">Embedded players</h2>
+            <div class="grid gap-4 sm:grid-cols-2">
+                <div class="space-y-1">
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Plays in the lightbox</p>
+                    <Gallery id="embeds" :images="embeds" />
+                </div>
+                <div class="space-y-1">
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Plays in place, lightbox off</p>
+                    <Gallery id="embeds-inline" :images="embeds" :lightbox="false" />
                 </div>
             </div>
         </section>

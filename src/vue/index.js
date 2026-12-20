@@ -153,7 +153,7 @@ export { formatDayRange, formatDisplay as formatDateTime, fromModel as parseDate
 export { lockPageScroll, unlockPageScroll } from '../core/behaviour/scrollLock.js';
 export { createHttpClient, httpClient } from '../core/http/client.js';
 export { GALLERY_LABELS } from '../core/gallery/labels.js';
-export { isVideo } from '../core/gallery/media.js';
+export { isEmbed, isVideo } from '../core/gallery/media.js';
 export { preloadImage } from '../core/gallery/preload.js';
 export { SELECT_VARIANTS, selectVariant } from '../core/styles/selectVariants.js';
 export { fieldClasses, textareaClasses, FIELD_SIZES } from '../core/styles/fieldStyles.js';

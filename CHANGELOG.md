@@ -2,6 +2,13 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
+## Unreleased
+
+- The gallery and the lightbox show a player of another site, such as YouTube or Vimeo: an entry
+  `{ type: 'embed', src, poster }` shows its poster with a play badge and loads the player only once
+  someone starts it, in the lightbox or, with `lightbox` off, on the stage. Stepping away unloads it.
+  `isEmbed(item)` tells such an entry.
+
 ## 1.1.2
 
 - On a phone the trash shows two-line rows, the original place and the day of deletion; a tap opens

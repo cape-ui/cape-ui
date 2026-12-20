@@ -275,7 +275,7 @@ these rules without one.
 | FilterPanel | `cape-filter-panel` |  |
 | FormField | `cape-form-field` `data-variant` `data-invalid` | `cape-form-field__head`, `cape-form-field__label`, `cape-form-field__required`, `cape-form-field__hint`, `cape-form-field__description`, `cape-form-field__control`, `cape-form-field__error` |
 | FormModal | `cape-form-modal` `data-state` | `cape-form-modal__footer` |
-| Gallery | `cape-gallery`, `cape-gallery-ambient` `data-ambient`, `cape-gallery-play-badge`, `cape-gallery-inline-arrow`, `cape-gallery-inline-controls` `data-playing`, `cape-gallery-inline-open` |  |
+| Gallery | `cape-gallery`, `cape-gallery-ambient` `data-ambient`, `cape-gallery-embed`, `cape-gallery-play-badge`, `cape-gallery-inline-arrow`, `cape-gallery-inline-controls` `data-playing`, `cape-gallery-inline-open` |  |
 | GlobalSearch | `cape-global-search` | `cape-global-search__hints` |
 | HoverCard | `cape-hover-card` | `cape-hover-card__panel` |
 | Icon | `cape-icon` `data-icon` |  |
@@ -283,7 +283,7 @@ these rules without one.
 | IconPicker | `cape-icon-picker` `data-state` `data-disabled` | `cape-icon-picker__panel`, `cape-icon-picker__grid`, `cape-icon-picker__option` `data-state`, `cape-icon-picker__empty`, `cape-icon-picker__trigger` |
 | InlineEdit | `cape-inline-edit` `data-state` `data-size` `data-error` | `cape-inline-edit__display`, `cape-inline-edit__pencil`, `cape-inline-edit__input`, `cape-inline-edit__save`, `cape-inline-edit__cancel`, `cape-inline-edit__refusal`, `cape-inline-edit__hint`, `cape-inline-edit__error` |
 | Kbd | `cape-kbd` |  |
-| Lightbox | `cape-gallery-lightbox`, `cape-gallery-image`, `cape-gallery-video`, `cape-gallery-arrow`, `cape-gallery-progress`, `cape-gallery-pill`, `cape-gallery-tool`, `cape-gallery-arrow-slot` |  |
+| Lightbox | `cape-gallery-lightbox`, `cape-gallery-image`, `cape-gallery-video`, `cape-gallery-embed-frame`, `cape-gallery-embed`, `cape-gallery-arrow`, `cape-gallery-progress`, `cape-gallery-pill`, `cape-gallery-tool`, `cape-gallery-arrow-slot` |  |
 | List | `cape-list` |  |
 | ListItem | `cape-list-item` | `cape-list-item__text`, `cape-list-item__label`, `cape-list-item__description` `data-variant`, `cape-list-item__value` |
 | Menu | `cape-menu` `data-state` | `cape-menu__panel` |

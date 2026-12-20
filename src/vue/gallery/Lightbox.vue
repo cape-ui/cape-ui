@@ -4,7 +4,7 @@ import { computed, ref } from 'vue';
 import { useVideo } from './composables/useVideo.js';
 import { GALLERY_LABELS, format, itemLabel } from '../../core/gallery/labels.js';
 import { createLightbox } from '../../core/gallery/lightbox.js';
-import { isVideo } from '../../core/gallery/media.js';
+import { EMBED_ALLOW, isVideo } from '../../core/gallery/media.js';
 import IconButton from '../actions/IconButton.vue';
 import { useController } from '../composables/useController.js';
 import { provideTeleportTarget } from '../context/teleportTarget.js';
@@ -12,7 +12,7 @@ import Thumbnails from './Thumbnails.vue';
 import VideoControls from './VideoControls.vue';
 
 const props = defineProps({
-    /** The pictures and videos. Each item: `{ src, thumb?, preview?, caption?, alt?, filename?, downloads?, type?, poster? }`; only `src` is required. */
+    /** The pictures and videos. Each item: `{ src, thumb?, preview?, caption?, alt?, filename?, downloads?, type?, poster? }`; only `src` is required. A player of another site is `{ type: 'embed', src, poster }` with the player's address as `src`. */
     images: { type: Array, required: true },
     /** The position of the open picture in `images`, counted from 0; `null` while closed. Set it to open the lightbox. */
     index: { type: Number, default: null },
@@ -32,7 +32,7 @@ const props = defineProps({
     originRadius: { type: Number, default: 12 },
     /** Shows the download button in the toolbar. */
     downloadable: { type: Boolean, default: true },
-    /** A video starts playing as soon as it comes to the front. */
+    /** A video or an embedded player starts playing as soon as it comes to the front. */
     autoplay: { type: Boolean, default: true },
     /** Your wording for buttons and screen readers, by the keys of `GALLERY_LABELS`; what you leave out stays English. */
     labels: { type: Object, default: () => ({}) },
@@ -125,7 +125,7 @@ defineExpose({ close: controller.close });
                     <div
                         v-for="slide in view.slides"
                         :key="slide.position"
-                        class="absolute inset-0 flex items-center justify-center"
+                        class="absolute inset-0 flex items-center justify-center [container-type:size]"
                         :class="[slidePadding(slide.image), slide.position === 0 ? 'z-10' : '']"
                         :style="{ transform: `translate3d(${slide.position * 100}%, 0, 0)` }"
                     >
@@ -162,6 +162,31 @@ defineExpose({ close: controller.close });
                             class="max-h-full max-w-full rounded-lg object-contain shadow-[0_30px_80px_-20px_rgb(0_0_0/0.75)]"
                             :style="view.neighbourStyle"
                         />
+                        <div
+                            v-else-if="slide.kind === 'poster' || slide.kind === 'embed'"
+                            :ref="slide.position === 0 ? controller.bindMedia : undefined"
+                            :key="slide.image.src"
+                            class="cape-gallery-embed-frame relative overflow-hidden rounded-lg bg-black shadow-[0_30px_80px_-20px_rgb(0_0_0/0.75)]"
+                            :class="slide.position === 0 ? 'cape-gallery-image will-change-transform' : ''"
+                            :style="slide.position === 0 ? view.currentStyle : view.neighbourStyle"
+                        >
+                            <iframe
+                                v-if="slide.kind === 'embed'"
+                                :src="slide.source"
+                                :title="slide.image.alt ?? slide.image.caption ?? itemLabel(text, slide.image, view.target)"
+                                :allow="EMBED_ALLOW"
+                                allowfullscreen
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                class="cape-gallery-embed size-full border-0"
+                            />
+                            <img
+                                v-else-if="slide.source"
+                                :src="slide.source"
+                                :alt="slide.position === 0 ? (slide.image.alt ?? slide.image.caption ?? '') : ''"
+                                draggable="false"
+                                class="pointer-events-none size-full object-cover"
+                            />
+                        </div>
                         <video
                             v-else-if="slide.kind === 'frame'"
                             :key="slide.image.src"
@@ -175,7 +200,7 @@ defineExpose({ close: controller.close });
                         />
 
                         <div
-                            v-if="slide.position === 0 && view.currentIsVideo"
+                            v-if="slide.position === 0 && view.currentIsPlayable"
                             class="pointer-events-none absolute inset-0 flex items-center justify-center"
                             :class="slidePadding(slide.image)"
                         >
@@ -201,7 +226,7 @@ defineExpose({ close: controller.close });
                 <span v-else aria-hidden="true" />
 
                 <div class="cape-gallery-pill flex items-center gap-0.5 rounded-full p-1">
-                    <IconButton v-if="!view.currentIsVideo" :label="view.zoomed ? text.zoomOut : view.zoomsToActualSize ? text.zoomActualSize : text.zoomIn" variant="plain" size="lg" class="cape-gallery-tool" @click="controller.toggleActualSize">
+                    <IconButton v-if="!view.currentIsPlayable" :label="view.zoomed ? text.zoomOut : view.zoomsToActualSize ? text.zoomActualSize : text.zoomIn" variant="plain" size="lg" class="cape-gallery-tool" @click="controller.toggleActualSize">
                         <Icon name="cape:solid:zoom-out" v-if="view.zoomed" />
                         <Icon name="cape:solid:zoom-in" v-else />
                     </IconButton>
@@ -332,6 +357,12 @@ defineExpose({ close: controller.close });
         .cape-gallery-arrow-slot {
             display: none;
         }
+    }
+
+    /* A player has no size of its own: it takes the widest 16:9 box the slide's padding leaves. */
+    .cape-gallery-embed-frame {
+        aspect-ratio: 16 / 9;
+        width: min(100cqw, 100cqh * 16 / 9);
     }
 
     .cape-gallery-progress {
