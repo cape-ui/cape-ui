@@ -251,6 +251,9 @@ All from `@cape-ui/cape-ui/vue`.
   - `pills`: Several answers, each a switch of its own
   <!-- /usage -->
   With `multiple` it becomes `pills` on its own; write `variant="pills"` only for single-answer pills.
+  An option's `count` shows as a badge beside its label. In a panel that can get narrow, such as a
+  sidebar, give the strip `collapsible`: it spans its container and drops the labels of options with
+  an `icon` once they do not fit, keeping icon and count.
 - Icons: `<Icon name="…">` and every `icon` prop read the set the application registers with
   `provideIcons()`. Glyphs the components draw themselves are named `cape:solid:<name>` or
   `cape:outline:<name>`, such as `cape:solid:x-mark`. Only the names listed in `BUILTIN_ICONS` exist;

@@ -3,7 +3,7 @@ import { computed, h, ref } from 'vue';
 import Icon from '../icons/Icon.vue';
 import Tooltip from '../overlays/Tooltip.vue';
 import { useTheme } from '../context/theme.js';
-import { createOptionStrip } from '../../core/selects/optionStrip.js';
+import { createOptionStrip, hasCount, showsIconOnly } from '../../core/selects/optionStrip.js';
 import { useController } from '../composables/useController.js';
 
 const props = defineProps({
@@ -28,6 +28,12 @@ const props = defineProps({
     size: { type: String, default: null },
     /** A dot marks what is taken. Off where the tint alone is enough. */
     marker: { type: Boolean, default: true },
+    /**
+     * The strip spans the width of its container, and once the labels no longer fit into it, options
+     * with an icon show only the icon and their count; the label becomes the tooltip. The labels
+     * return as soon as there is room for them again.
+     */
+    collapsible: { type: Boolean, default: false },
     /** Locks the whole strip and greys it out. A single option is closed off with its own `disabled`. */
     disabled: { type: Boolean, default: false },
     /** The accessible name of the strip: the question its options answer. */
@@ -69,6 +75,7 @@ const { controller, view } = useController(createOptionStrip, {
         multiple: props.multiple,
         clearable: props.clearable,
         disabled: props.disabled,
+        collapsible: props.collapsible,
         variant: variant.value,
     }),
     emit,
@@ -78,19 +85,26 @@ const { controller, view } = useController(createOptionStrip, {
 const { isTaken, closed, tabStop, pick } = controller;
 const slides = computed(() => view.value.slides);
 const surface = computed(() => view.value.surface);
+const collapsed = computed(() => view.value.collapsed);
+const stretch = computed(() => (props.collapsible && variant.value === 'segmented' ? 'flex-1 justify-center' : ''));
+
+function iconOnly(option) {
+    return showsIconOnly(option, collapsed.value);
+}
 </script>
 
 <template>
     <div
         ref="stripEl"
         class="cape-option-strip option-strip"
-        :class="[frame, slides ? 'relative' : '']"
+        :class="[frame, slides ? 'relative' : '', collapsible ? 'w-full' : '', stretch ? '*:flex-1' : '']"
         :role="multiple ? 'group' : 'radiogroup'"
         @keydown="controller.keydown"
         :aria-label="ariaLabel || undefined"
         :data-variant="variant"
         :data-size="size"
         :data-disabled="disabled || undefined"
+        :data-collapsed="collapsed || undefined"
     >
         <span
             v-if="slides && surface.shown"
@@ -108,7 +122,7 @@ const surface = computed(() => view.value.surface);
         ></span>
 
         <template v-for="option in options" :key="String(option.value)">
-            <Tooltip v-if="option.hideLabel" :text="option.label">
+            <Tooltip v-if="iconOnly(option)" :text="option.label">
                 <button
                     type="button"
                     :disabled="closed(option)"
@@ -118,11 +132,16 @@ const surface = computed(() => view.value.surface);
                     :aria-label="option.label"
                     :role="multiple ? undefined : 'radio'"
                     :data-state="isTaken(option.value) ? 'on' : 'off'"
-                    :class="['cape-option-strip__option', skin.base, option.icon ? scale.iconOnly : scale.option, isTaken(option.value) ? skin.on : skin.off, !slides && isTaken(option.value) ? skin.surface ?? '' : '', closed(option) ? 'cursor-not-allowed opacity-50' : '']"
+                    :class="['cape-option-strip__option', skin.base, stretch, option.icon ? scale.iconOnly : scale.option, isTaken(option.value) ? skin.on : skin.off, !slides && isTaken(option.value) ? skin.surface ?? '' : '', closed(option) ? 'cursor-not-allowed opacity-50' : '']"
                     @click="pick(option.value)"
                 >
                     <component :is="glyphOf(option)" v-if="option.icon" :name="glyphName(option)" class="shrink-0" :class="scale.glyph" />
                     <span v-else class="sr-only">{{ option.label }}</span>
+                    <span
+                        v-if="hasCount(option)"
+                        class="cape-option-strip__count font-accent shrink-0 rounded-cape-control text-center font-semibold tabular-nums"
+                        :class="[scale.count, isTaken(option.value) ? skin.countOn : skin.countOff]"
+                    >{{ option.count }}</span>
                 </button>
             </Tooltip>
 
@@ -136,7 +155,7 @@ const surface = computed(() => view.value.surface);
                 :aria-checked="multiple ? undefined : (isTaken(option.value) ? 'true' : 'false')"
                 :role="multiple ? undefined : 'radio'"
                 :data-state="isTaken(option.value) ? 'on' : 'off'"
-                :class="['cape-option-strip__option', skin.base, scale.option, isTaken(option.value) ? skin.on : skin.off, !slides && isTaken(option.value) ? skin.surface ?? '' : '', closed(option) ? 'cursor-not-allowed opacity-50' : '']"
+                :class="['cape-option-strip__option', skin.base, stretch, scale.option, isTaken(option.value) ? skin.on : skin.off, !slides && isTaken(option.value) ? skin.surface ?? '' : '', closed(option) ? 'cursor-not-allowed opacity-50' : '']"
                 @click="pick(option.value)"
             >
                 <span
@@ -144,8 +163,12 @@ const surface = computed(() => view.value.surface);
                     class="cape-option-strip__marker h-1.5 w-1.5 shrink-0 rounded-full bg-cape-primary-600 dark:bg-cape-primary-400"
                 ></span>
                 <component :is="glyphOf(option)" v-if="option.icon" :name="glyphName(option)" class="shrink-0" :class="scale.glyph" />
-                {{ option.label }}
-                <span v-if="option.count !== undefined" class="font-normal tabular-nums">{{ option.count }}</span>
+                <span :class="collapsible ? 'whitespace-nowrap' : ''">{{ option.label }}</span>
+                <span
+                    v-if="hasCount(option)"
+                    class="cape-option-strip__count font-accent shrink-0 rounded-cape-control text-center font-semibold tabular-nums"
+                    :class="[scale.count, isTaken(option.value) ? skin.countOn : skin.countOff]"
+                >{{ option.count }}</span>
             </button>
             </Hinted>
         </template>

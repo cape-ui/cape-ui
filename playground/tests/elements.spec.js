@@ -524,6 +524,32 @@ test.describe('elements in a plain HTML page', () => {
         expect(found.width).toBeGreaterThan(40);
     });
 
+    test('a collapsible strip gives its labels way to icons when narrow and takes them back when wide', async ({ page }) => {
+        await page.evaluate(() => {
+            document.body.insertAdjacentHTML('beforeend', '<div id="dock" style="width:400px"><cape-option-strip id="sails" collapsible value="jib" aria-label="Sail"></cape-option-strip></div>');
+            document.getElementById('sails').options = [
+                { value: 'jib', label: 'Jib sails', icon: 'cape:outline:document-text', count: 12 },
+                { value: 'main', label: 'Mainsails', icon: 'cape:solid:clock', count: 3 },
+            ];
+        });
+
+        const strip = page.locator('#sails .cape-option-strip');
+        const dock = (width) => page.locator('#dock').evaluate((element, to) => { element.style.width = to; }, width);
+
+        await expect(strip.getByText('Jib sails')).toBeVisible();
+        await expect(strip.locator('.cape-option-strip__count').first()).toHaveText('12');
+
+        await dock('120px');
+        await expect(strip).toHaveAttribute('data-collapsed');
+        await expect(strip.getByText('Jib sails')).toHaveCount(0);
+        await expect(strip.getByRole('radio', { name: 'Jib sails' })).toBeVisible();
+        await expect(strip.locator('.cape-option-strip__count')).toHaveText(['12', '3']);
+
+        await dock('400px');
+        await expect(strip).not.toHaveAttribute('data-collapsed');
+        await expect(strip.getByText('Jib sails')).toBeVisible();
+    });
+
     test('text between the tags loses the line breaks and indent of the markup', async ({ page }) => {
         await page.evaluate(() => {
             document.body.insertAdjacentHTML('beforeend', '<cape-badge id="spaced">\n        Low\n        tide\n    </cape-badge>');
