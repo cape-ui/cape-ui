@@ -30,7 +30,7 @@ const images = photos.map(([id, caption, width, height]) => ({
 const video = { type: 'video', src: './videos/flower.webm', caption: 'Bee on a flower', filename: 'bee-on-a-flower.webm' };
 
 const media = [images[0], { ...video, poster: './videos/flower.jpg' }, images[3]];
-const inlineMedia = [video, images[6]];
+const inlineMedia = [{ ...video, poster: './videos/flower.jpg' }, images[6]];
 
 const tour = { type: 'embed', src: './player.html?autoplay=1', poster: 'https://picsum.photos/id/1011/1280/720', caption: 'Harbour tour' };
 const short = { type: 'embed', src: './player.html?autoplay=1', poster: 'https://picsum.photos/id/1025/720/1280', aspect: '9 / 16', caption: 'Pug, upright' };

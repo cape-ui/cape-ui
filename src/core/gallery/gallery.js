@@ -149,10 +149,21 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
             return;
         }
 
-        const src = stillOf(image);
-        const size = measureImage(src, event.target);
+        remember(stillOf(image), measureImage(stillOf(image), event.target));
+    }
 
-        if (size) {
+    function videoLoaded(image, event) {
+        const { videoWidth: width, videoHeight: height } = event.target;
+
+        if (read().fit === 'ambient' && stillOf(image) && width > 0 && height > 0) {
+            remember(stillOf(image), { width, height });
+        }
+    }
+
+    function remember(src, size) {
+        const known = store.get().measured[src];
+
+        if (size && (known?.width !== size.width || known?.height !== size.height)) {
             store.set({ measured: { ...store.get().measured, [src]: size } });
         }
     }
@@ -311,6 +322,7 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
         step: slider.step,
         goTo: slider.goTo,
         stillLoaded,
+        videoLoaded,
         pointerDown,
         pointerMove,
         pointerUp,

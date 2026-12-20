@@ -1,5 +1,5 @@
 import { ambientAxis, ambientStyle, cropsToFrame } from './ambient.js';
-import { isEmbed, isVideo, playerFrame, playerRatio, stillOf } from './media.js';
+import { isEmbed, playerFrame, playerRatio, stillOf } from './media.js';
 
 export function stageFit(fit, size, ratio) {
     if (fit === 'cover') {
@@ -12,7 +12,7 @@ export function stageFit(fit, size, ratio) {
 export function stageAmbient(fit, image, size, ratio) {
     const edge = stillOf(image);
 
-    if (fit !== 'ambient' || !image || isVideo(image) || !edge || !size || cropsToFrame(size, ratio)) {
+    if (fit !== 'ambient' || !image || !edge || !size || cropsToFrame(size, ratio)) {
         return null;
     }
 

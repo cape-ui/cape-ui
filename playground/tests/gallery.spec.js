@@ -445,6 +445,22 @@ test.describe('video', () => {
         await expect(lightbox(page)).toBeVisible();
     }
 
+    test('fills the bars beside a video from its poster, before and while it plays on the stage', async ({ page }) => {
+        await media(page).getByRole('button', { name: 'Video 2' }).click();
+        await media(page).locator('[style*="transition: none"]').first().waitFor();
+        const still = media(page).locator('[style*="translate3d(0%"]');
+
+        await expect(still).toHaveAttribute('data-ambient', 'y');
+        await expect(still).toHaveAttribute('style', /--cape-gallery-ambient-image: url\("\.\/videos\/flower\.jpg"\)/);
+
+        await inline(page).scrollIntoViewIfNeeded();
+        const playing = inline(page).locator('[style*="translate3d(0%"]');
+
+        await expect(playing).toHaveAttribute('data-ambient', 'y');
+        await expect(playing).toHaveAttribute('style', /--cape-gallery-ambient-bar: 7\.813%/);
+        await expect(inline(page).getByLabel('Bee on a flower')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    });
+
     test('names a video in the thumbnail strip', async ({ page }) => {
         const thumbnails = media(page).locator('.cape-gallery-thumbnails button');
 

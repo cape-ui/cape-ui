@@ -69,11 +69,32 @@ test('a loaded picture is measured for its bars and the measure is kept', () => 
     assert.equal(knownSize({ src: 'harbour/mast.jpg' }).width, 600);
 });
 
-test('ambient bars stand beside a picture that leaves room, never beside a video', () => {
+test('ambient bars stand beside a picture that leaves room, and beside a video from its poster', () => {
     assert.equal(stageAmbient('ambient', HARBOUR[1], PORTRAIT, 1.5).axis, 'x');
     assert.equal(stageAmbient('ambient', HARBOUR[1], NEAR_STAGE, 1.5), null);
-    assert.equal(stageAmbient('ambient', HARBOUR[2], PORTRAIT, 1.5), null);
+    assert.equal(stageAmbient('ambient', HARBOUR[2], PORTRAIT, 1.5).style['--cape-gallery-ambient-image'], 'url("harbour/ferry.jpg")');
+    assert.equal(stageAmbient('ambient', { src: 'harbour/ferry.mp4', type: 'video' }, PORTRAIT, 1.5), null);
     assert.equal(stageAmbient('contain', HARBOUR[1], PORTRAIT, 1.5), null);
+});
+
+test('a video playing on the stage takes its bars from its own measure, beside its poster', () => {
+    const upright = { src: 'harbour/crane.mp4', type: 'video', poster: 'harbour/crane.jpg' };
+    const { gallery } = mount({ images: [upright, ...HARBOUR], lightbox: false });
+
+    assert.equal(gallery.view().slides[1].shows, 'video');
+    assert.equal(gallery.view().slides[1].ambient, null);
+
+    gallery.videoLoaded(upright, { target: { videoWidth: 720, videoHeight: 1280 } });
+    assert.equal(gallery.view().slides[1].ambient.axis, 'x');
+    assert.match(gallery.view().slides[1].ambient.style['--cape-gallery-ambient-image'], /harbour\/crane\.jpg/);
+
+    gallery.videoLoaded(upright, { target: { videoWidth: 1500, videoHeight: 1000 } });
+    assert.equal(gallery.view().slides[1].ambient, null);
+    assert.equal(gallery.view().slides[1].fit, 'cover');
+
+    const plain = mount({ images: [upright, ...HARBOUR], lightbox: false, fit: 'contain' }).gallery;
+    plain.videoLoaded(upright, { target: { videoWidth: 720, videoHeight: 1280 } });
+    assert.equal(plain.view().slides[1].ambient, null);
 });
 
 test('the view holds the current picture between its neighbours', () => {

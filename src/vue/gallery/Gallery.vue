@@ -98,9 +98,10 @@ const video = useVideo(controller.video);
                         :aria-label="slide.image.alt ?? slide.image.caption ?? undefined"
                         preload="metadata"
                         playsinline
-                        class="size-full bg-black"
-                        :class="fit === 'cover' ? 'object-cover' : 'object-contain'"
+                        class="size-full"
+                        :class="[slide.fit === 'cover' ? 'object-cover' : 'object-contain', slide.ambient ? '' : 'bg-black']"
                         v-on="video.listeners"
+                        @loadedmetadata="controller.videoLoaded(slide.image, $event)"
                     />
                     <div
                         v-else-if="slide.player"

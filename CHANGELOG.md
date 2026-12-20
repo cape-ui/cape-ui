@@ -8,6 +8,8 @@ Within 1.x a minor version may change options, events and class names. Such chan
   video, and stays 16:9 without it. On the stage it stands in a frame of that shape inside the
   unchanged stage, with the space beside it filled from the poster's edge under `fit="ambient"`;
   before, the player filled the stage and drew its own black bars, and the poster had grey ones.
+- A video with a `poster` gets the bars of `fit="ambient"` from it on the stage, before and while it
+  plays, instead of grey bars beside the poster and black ones beside the playing video.
 
 ## 1.1.6
 
