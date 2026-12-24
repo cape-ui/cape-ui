@@ -309,7 +309,8 @@ export const NAV_TREE_ITEMS = {
 
 /**
  * What stands before the entries of a group. `rail` is the line behind them, `mark` the shape at each
- * entry with its colour in `idle` and `current`, `path` the line on the way down to the current entry.
+ * entry with its colour in `idle` and `current`, `path` the line on the way down to the current entry,
+ * `row` classes for the whole entry and `item` for its link.
  * Every shape hangs on `--cape-nav-at`, the middle of the group's icon.
  */
 export const NAV_TREE_LIST_STYLES = {
@@ -332,7 +333,8 @@ export const NAV_TREE_LIST_STYLES = {
         mark: 'left-[calc(var(--cape-nav-at)-0.5px)] w-[13px] rounded-bl-[0.5rem] border-b border-l',
         idle: 'top-[calc(50%-10px)] h-[10px] border-(--cape-nav-line)',
         current: 'top-0 h-1/2 border-[var(--cape-nav-branch,var(--cape-nav-mark))]',
-        item: '[--cape-nav-from:calc(var(--cape-nav-at)+14px)] relative before:absolute before:inset-y-0 before:right-full before:w-(--cape-nav-from)',
+        row: '[--cape-nav-from:calc(var(--cape-nav-at)+14px)]',
+        item: 'before:absolute before:inset-y-0 before:right-full before:w-(--cape-nav-from)',
     },
     rings: {
         rail: '[--cape-nav-above:var(--cape-nav-rail,var(--cape-nav-line))] [--cape-nav-below:var(--cape-nav-rail,var(--cape-nav-line))] left-[calc(var(--cape-nav-at)-0.5px)] top-0 -bottom-px w-px bg-[linear-gradient(var(--cape-nav-above)_calc(50%-6px),transparent_0_calc(50%+6px),var(--cape-nav-below)_0)] group-first/entry:[--cape-nav-above:transparent] group-last/entry:bottom-0 group-last/entry:[--cape-nav-below:transparent]',
@@ -346,6 +348,9 @@ export const NAV_TREE_LIST_STYLES = {
         current: 'bg-(--cape-nav-mark)',
     },
 };
+
+/** The surface behind a row that has grown to show its whole text, over what stands beside the navigation. */
+export const NAV_TREE_GROWN = 'data-grown:before:bg-white data-grown:before:shadow-lg data-grown:before:ring-1 data-grown:before:ring-cape-neutral-200 dark:data-grown:before:bg-cape-neutral-900 dark:data-grown:before:ring-white/10';
 
 /** The surface under the current entry. `:where()` keeps it weaker than a class in `items.active`. */
 export const NAV_TREE_HIGHLIGHTS = {

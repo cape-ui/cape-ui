@@ -12,6 +12,7 @@ export * from './styles/selectVariants.js';
 export { spawnRipple, attachRipple, delegateRipple } from './behaviour/ripple.js';
 export { delegatePress } from './behaviour/press.js';
 export { lockPageScroll, unlockPageScroll } from './behaviour/scrollLock.js';
+export { createRowGrowth } from './behaviour/rowGrowth.js';
 export { createSortableTiles } from './behaviour/sortableTiles.js';
 export { isMac, modifierKey } from './behaviour/platform.js';
 
@@ -50,7 +51,6 @@ export { createScrollHold } from './overlays/scrollHold.js';
 export { createSheet } from './overlays/sheet.js';
 export { createToastQueue } from './overlays/toasts.js';
 export { createTooltip } from './overlays/tooltip.js';
-export { createCutTextTooltip } from './overlays/cutTextTooltip.js';
 export { createCollapsible } from './display/collapsible.js';
 export { createSwipeRow } from './display/swipeRow.js';
 export { createTabs } from './display/tabs.js';

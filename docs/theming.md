@@ -295,7 +295,7 @@ these rules without one.
 | MoveModal |  | `cape-file-manager__move-failed` |
 | MultiCombobox | `cape-multi-combobox` `data-variant` `data-size` `data-state` `data-count` | `cape-multi-combobox__trigger`, `cape-multi-combobox__search`, `cape-multi-combobox__list`, `cape-multi-combobox__loading`, `cape-multi-combobox__heading`, `cape-multi-combobox__option` `data-state`, `cape-multi-combobox__empty`, `cape-multi-combobox__clear-option` |
 | MultiSelect | `cape-multi-select` `data-variant` `data-size` `data-state` `data-count` | `cape-multi-select__trigger`, `cape-multi-select__list`, `cape-multi-select__option` `data-state`, `cape-multi-select__empty`, `cape-multi-select__clear-option` |
-| NavTree | `cape-nav-tree` `data-size` `data-list-style` `data-highlight` `data-group-surface` | `cape-nav-tree__group` `data-state`, `cape-nav-tree__heading`, `cape-nav-tree__icon`, `cape-nav-tree__items`, `cape-nav-tree__item` `data-state`, `cape-nav-tree__description`, `cape-nav-tree__badge`, `cape-nav-tree__rail`, `cape-nav-tree__mark` |
+| NavTree | `cape-nav-tree` `data-size` `data-list-style` `data-highlight` `data-group-surface` | `cape-nav-tree__group` `data-state`, `cape-nav-tree__heading`, `cape-nav-tree__icon`, `cape-nav-tree__items`, `cape-nav-tree__item` `data-state`, `cape-nav-tree__description`, `cape-nav-tree__badge`, `cape-nav-tree__rail`, `cape-nav-tree__mark`, `cape-nav-tree__row` |
 | NumberField | `cape-number-field` `data-variant` `data-size` `data-disabled` | `cape-number-field__step`, `cape-number-field__affix` |
 | OptionStrip | `cape-option-strip` `data-variant` `data-size` `data-disabled` `data-collapsed` | `cape-option-strip__surface`, `cape-option-strip__option` `data-state`, `cape-option-strip__count`, `cape-option-strip__marker` |
 | PageFooter | `cape-page-footer` | `cape-page-footer__start`, `cape-page-footer__end` |
@@ -331,8 +331,7 @@ these rules without one.
 | ThemeToggle | `cape-theme-toggle` `data-state` |  |
 | Thumbnails | `cape-gallery-thumbnails`, `cape-gallery-thumbnail` `data-position`, `cape-gallery-thumbnail-active` `data-position` |  |
 | ToastHost | `cape-toasts`, `cape-toast` `data-variant` | `cape-toast__rail`, `cape-toast__icon`, `cape-toast__title`, `cape-toast__message`, `cape-toast__action`, `cape-toast__close`, `cape-toast__timer` |
-| Tooltip | `cape-tooltip` `data-state` |  |
-| TooltipTip |  | `cape-tooltip__tip` `data-placement`, `cape-tooltip__arrow` |
+| Tooltip | `cape-tooltip` `data-state` | `cape-tooltip__tip` `data-placement`, `cape-tooltip__arrow` |
 | TrashView |  | `cape-file-manager__compact-trash` |
 | TreeSelect | `cape-tree-select` `data-state` `data-disabled` | `cape-tree-select__trigger` `data-variant` `data-size`, `cape-tree-select__clear`, `cape-tree-select__menu`, `cape-tree-select__search`, `cape-tree-select__list`, `cape-tree-select__heading`, `cape-tree-select__option` `data-state`, `cape-tree-select__footer` |
 | VideoControls | `cape-gallery-video-controls`, `cape-gallery-tool`, `cape-gallery-volume` |  |
@@ -409,7 +408,7 @@ key by key, so a theme adds or replaces one entry and keeps the rest.
 | `skeleton` |  | `surface` | Skeleton |
 | `alert` | `variant: 'neutral'` `size: 'md'` | `base` `sizes` `variants` `tint` `colors` | Alert |
 | `formField` | `variant: 'caption'` | `variants` | FormField |
-| `tooltip` |  | `surface` `arrow` | TooltipTip |
+| `tooltip` |  | `surface` `arrow` | Tooltip |
 | `card` | `mediaRatio` |  | CardMedia |
 | `modal` | `size: 'md'` | `sizes` `surface` `divider` | Modal |
 | `chatPrompt` |  | `surface` `field` | ChatPrompt |
@@ -424,7 +423,7 @@ key by key, so a theme adds or replaces one entry and keeps the rest.
 | `editButton` | `size: 'sm'` | `sizes` | EditButton |
 | `progress` | `variant: 'primary'` `size: 'sm'` | `variants` `tint` `colors` `sizes` | Progress |
 | `avatar` | `size: 'md'` | `sizes` | Avatar |
-| `navTree` | `size: 'md'` `listStyle: 'none'` `highlight: 'soft'` `highlightColor: 'primary'` `textColor: 'primary'` `groupSurface: 'none'` `headings: 'strong'` | `sizes` `items` `listStyles` `highlights` `highlightColors` `textColors` `tint` `colors` `groupSurfaces` `headingStyles` | NavTree |
+| `navTree` | `size: 'md'` `listStyle: 'none'` `highlight: 'soft'` `highlightColor: 'primary'` `textColor: 'primary'` `groupSurface: 'none'` `headings: 'strong'` | `sizes` `items` `grown` `listStyles` `highlights` `highlightColors` `textColors` `tint` `colors` `groupSurfaces` `headingStyles` | NavTree |
 
 <!-- /theming -->
 

@@ -22,7 +22,7 @@ function firstWithArea(element) {
 }
 
 // Wrappers such as a menu's `display: contents` root take no space; measuring one would put the tip in the window's corner.
-function measuredIn(trigger) {
+function anchorOf(trigger) {
     return firstWithArea(trigger.children.length === 1 ? trigger.firstElementChild : trigger);
 }
 
@@ -30,10 +30,9 @@ function measuredIn(trigger) {
  * The behaviour of a tooltip, free of any framework.
  *
  * `read` returns the current settings: `text`, `placement` and `delay`. `elements` returns the
- * rendered `trigger` and `tip`, and `anchor` where the tip stands beside another element than the one
- * found in the trigger. The host calls `sync()` whenever a setting behind `observed()` changes.
+ * rendered `trigger` and `tip`. The host calls `sync()` whenever a setting behind `observed()` changes.
  *
- * @param {{read: () => object, elements?: {trigger?: () => HTMLElement|null, anchor?: () => HTMLElement|null, tip?: () => HTMLElement|null}, afterRender?: (callback: () => void) => void}} host
+ * @param {{read: () => object, elements?: {trigger?: () => HTMLElement|null, tip?: () => HTMLElement|null}, afterRender?: (callback: () => void) => void}} host
  */
 export function createTooltip({ read, elements = {}, afterRender = deferred }) {
     // `ready` is set on first show, so a provided target that is still rendering when the tooltip mounts exists by then.
@@ -43,12 +42,6 @@ export function createTooltip({ read, elements = {}, afterRender = deferred }) {
     let openedBy = null;
     let pressed = false;
     let domObserver = null;
-
-    function anchorOf(trigger) {
-        const anchor = elements.anchor?.();
-
-        return anchor && hasArea(anchor) ? anchor : measuredIn(trigger);
-    }
 
     function view() {
         const state = store.get();

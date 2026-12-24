@@ -3,10 +3,9 @@ import Icon from '../icons/Icon.vue';
 import { createNavTree, groupKey } from '../../core/layout/navTree.js';
 import { tintOf } from '../../core/theme/tint.js';
 import { useController } from '../composables/useController.js';
-import { createCutTextTooltip } from '../../core/overlays/cutTextTooltip.js';
+import { createRowGrowth } from '../../core/behaviour/rowGrowth.js';
 import Badge from '../display/Badge.vue';
-import TooltipTip from '../overlays/TooltipTip.vue';
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted } from 'vue';
 import { useTheme } from '../context/theme.js';
 import { useTranslator } from '../context/translator.js';
 
@@ -58,16 +57,17 @@ const { t } = useTranslator();
 
 const { controller, view } = useController(createNavTree, { read: () => props, emit });
 
-const tipRef = ref(null);
-const { controller: hint, view: hintView } = useController(createCutTextTooltip, {
-    read: () => ({ placement: 'right', delay: 80 }),
-    elements: { tip: () => tipRef.value?.element },
-});
-const hintEvents = { mouseenter: hint.mouseEnter, mouseleave: hint.mouseLeave, focusin: hint.focusIn, focusout: hint.focusOut, pointerdown: hint.pointerDown };
+const growth = createRowGrowth();
+const growthEvents = { mouseenter: growth.mouseEnter, mouseleave: growth.mouseLeave, focusin: growth.focusIn, focusout: growth.focusOut };
 
-// A finger has no tooltip, so a long text takes further lines there and its row grows.
+onMounted(growth.mount);
+onBeforeUnmount(growth.destroy);
+
+const ROW = "cape-nav-tree__row relative motion-safe:data-grown:transition-[width] data-grown:duration-[var(--cape-duration-fast)] data-grown:ease-out data-grown:before:absolute data-grown:before:inset-y-0 data-grown:before:right-[var(--cape-nav-inset,0px)] data-grown:before:left-[max(var(--cape-nav-inset,0px),var(--cape-nav-from,0px))] data-grown:before:rounded-cape-control data-grown:before:content-['']";
+
+// A finger cannot rest on a row to let it grow, so a long text takes further lines there.
 const TEXT = 'truncate [@media(hover:none)]:wrap-anywhere [@media(hover:none)]:whitespace-normal';
-const GROWING_ROW = '[@media(hover:none)]:h-auto [@media(hover:none)]:py-1';
+const WRAPPING = '[@media(hover:none)]:h-auto [@media(hover:none)]:py-1';
 
 const chosen = (option) => props[option] ?? theme[option];
 
@@ -106,7 +106,7 @@ function isCurrent(item) {
 
 function itemClasses(group, item) {
     return [
-        item.description ? scale.value.tall : [scale.value.row, GROWING_ROW],
+        item.description ? scale.value.tall : [scale.value.row, WRAPPING],
         isIndented(group) ? '[--cape-nav-start:var(--cape-nav-indent)]' : '',
         group.label ? marker.value.item : '',
         isCurrent(item) ? [theme.items.active, highlight.value.item] : headingStyle.value.inactive ?? theme.items.inactive,
@@ -130,58 +130,57 @@ function badgeVariant(item) {
         :aria-label="label ?? t('Navigation')"
     >
         <div v-for="(group, at) in groups" :key="groupKey(group) || at" class="cape-nav-tree__group" :class="group.label ? surface : ''" :data-state="view.isOpen(group) ? 'open' : 'closed'">
-            <component
-                :is="view.folds(group) ? 'button' : 'p'"
-                v-if="group.label"
-                :type="view.folds(group) ? 'button' : undefined"
-                class="cape-nav-tree__heading mx-[var(--cape-nav-inset,0px)] flex items-center gap-2 px-[calc(0.75rem-var(--cape-nav-inset,0px))]"
-                :class="[
-                    scale.row,
-                    GROWING_ROW,
-                    headingStyle.heading,
-                    view.folds(group) ? 'w-[calc(100%-2*var(--cape-nav-inset,0px))] rounded-cape-control text-left transition-colors hover:bg-cape-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cape-primary-500 dark:hover:bg-white/5' : '',
-                ]"
-                :aria-expanded="view.folds(group) ? view.isOpen(group) : undefined"
-                v-on="hintEvents"
-                @click="controller.toggle(group)"
-            >
-                <span v-if="view.hasGroupIcons" class="cape-nav-tree__icon mr-1 size-(--cape-nav-glyph) shrink-0 text-cape-neutral-500 dark:text-cape-neutral-400">
-                    <Icon v-if="group.icon" :name="group.icon" class="size-full" />
-                </span>
-                <span class="min-w-0 flex-1" :class="TEXT">{{ group.label }}</span>
-                <Icon v-if="view.folds(group)" name="cape:solid:chevron-down" class="h-4 w-4 shrink-0 text-cape-neutral-400 transition-transform duration-200 ease-out motion-reduce:transition-none dark:text-cape-neutral-500" :class="view.isOpen(group) ? 'rotate-180' : ''" />
-            </component>
+            <div v-if="group.label">
+                <div :class="[ROW, theme.grown]" v-on="growthEvents">
+                    <component
+                        :is="view.folds(group) ? 'button' : 'p'"
+                        :type="view.folds(group) ? 'button' : undefined"
+                        class="cape-nav-tree__heading relative mx-[var(--cape-nav-inset,0px)] flex items-center gap-2 px-[calc(0.75rem-var(--cape-nav-inset,0px))]"
+                        :class="[
+                            scale.row,
+                            WRAPPING,
+                            headingStyle.heading,
+                            view.folds(group) ? 'w-[calc(100%-2*var(--cape-nav-inset,0px))] rounded-cape-control text-left transition-colors hover:bg-cape-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cape-primary-500 dark:hover:bg-white/5' : '',
+                        ]"
+                        :aria-expanded="view.folds(group) ? view.isOpen(group) : undefined"
+                        @click="controller.toggle(group)"
+                    >
+                        <span v-if="view.hasGroupIcons" class="cape-nav-tree__icon mr-1 size-(--cape-nav-glyph) shrink-0 text-cape-neutral-500 dark:text-cape-neutral-400">
+                            <Icon v-if="group.icon" :name="group.icon" class="size-full" />
+                        </span>
+                        <span class="min-w-0 flex-1" :class="TEXT">{{ group.label }}</span>
+                        <Icon v-if="view.folds(group)" name="cape:solid:chevron-down" class="h-4 w-4 shrink-0 text-cape-neutral-400 transition-transform duration-200 ease-out motion-reduce:transition-none dark:text-cape-neutral-500" :class="view.isOpen(group) ? 'rotate-180' : ''" />
+                    </component>
+                </div>
+            </div>
 
             <ul v-show="view.isOpen(group)" class="cape-nav-tree__items flex flex-col gap-px">
-                <li v-for="(item, index) in group.items" :key="item.href" class="group/entry relative" :class="isCurrent(item) ? highlight.entry : ''">
-                    <a
-                        :href="item.href"
-                        class="cape-nav-tree__item mr-[var(--cape-nav-inset,0px)] ml-[max(var(--cape-nav-inset,0px),var(--cape-nav-from,0px))] flex items-center gap-2 rounded-cape-control pr-[calc(0.75rem-var(--cape-nav-inset,0px))] pl-[calc(var(--cape-nav-start,0.75rem)-max(var(--cape-nav-inset,0px),var(--cape-nav-from,0px)))] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cape-primary-500"
-                        :class="itemClasses(group, item)"
-                        :aria-current="isCurrent(item) ? 'page' : undefined"
-                        :data-state="isCurrent(item) ? 'active' : 'inactive'"
-                        v-on="hintEvents"
-                        @click="emit('navigate', item, $event)"
-                    >
-                        <span v-if="view.hasIcons(group)" class="cape-nav-tree__icon mr-1 size-(--cape-nav-glyph) shrink-0" :class="isCurrent(item) ? '' : 'text-cape-neutral-500 dark:text-cape-neutral-400'">
-                            <Icon v-if="item.icon" :name="item.icon" class="size-full" />
-                        </span>
-                        <span class="min-w-0 flex-1">
-                            <span class="block" :class="TEXT">{{ item.label }}</span>
-                            <span v-if="item.description" class="cape-nav-tree__description block font-normal" :class="[TEXT, scale.description, isCurrent(item) ? 'opacity-80' : 'text-cape-neutral-500 dark:text-cape-neutral-400']">{{ item.description }}</span>
-                        </span>
-                        <Badge v-if="item.badge" class="cape-nav-tree__badge shrink-0" :variant="badgeVariant(item)">{{ item.badge }}</Badge>
-                    </a>
-                    <template v-if="group.label && isMarked">
-                        <span v-if="marker.rail" aria-hidden="true" class="cape-nav-tree__rail pointer-events-none absolute" :class="[marker.rail, view.leadsToCurrent(group, index) ? marker.path : '']"></span>
-                        <span aria-hidden="true" class="cape-nav-tree__mark pointer-events-none absolute" :class="[marker.mark, isCurrent(item) ? marker.current : marker.idle]"></span>
-                    </template>
+                <li v-for="(item, index) in group.items" :key="item.href" class="group/entry" :class="isCurrent(item) ? highlight.entry : ''">
+                    <div :class="[ROW, theme.grown, group.label ? marker.row : '']" v-on="growthEvents">
+                        <a
+                            :href="item.href"
+                            class="cape-nav-tree__item relative mr-[var(--cape-nav-inset,0px)] ml-[max(var(--cape-nav-inset,0px),var(--cape-nav-from,0px))] flex items-center gap-2 rounded-cape-control pr-[calc(0.75rem-var(--cape-nav-inset,0px))] pl-[calc(var(--cape-nav-start,0.75rem)-max(var(--cape-nav-inset,0px),var(--cape-nav-from,0px)))] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cape-primary-500"
+                            :class="itemClasses(group, item)"
+                            :aria-current="isCurrent(item) ? 'page' : undefined"
+                            :data-state="isCurrent(item) ? 'active' : 'inactive'"
+                            @click="emit('navigate', item, $event)"
+                        >
+                            <span v-if="view.hasIcons(group)" class="cape-nav-tree__icon mr-1 size-(--cape-nav-glyph) shrink-0" :class="isCurrent(item) ? '' : 'text-cape-neutral-500 dark:text-cape-neutral-400'">
+                                <Icon v-if="item.icon" :name="item.icon" class="size-full" />
+                            </span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block" :class="TEXT">{{ item.label }}</span>
+                                <span v-if="item.description" class="cape-nav-tree__description block font-normal" :class="[TEXT, scale.description, isCurrent(item) ? 'opacity-80' : 'text-cape-neutral-500 dark:text-cape-neutral-400']">{{ item.description }}</span>
+                            </span>
+                            <Badge v-if="item.badge" class="cape-nav-tree__badge shrink-0" :variant="badgeVariant(item)">{{ item.badge }}</Badge>
+                        </a>
+                        <template v-if="group.label && isMarked">
+                            <span v-if="marker.rail" aria-hidden="true" class="cape-nav-tree__rail pointer-events-none absolute" :class="[marker.rail, view.leadsToCurrent(group, index) ? marker.path : '']"></span>
+                            <span aria-hidden="true" class="cape-nav-tree__mark pointer-events-none absolute" :class="[marker.mark, isCurrent(item) ? marker.current : marker.idle]"></span>
+                        </template>
+                    </div>
                 </li>
             </ul>
         </div>
-
-        <TooltipTip ref="tipRef" :view="hintView">
-            <span v-for="line in hintView.lines" :key="line" class="block">{{ line }}</span>
-        </TooltipTip>
     </nav>
 </template>
