@@ -559,7 +559,8 @@ action follows the data. Say so in the confirm when that matters.
 
 A row answers the pointer with a light tint, and a row whose `SelectionBox` is ticked keeps the
 primary tint. Both come from the table. A row that spans columns with `colspan`, such as a group
-heading, does not answer the pointer. A background class of your own on the row wins.
+heading, does not answer the pointer, nor does a row with a single cell, such as an entry that
+unfolds; what stands in it brings its own hover. A background class of your own on the row wins.
 
 ## Responsive behaviour
 

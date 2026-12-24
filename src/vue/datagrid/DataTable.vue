@@ -317,9 +317,9 @@ const selecting = computed(() => Boolean(unref(props.selection?.any)));
     :where(.cape-data-table__table[data-dividers] > tbody > tr) {
         @apply border-t border-cape-neutral-100 dark:border-white/10;
     }
-    /* A row drawn across several columns is a heading, a detail or a placeholder, not an entry. */
+    /* A row with one cell or a cell across columns is a heading, a detail, a placeholder or a block of its own, not a line of values. */
     @media (hover: hover) {
-        :where(.cape-data-table__table > tbody > tr:hover:not(:has(> [colspan]))) {
+        :where(.cape-data-table__table > tbody > tr:hover:not(:has(> [colspan], > :only-child))) {
             @apply bg-cape-neutral-50 dark:bg-white/5;
         }
     }
