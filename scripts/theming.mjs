@@ -12,7 +12,7 @@ const HOOK = /(?<![\w-])cape-[a-z]+(?:-[a-z]+)*(?:__[a-z]+(?:-[a-z]+)*)?(?![\w-]
 // Names a transition or a global behaviour puts on an element; they come and go and are not a part to style.
 const NO_HOOK = ['cape-modal-fade-panel', 'cape-pressed'];
 const INTERNAL_DATA = /^data-(cape-|prose-)/;
-const DEFAULTS = ['size', 'variant', 'radio', 'ripple', 'mediaRatio'];
+const DEFAULTS = ['size', 'variant', 'radio', 'ripple', 'mediaRatio', 'listStyle', 'highlight', 'highlightColor', 'textColor', 'groupSurface', 'headings'];
 
 function components() {
     return readdirSync(COMPONENTS, { recursive: true })

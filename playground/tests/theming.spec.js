@@ -13,6 +13,8 @@ const STATUS = ['neutral', 'info', 'success', 'warning', 'danger'];
 const SELECTS = ['Combobox', 'MultiCombobox', 'MultiSelect'];
 const BOATS = { 1: 'Dinghy', 2: 'Keelboat' };
 
+const NAVIGATION = [{ label: 'Port', icon: ICON, items: [{ label: 'Berths', href: '/a' }, { label: 'Boats', href: '/b', description: 'Moored', badge: '3' }] }];
+
 const tabItems = (icon) => [
     { key: 'a', label: 'Berths', count: 3, icon },
     { key: 'b', label: 'Boats', count: 4, icon },
@@ -58,7 +60,7 @@ const SCENES = {
     badge: {
         pieces: [
             ...each(['sm', 'md', 'lg'], (size) => ['Badge', { size, icon: ICON }, 'Paid']),
-            ...each(['primary', ...STATUS], (variant) => ['Badge', { variant }, 'Paid']),
+            ...each(['primary', 'filled', ...STATUS], (variant) => ['Badge', { variant }, 'Paid']),
             ['Badge', { color: '#0ea5e9' }, 'Dinghy'],
         ],
     },
@@ -146,7 +148,13 @@ const SCENES = {
     },
     avatar: { pieces: each(['2xs', 'xs', 'sm', 'md', 'lg'], (size) => ['Avatar', { size, name: 'Mara Voss' }]) },
     navTree: {
-        pieces: each(['sm', 'md', 'lg'], (size) => ['NavTree', { size, current: '/a', groups: [{ label: 'Port', items: [{ label: 'Berths', href: '/a' }, { label: 'Boats', href: '/b' }] }] }]),
+        pieces: [
+            ...each(['sm', 'md', 'lg'], (size) => ['NavTree', { size, current: '/a', groups: NAVIGATION }]),
+            ...each(['dots', 'line', 'branches', 'rings', 'bullets'], (listStyle) => ['NavTree', { listStyle, current: '/b', groups: NAVIGATION }]),
+            ...each(['none', 'soft', 'solid'], (highlight) => ['NavTree', { highlight, highlightColor: 'neutral', textColor: 'neutral', current: '/a', groups: NAVIGATION }]),
+            ...each(['none', 'filled', 'bordered'], (groupSurface) => ['NavTree', { groupSurface, headings: 'muted', current: '/a', groups: NAVIGATION }]),
+            ['NavTree', { highlightColor: '#0ea5e9', textColor: '#0ea5e9', current: '/a', groups: NAVIGATION }],
+        ],
     },
 };
 

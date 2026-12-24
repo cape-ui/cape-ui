@@ -31,6 +31,7 @@ export const USAGE = {
             success: 'Fine: done, paid, active',
             warning: 'Worth a look: pending, due soon',
             danger: 'Wrong: failed, overdue, blocked',
+            filled: 'A count that waits for someone, such as unread mail',
         },
     },
     alert: {

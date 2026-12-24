@@ -56,7 +56,7 @@ display/Badge
 
 ## Notes
 
-The variants are `neutral` and `primary`, which carry no verdict, then `info`, `success`, `warning` and `danger`, the same words as in `Alert` and `Progress`.
+The variants are `neutral`, `primary` and `filled`, which carry no verdict, then `info`, `success`, `warning` and `danger`, the same words as in `Alert` and `Progress`.
 
 A palette is set once with the rest of the theme; every coloured component has one, see [Colours of your own](../theming#colours-of-your-own):
 

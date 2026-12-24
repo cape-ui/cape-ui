@@ -297,12 +297,94 @@ export const ALERT_TINT = {
 
 
 export const NAV_TREE_SIZES = {
-    sm: { nav: 'text-[0.8125rem]', row: 'h-cape-control-xs', groups: 'gap-3' },
-    md: { nav: 'text-sm', row: 'h-cape-control', groups: 'gap-5' },
-    lg: { nav: 'text-base', row: 'h-cape-control-lg', groups: 'gap-6' },
+    sm: { nav: 'text-[0.8125rem]', row: 'h-cape-control-xs', groups: 'gap-3', glyph: '[--cape-nav-glyph:1rem]', tall: 'min-h-cape-control py-1', description: 'text-[0.6875rem] leading-4' },
+    md: { nav: 'text-sm', row: 'h-cape-control', groups: 'gap-5', glyph: '[--cape-nav-glyph:1.25rem]', tall: 'min-h-cape-control-lg py-1.5', description: 'text-xs' },
+    lg: { nav: 'text-base', row: 'h-cape-control-lg', groups: 'gap-6', glyph: '[--cape-nav-glyph:1.5rem]', tall: 'min-h-cape-control-lg py-2', description: 'text-sm' },
 };
 
 export const NAV_TREE_ITEMS = {
-    active: 'bg-cape-primary-500/10 font-medium text-cape-primary-700 dark:bg-cape-primary-500/15 dark:text-cape-primary-300',
+    active: 'font-medium',
     inactive: 'text-cape-neutral-600 hover:bg-cape-neutral-100 hover:text-cape-neutral-900 dark:text-cape-neutral-400 dark:hover:bg-white/5 dark:hover:text-cape-neutral-100',
+};
+
+/**
+ * What stands before the entries of a group. `rail` is the line behind them, `mark` the shape at each
+ * entry with its colour in `idle` and `current`, `path` the line on the way down to the current entry.
+ * Every shape hangs on `--cape-nav-at`, the middle of the group's icon.
+ */
+export const NAV_TREE_LIST_STYLES = {
+    none: {},
+    dots: {
+        rail: 'left-[calc(var(--cape-nav-at)-0.5px)] top-0 -bottom-px w-px bg-[var(--cape-nav-rail,var(--cape-nav-line))] group-first/entry:top-1/2 group-last/entry:bottom-1/2',
+        mark: 'left-[calc(var(--cape-nav-at)-3px)] top-[calc(50%-3px)] size-1.5 rounded-full',
+        idle: 'bg-cape-neutral-400 dark:bg-cape-neutral-500',
+        current: 'bg-(--cape-nav-mark)',
+    },
+    line: {
+        rail: 'left-[calc(var(--cape-nav-at)-0.5px)] top-0 -bottom-px w-px bg-[var(--cape-nav-rail,var(--cape-nav-line))] group-last/entry:bottom-0',
+        mark: 'left-[calc(var(--cape-nav-at)-1.5px)] top-[calc(50%-12px)] h-6 w-[3px] rounded-full',
+        idle: 'hidden',
+        current: 'bg-(--cape-nav-mark)',
+    },
+    branches: {
+        rail: 'left-[calc(var(--cape-nav-at)-0.5px)] top-0 -bottom-px w-px bg-(--cape-nav-line) group-last/entry:bottom-[calc(50%+0.5rem)]',
+        path: '[--cape-nav-line:var(--cape-nav-branch,var(--cape-nav-mark))]',
+        mark: 'left-[calc(var(--cape-nav-at)-0.5px)] w-[13px] rounded-bl-[0.5rem] border-b border-l',
+        idle: 'top-[calc(50%-10px)] h-[10px] border-(--cape-nav-line)',
+        current: 'top-0 h-1/2 border-[var(--cape-nav-branch,var(--cape-nav-mark))]',
+        item: '[--cape-nav-from:calc(var(--cape-nav-at)+14px)] relative before:absolute before:inset-y-0 before:right-full before:w-(--cape-nav-from)',
+    },
+    rings: {
+        rail: '[--cape-nav-above:var(--cape-nav-rail,var(--cape-nav-line))] [--cape-nav-below:var(--cape-nav-rail,var(--cape-nav-line))] left-[calc(var(--cape-nav-at)-0.5px)] top-0 -bottom-px w-px bg-[linear-gradient(var(--cape-nav-above)_calc(50%-6px),transparent_0_calc(50%+6px),var(--cape-nav-below)_0)] group-first/entry:[--cape-nav-above:transparent] group-last/entry:bottom-0 group-last/entry:[--cape-nav-below:transparent]',
+        mark: 'left-[calc(var(--cape-nav-at)-4px)] top-[calc(50%-4px)] size-2 rounded-full border-[1.5px]',
+        idle: 'border-cape-neutral-400 dark:border-cape-neutral-500',
+        current: 'border-(--cape-nav-mark) bg-(--cape-nav-mark)',
+    },
+    bullets: {
+        mark: 'left-[calc(var(--cape-nav-at)-3px)] top-[calc(50%-3px)] size-1.5 rounded-full',
+        idle: 'bg-cape-neutral-400 dark:bg-cape-neutral-500',
+        current: 'bg-(--cape-nav-mark)',
+    },
+};
+
+/** The surface under the current entry. `:where()` keeps it weaker than a class in `items.active`. */
+export const NAV_TREE_HIGHLIGHTS = {
+    none: { item: '[:where(&)]:text-(--cape-nav-ink)' },
+    soft: { item: '[:where(&)]:bg-(--cape-nav-soft) [:where(&)]:text-(--cape-nav-ink)' },
+    solid: {
+        nav: '[--cape-nav-branch:var(--cape-nav-solid)]',
+        entry: '[--cape-nav-mark:var(--cape-nav-on-solid)] [--cape-nav-rail:transparent]',
+        item: '[:where(&)]:bg-(--cape-nav-solid) [:where(&)]:text-(--cape-nav-on-solid) [--cape-badge-fill:var(--cape-nav-on-solid)] [--cape-badge-ink:var(--cape-nav-solid)]',
+    },
+};
+
+export const NAV_TREE_HIGHLIGHT_COLORS = {
+    primary: '[--cape-nav-soft:color-mix(in_oklab,var(--color-cape-primary-500)_10%,transparent)] [--cape-nav-solid:var(--color-cape-primary-600)] [--cape-nav-on-solid:white] dark:[--cape-nav-soft:color-mix(in_oklab,var(--color-cape-primary-500)_15%,transparent)]',
+    neutral: '[--cape-nav-soft:color-mix(in_oklab,var(--color-cape-neutral-500)_14%,transparent)] [--cape-nav-solid:var(--color-cape-neutral-900)] [--cape-nav-on-solid:white] dark:[--cape-nav-soft:color-mix(in_oklab,white_8%,transparent)] dark:[--cape-nav-solid:var(--color-cape-neutral-200)] dark:[--cape-nav-on-solid:var(--color-cape-neutral-900)]',
+};
+
+export const NAV_TREE_TEXT_COLORS = {
+    primary: '[--cape-nav-ink:var(--color-cape-primary-700)] [--cape-nav-mark:var(--color-cape-primary-600)] dark:[--cape-nav-ink:var(--color-cape-primary-300)] dark:[--cape-nav-mark:var(--color-cape-primary-400)]',
+    neutral: '[--cape-nav-ink:var(--color-cape-neutral-950)] [--cape-nav-mark:var(--color-cape-neutral-950)] dark:[--cape-nav-ink:white] dark:[--cape-nav-mark:white]',
+};
+
+/** A colour of the application in place of the two above; the text on a solid surface turns black or white by its lightness. */
+export const NAV_TREE_TINT = {
+    highlight: '[--cape-nav-soft:color-mix(in_oklab,var(--cape-nav-own-highlight)_14%,transparent)] [--cape-nav-solid:var(--cape-nav-own-highlight)] [--cape-nav-on-solid:oklch(from_var(--cape-nav-own-highlight)_clamp(0,(0.68_-_l)_*_1000,1)_0_0)] dark:[--cape-nav-soft:color-mix(in_oklab,var(--cape-nav-own-highlight)_20%,transparent)]',
+    text: '[--cape-nav-ink:color-mix(in_oklab,var(--cape-nav-own-text)_70%,black)] [--cape-nav-mark:var(--cape-nav-own-text)] dark:[--cape-nav-ink:color-mix(in_oklab,var(--cape-nav-own-text)_55%,white)]',
+};
+
+export const NAV_TREE_GROUP_SURFACES = {
+    none: '',
+    filled: '[--cape-nav-inset:0.25rem] rounded-cape-menu bg-cape-neutral-100/70 py-1 dark:bg-white/5',
+    bordered: '[--cape-nav-inset:0.25rem] rounded-cape-menu bg-cape-neutral-100/70 py-1 ring-1 ring-inset ring-cape-neutral-200 dark:bg-white/5 dark:ring-white/10',
+};
+
+/** Either the headings or the entries stand out; `inactive` replaces that of the items. */
+export const NAV_TREE_HEADING_STYLES = {
+    strong: { heading: 'font-semibold text-cape-neutral-900 dark:text-white' },
+    muted: {
+        heading: 'font-medium text-cape-neutral-500 dark:text-cape-neutral-400',
+        inactive: 'font-medium text-cape-neutral-700 hover:bg-cape-neutral-100 hover:text-cape-neutral-900 dark:text-cape-neutral-200 dark:hover:bg-white/5 dark:hover:text-white',
+    },
 };

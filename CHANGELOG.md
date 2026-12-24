@@ -2,6 +2,23 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
+## 1.2.0
+
+- `NavTree` draws the sidebar of an application. A group and an item take an `icon`, an item a
+  `description` as a second line and a `badgeVariant`. A group without a `label` has no heading and
+  never folds; before, an empty label left an empty heading.
+- The look of a `NavTree` is put together from settings that combine freely, as options or for the whole
+  application under `navTree` in the theme: `listStyle` (`none`, `dots`, `line`, `branches`, `rings`,
+  `bullets`), `highlight` (`none`, `soft`, `solid`), `highlightColor` and `textColor` (`primary`,
+  `neutral` or any CSS colour), `groupSurface` (`none`, `filled`, `bordered`) and `headings` (`strong`,
+  `muted`). Without them it looks as before.
+- `closed` holds the keys of the folded groups of a `NavTree` and `update:closed` the next list, so an
+  application can start with every group open and remember the state per person. `key` names a group
+  independently of its label.
+- `Badge` has the variant `filled`, for a count that waits for someone.
+- In the theme, `navTree.items.active` holds only the weight of the current entry; its surface and colour
+  come from `navTree.highlights`. Classes of your own in `items.active` still win over them.
+
 ## 1.1.7
 
 - An embedded player takes its shape from `aspect` on its entry, such as `'9 / 16'` for an upright

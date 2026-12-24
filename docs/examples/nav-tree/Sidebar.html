@@ -1,0 +1,34 @@
+<cape-nav-tree id="tree" groups="[]" current="#/tonight" collapsible closed="[]" list-style="dots" highlight-color="neutral" headings="muted" style="width: 256px"></cape-nav-tree>
+
+<script>
+    const tree = document.getElementById('tree');
+
+    tree.groups = [
+        { items: [{ label: 'Search', href: '#/search', icon: 'cape:outline:search' }] },
+        {
+            label: 'Performances',
+            icon: 'cape:outline:clipboard-document',
+            items: [
+                { label: 'Tonight', href: '#/tonight', badge: '17', badgeVariant: 'filled' },
+                { label: 'Enquiries', href: '#/enquiries', description: 'desk@playhouse.example' },
+                { label: 'Returns', href: '#/returns', badge: '1', badgeVariant: 'filled' },
+                { label: 'Seating plans', href: '#/seating-plans' },
+            ],
+        },
+        {
+            label: 'Archive',
+            icon: 'cape:outline:folder',
+            items: [
+                { label: 'Seasons', href: '#/seasons' },
+                { label: 'Photographs', href: '#/photographs' },
+            ],
+        },
+    ];
+
+    tree.addEventListener('navigate', (event) => {
+        const [item, click] = event.detail;
+
+        click.preventDefault();
+        tree.current = item.href;
+    });
+</script>

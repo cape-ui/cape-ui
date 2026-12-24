@@ -1,0 +1,61 @@
+<div style="display: flex; flex-wrap: wrap; align-items: start; gap: 32px">
+    <cape-nav-tree id="tree" groups="[]" current="#/watering" list-style="branches" headings="muted" style="width: 256px"></cape-nav-tree>
+    <div id="settings"></div>
+</div>
+
+<script>
+    const tree = document.getElementById('tree');
+
+    const settings = [
+        { key: 'listStyle', label: 'List style', values: ['none', 'dots', 'line', 'branches', 'rings', 'bullets'] },
+        { key: 'highlight', label: 'Highlight', values: ['none', 'soft', 'solid'] },
+        { key: 'highlightColor', label: 'Highlight colour', values: ['primary', 'neutral'] },
+        { key: 'textColor', label: 'Text colour', values: ['primary', 'neutral'] },
+        { key: 'groupSurface', label: 'Group surface', values: ['none', 'filled', 'bordered'] },
+        { key: 'headings', label: 'Headings', values: ['strong', 'muted'] },
+    ];
+
+    const look = { listStyle: 'branches', highlight: 'soft', highlightColor: 'primary', textColor: 'primary', groupSurface: 'none', headings: 'muted' };
+
+    tree.groups = [
+        {
+            label: 'Greenhouse',
+            icon: 'cape:outline:sun',
+            items: [
+                { label: 'Seedlings', href: '#/seedlings', badge: '6', badgeVariant: 'filled' },
+                { label: 'Watering', href: '#/watering' },
+                { label: 'Climate', href: '#/climate' },
+            ],
+        },
+        {
+            label: 'Orders',
+            icon: 'cape:outline:folder',
+            items: [
+                { label: 'Open', href: '#/open' },
+                { label: 'Delivered', href: '#/delivered' },
+            ],
+        },
+    ];
+
+    settings.forEach(({ key, label, values }) => {
+        const name = document.createElement('p');
+        const strip = document.createElement('cape-option-strip');
+
+        name.textContent = label;
+        strip.setAttribute('size', 'sm');
+        strip.setAttribute('aria-label', label);
+        strip.options = values.map((value) => ({ value, label: value }));
+        strip.value = look[key];
+        strip.addEventListener('change', () => {
+            tree[key] = strip.value;
+        });
+        document.getElementById('settings').append(name, strip);
+    });
+
+    tree.addEventListener('navigate', (event) => {
+        const [item, click] = event.detail;
+
+        click.preventDefault();
+        tree.current = item.href;
+    });
+</script>
