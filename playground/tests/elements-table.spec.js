@@ -268,6 +268,10 @@ test.describe('a table in HTML that loads from a server', () => {
         expect(await surface(1)).not.toBe(still);
         expect(await surface(0)).toBe(still);
 
+        await page.locator('#bookings tbody').evaluate((body) => body.insertAdjacentHTML('beforeend', '<tr id="unfolds"><td>An entry that unfolds</td></tr>'));
+        await page.locator('#unfolds td').hover();
+        expect(await page.locator('#unfolds').evaluate((node) => getComputedStyle(node).backgroundColor)).toBe(still);
+
         await rows(page).nth(2).getByRole('checkbox').check({ force: true });
         await rows(page).nth(0).hover();
         expect(await surface(2)).not.toBe(still);
