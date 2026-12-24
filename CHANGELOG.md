@@ -2,6 +2,12 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
+## Unreleased
+
+- A label or description that does not fit into a `NavTree` is shown in full in a tooltip, on hover and on keyboard
+  focus. On a screen without hover it wraps and its row grows; before, it was cut off there too.
+- The core exports `createCutTextTooltip`: one tooltip for many rows, showing what is cut off in the current one.
+
 ## 1.2.0
 
 - `NavTree` draws the sidebar of an application. A group and an item take an `icon`, an item a

@@ -297,9 +297,9 @@ export const ALERT_TINT = {
 
 
 export const NAV_TREE_SIZES = {
-    sm: { nav: 'text-[0.8125rem]', row: 'h-cape-control-xs', groups: 'gap-3', glyph: '[--cape-nav-glyph:1rem]', tall: 'min-h-cape-control py-1', description: 'text-[0.6875rem] leading-4' },
-    md: { nav: 'text-sm', row: 'h-cape-control', groups: 'gap-5', glyph: '[--cape-nav-glyph:1.25rem]', tall: 'min-h-cape-control-lg py-1.5', description: 'text-xs' },
-    lg: { nav: 'text-base', row: 'h-cape-control-lg', groups: 'gap-6', glyph: '[--cape-nav-glyph:1.5rem]', tall: 'min-h-cape-control-lg py-2', description: 'text-sm' },
+    sm: { nav: 'text-[0.8125rem]', row: 'h-cape-control-xs min-h-cape-control-xs', groups: 'gap-3', glyph: '[--cape-nav-glyph:1rem]', tall: 'min-h-cape-control py-1', description: 'text-[0.6875rem] leading-4' },
+    md: { nav: 'text-sm', row: 'h-cape-control min-h-cape-control', groups: 'gap-5', glyph: '[--cape-nav-glyph:1.25rem]', tall: 'min-h-cape-control-lg py-1.5', description: 'text-xs' },
+    lg: { nav: 'text-base', row: 'h-cape-control-lg min-h-cape-control-lg', groups: 'gap-6', glyph: '[--cape-nav-glyph:1.5rem]', tall: 'min-h-cape-control-lg py-2', description: 'text-sm' },
 };
 
 export const NAV_TREE_ITEMS = {

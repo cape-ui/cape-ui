@@ -8,8 +8,7 @@ trackInputModality();
 import { ref } from 'vue';
 import { createTooltip } from '../../core/overlays/tooltip.js';
 import { useController } from '../composables/useController.js';
-import { useTheme } from '../context/theme.js';
-import { useTeleportTarget } from '../context/teleportTarget.js';
+import TooltipTip from './TooltipTip.vue';
 
 defineOptions({ inheritAttrs: false });
 
@@ -22,15 +21,12 @@ const props = defineProps({
     delay: { type: Number, default: 80 },
 });
 
-const tooltipTheme = useTheme('tooltip');
-const teleportTarget = useTeleportTarget();
-
 const triggerRef = ref(null);
 const tipRef = ref(null);
 
 const { controller, view } = useController(createTooltip, {
     read: () => props,
-    elements: { trigger: () => triggerRef.value, tip: () => tipRef.value },
+    elements: { trigger: () => triggerRef.value, tip: () => tipRef.value?.element },
 });
 </script>
 
@@ -50,39 +46,5 @@ const { controller, view } = useController(createTooltip, {
         <slot />
     </span>
 
-    <Teleport v-if="view.ready" :to="teleportTarget">
-        <transition name="tooltip-fade">
-            <div
-                v-if="view.open"
-                ref="tipRef"
-                role="tooltip"
-                class="cape-tooltip__tip pointer-events-none fixed z-[9999] max-w-xs rounded-cape-control px-2 py-1 text-xs font-medium leading-snug"
-                :class="tooltipTheme.surface"
-                :data-placement="view.side"
-                :style="view.tipStyle"
-            >
-                {{ text }}
-
-                <!-- A square on its corner: two of its sides show, which is the point. -->
-                <span
-                    aria-hidden="true"
-                    class="cape-tooltip__arrow absolute h-2 w-2 rotate-45"
-                    :class="tooltipTheme.arrow"
-                    :style="view.arrowStyle"
-                ></span>
-            </div>
-        </transition>
-    </Teleport>
+    <TooltipTip ref="tipRef" :view="view">{{ text }}</TooltipTip>
 </template>
-
-<style scoped>
-.tooltip-fade-enter-active,
-.tooltip-fade-leave-active {
-    transition: opacity var(--cape-duration-tooltip) ease;
-}
-
-.tooltip-fade-enter-from,
-.tooltip-fade-leave-to {
-    opacity: 0;
-}
-</style>

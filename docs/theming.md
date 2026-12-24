@@ -331,7 +331,8 @@ these rules without one.
 | ThemeToggle | `cape-theme-toggle` `data-state` |  |
 | Thumbnails | `cape-gallery-thumbnails`, `cape-gallery-thumbnail` `data-position`, `cape-gallery-thumbnail-active` `data-position` |  |
 | ToastHost | `cape-toasts`, `cape-toast` `data-variant` | `cape-toast__rail`, `cape-toast__icon`, `cape-toast__title`, `cape-toast__message`, `cape-toast__action`, `cape-toast__close`, `cape-toast__timer` |
-| Tooltip | `cape-tooltip` `data-state` | `cape-tooltip__tip` `data-placement`, `cape-tooltip__arrow` |
+| Tooltip | `cape-tooltip` `data-state` |  |
+| TooltipTip |  | `cape-tooltip__tip` `data-placement`, `cape-tooltip__arrow` |
 | TrashView |  | `cape-file-manager__compact-trash` |
 | TreeSelect | `cape-tree-select` `data-state` `data-disabled` | `cape-tree-select__trigger` `data-variant` `data-size`, `cape-tree-select__clear`, `cape-tree-select__menu`, `cape-tree-select__search`, `cape-tree-select__list`, `cape-tree-select__heading`, `cape-tree-select__option` `data-state`, `cape-tree-select__footer` |
 | VideoControls | `cape-gallery-video-controls`, `cape-gallery-tool`, `cape-gallery-volume` |  |
@@ -408,7 +409,7 @@ key by key, so a theme adds or replaces one entry and keeps the rest.
 | `skeleton` |  | `surface` | Skeleton |
 | `alert` | `variant: 'neutral'` `size: 'md'` | `base` `sizes` `variants` `tint` `colors` | Alert |
 | `formField` | `variant: 'caption'` | `variants` | FormField |
-| `tooltip` |  | `surface` `arrow` | Tooltip |
+| `tooltip` |  | `surface` `arrow` | TooltipTip |
 | `card` | `mediaRatio` |  | CardMedia |
 | `modal` | `size: 'md'` | `sizes` `surface` `divider` | Modal |
 | `chatPrompt` |  | `surface` `field` | ChatPrompt |

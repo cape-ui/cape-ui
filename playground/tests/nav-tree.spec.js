@@ -88,3 +88,61 @@ test('classes of an application in items.active win over the highlight', async (
         return getComputedStyle(probe).backgroundColor;
     }));
 });
+
+const LONG = 'Moorings along the northern breakwater of the old harbour';
+const LONG_GROUPS = [{ label: LONG, items: [{ label: 'Tides', href: '/tides', description: LONG }, { label: `${LONG}, reserved`, href: '/moorings' }, { label: 'Boats', href: '/boats' }] }];
+const narrow = (page) => page.evaluate(() => { document.querySelector('#app').style.width = '240px'; document.querySelector('.cape-nav-tree').style.width = '240px'; });
+
+test('a text that is cut off shows in full beside its row, one that fits shows nothing', async ({ page }) => {
+    await draw(page, { groups: LONG_GROUPS });
+    await narrow(page);
+
+    const tip = page.getByRole('tooltip');
+    const row = page.getByRole('link', { name: `${LONG}, reserved` });
+
+    await row.hover();
+    await expect(tip).toHaveText(`${LONG}, reserved`);
+    expect((await tip.boundingBox()).x).toBeGreaterThanOrEqual((await row.boundingBox()).x + (await row.boundingBox()).width);
+
+    await page.getByRole('link', { name: 'Boats' }).hover();
+    await expect(tip).toHaveCount(0);
+
+    await page.getByRole('link', { name: 'Tides' }).hover();
+    await expect(tip).toHaveText(LONG);
+
+    await page.locator('.cape-nav-tree__heading').hover();
+    await expect(tip).toHaveText(LONG);
+});
+
+test('the keyboard shows a text that is cut off, Escape takes it away', async ({ page }) => {
+    await draw(page, { groups: LONG_GROUPS, collapsible: true, closed: [] });
+    await narrow(page);
+
+    const tip = page.getByRole('tooltip');
+
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: LONG })).toBeFocused();
+    await expect(tip).toHaveText(LONG);
+
+    await page.keyboard.press('Escape');
+    await expect(tip).toHaveCount(0);
+
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await expect(tip).toHaveText(`${LONG}, reserved`);
+});
+
+test.describe('without hover', () => {
+    test.use({ hasTouch: true, isMobile: true, viewport: { width: 402, height: 874 } });
+
+    test('a long text wraps, its row grows and a short one keeps its height', async ({ page }) => {
+        await draw(page, { groups: LONG_GROUPS });
+        await narrow(page);
+
+        const cut = await page.locator('.cape-nav-tree span').evaluateAll((nodes) => nodes.filter((node) => node.scrollWidth > node.clientWidth && node.clientWidth > 0).length);
+
+        expect(cut).toBe(0);
+        expect((await page.getByRole('link', { name: 'Boats' }).boundingBox()).height).toBe(36);
+        expect((await page.getByRole('link', { name: `${LONG}, reserved` }).boundingBox()).height).toBeGreaterThan(50);
+    });
+});
