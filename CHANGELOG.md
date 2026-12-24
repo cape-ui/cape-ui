@@ -2,7 +2,7 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
-## Unreleased
+## 1.3.1
 
 - A row of a `DataTable` with a single cell, such as an entry that unfolds, no longer answers the pointer. The tint
   lay over the whole unfolded entry and doubled a hover it had of its own.
