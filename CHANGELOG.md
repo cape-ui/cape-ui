@@ -2,11 +2,12 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
-## Unreleased
+## 1.2.1
 
-- A label or description that does not fit into a `NavTree` is shown in full in a tooltip, on hover and on keyboard
-  focus. On a screen without hover it wraps and its row grows; before, it was cut off there too.
-- The core exports `createCutTextTooltip`: one tooltip for many rows, showing what is cut off in the current one.
+- A row of a `NavTree` whose label or description is cut off grows to the right until it fits, on hover and on
+  keyboard focus, over what stands beside the navigation. On a screen without hover the text wraps; before, it was
+  cut off there too. The theme draws the surface of a grown row with `navTree.grown`.
+- Heading and entry of a `NavTree` stand in a `cape-nav-tree__row`, marked by `data-grown` while it is grown.
 
 ## 1.2.0
 

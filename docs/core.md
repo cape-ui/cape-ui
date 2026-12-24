@@ -154,9 +154,9 @@ manager takes `http`, `ask` and `hydrating`, the data table takes `observe`.
 | Selects | `createCombobox`, `createMultiCombobox`, `createMultiSelect`, `createTreeSelect`, `createOptionStrip`, `createOptionSearch` |
 | Dates | `createDateTimeField`, `createDateRangeField`, `createDayIds`, `createTypedText`, `createViewportFit` |
 | Inline editing | `createInlineEdit`, `createFieldSegment`, `createEditSegment`, `createChoiceSegment` |
-| Overlays | `createModal`, `createSheet`, `createPopover`, `createTooltip`, `createCutTextTooltip`, `createHoverCard`, `createMenu`, `createMenuItem`, `createMenuLevel`, `createMenuSub`, `createConfirmDialog`, `createToastQueue`, `createScrollHold` |
+| Overlays | `createModal`, `createSheet`, `createPopover`, `createTooltip`, `createHoverCard`, `createMenu`, `createMenuItem`, `createMenuLevel`, `createMenuSub`, `createConfirmDialog`, `createToastQueue`, `createScrollHold` |
 | Display | `createTabs`, `createCollapsible`, `createSwipeRow`, `createSortableTiles` |
-| Layout | `createAppShell`, `createNavTree`, `createTableOfContents`, `createCodeBlock` |
+| Layout | `createAppShell`, `createNavTree`, `createTableOfContents`, `createCodeBlock`, `createRowGrowth` |
 | Icons | `createIconPicker` |
 | Data table | `createDataTable`, `createTableSelection`, `createPagination`, `createColumnPicker`, `createFilterPanelDock`, `createViewProfiles`, `createViewProfileMenu`, `createViewCache`, `createTableFrame`, `createAutoMobileMode` |
 | Search | `createGlobalSearch`, `createRecentHits`, `createSearchTips` |

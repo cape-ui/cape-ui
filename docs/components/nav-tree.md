@@ -77,7 +77,7 @@ With `closed`, a stored fold also holds for the group of the current item when t
 
 The list style belongs to groups with a label; items of a group without one stand without marks. A list style and icons on the items together need room: in a narrow sidebar long labels are cut off earlier.
 
-A label or description that is cut off is shown in full in a tooltip, on hover and on keyboard focus. On a touch screen it wraps onto further lines instead.
+A row whose label or description is cut off grows to the right until it fits, on hover and on keyboard focus. It lies over the content beside the navigation, and nothing else moves. On a touch screen the text wraps onto further lines instead.
 
 `textColor` `neutral` with `highlight` and `listStyle` at `none` barely sets the current item apart; choose at least one of the three.
 
