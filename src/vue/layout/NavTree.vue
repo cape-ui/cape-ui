@@ -3,8 +3,10 @@ import Icon from '../icons/Icon.vue';
 import { createNavTree, groupKey } from '../../core/layout/navTree.js';
 import { tintOf } from '../../core/theme/tint.js';
 import { useController } from '../composables/useController.js';
+import { createCutTextTooltip } from '../../core/overlays/cutTextTooltip.js';
 import Badge from '../display/Badge.vue';
-import { computed } from 'vue';
+import TooltipTip from '../overlays/TooltipTip.vue';
+import { computed, ref } from 'vue';
 import { useTheme } from '../context/theme.js';
 import { useTranslator } from '../context/translator.js';
 
@@ -56,6 +58,17 @@ const { t } = useTranslator();
 
 const { controller, view } = useController(createNavTree, { read: () => props, emit });
 
+const tipRef = ref(null);
+const { controller: hint, view: hintView } = useController(createCutTextTooltip, {
+    read: () => ({ placement: 'right', delay: 80 }),
+    elements: { tip: () => tipRef.value?.element },
+});
+const hintEvents = { mouseenter: hint.mouseEnter, mouseleave: hint.mouseLeave, focusin: hint.focusIn, focusout: hint.focusOut, pointerdown: hint.pointerDown };
+
+// A finger has no tooltip, so a long text takes further lines there and its row grows.
+const TEXT = 'truncate [@media(hover:none)]:wrap-anywhere [@media(hover:none)]:whitespace-normal';
+const GROWING_ROW = '[@media(hover:none)]:h-auto [@media(hover:none)]:py-1';
+
 const chosen = (option) => props[option] ?? theme[option];
 
 const marker = computed(() => theme.listStyles[chosen('listStyle')] ?? {});
@@ -93,7 +106,7 @@ function isCurrent(item) {
 
 function itemClasses(group, item) {
     return [
-        item.description ? scale.value.tall : scale.value.row,
+        item.description ? scale.value.tall : [scale.value.row, GROWING_ROW],
         isIndented(group) ? '[--cape-nav-start:var(--cape-nav-indent)]' : '',
         group.label ? marker.value.item : '',
         isCurrent(item) ? [theme.items.active, highlight.value.item] : headingStyle.value.inactive ?? theme.items.inactive,
@@ -124,16 +137,18 @@ function badgeVariant(item) {
                 class="cape-nav-tree__heading mx-[var(--cape-nav-inset,0px)] flex items-center gap-2 px-[calc(0.75rem-var(--cape-nav-inset,0px))]"
                 :class="[
                     scale.row,
+                    GROWING_ROW,
                     headingStyle.heading,
                     view.folds(group) ? 'w-[calc(100%-2*var(--cape-nav-inset,0px))] rounded-cape-control text-left transition-colors hover:bg-cape-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cape-primary-500 dark:hover:bg-white/5' : '',
                 ]"
                 :aria-expanded="view.folds(group) ? view.isOpen(group) : undefined"
+                v-on="hintEvents"
                 @click="controller.toggle(group)"
             >
                 <span v-if="view.hasGroupIcons" class="cape-nav-tree__icon mr-1 size-(--cape-nav-glyph) shrink-0 text-cape-neutral-500 dark:text-cape-neutral-400">
                     <Icon v-if="group.icon" :name="group.icon" class="size-full" />
                 </span>
-                <span class="min-w-0 flex-1 truncate">{{ group.label }}</span>
+                <span class="min-w-0 flex-1" :class="TEXT">{{ group.label }}</span>
                 <Icon v-if="view.folds(group)" name="cape:solid:chevron-down" class="h-4 w-4 shrink-0 text-cape-neutral-400 transition-transform duration-200 ease-out motion-reduce:transition-none dark:text-cape-neutral-500" :class="view.isOpen(group) ? 'rotate-180' : ''" />
             </component>
 
@@ -145,14 +160,15 @@ function badgeVariant(item) {
                         :class="itemClasses(group, item)"
                         :aria-current="isCurrent(item) ? 'page' : undefined"
                         :data-state="isCurrent(item) ? 'active' : 'inactive'"
+                        v-on="hintEvents"
                         @click="emit('navigate', item, $event)"
                     >
                         <span v-if="view.hasIcons(group)" class="cape-nav-tree__icon mr-1 size-(--cape-nav-glyph) shrink-0" :class="isCurrent(item) ? '' : 'text-cape-neutral-500 dark:text-cape-neutral-400'">
                             <Icon v-if="item.icon" :name="item.icon" class="size-full" />
                         </span>
                         <span class="min-w-0 flex-1">
-                            <span class="block truncate">{{ item.label }}</span>
-                            <span v-if="item.description" class="cape-nav-tree__description block truncate font-normal" :class="[scale.description, isCurrent(item) ? 'opacity-80' : 'text-cape-neutral-500 dark:text-cape-neutral-400']">{{ item.description }}</span>
+                            <span class="block" :class="TEXT">{{ item.label }}</span>
+                            <span v-if="item.description" class="cape-nav-tree__description block font-normal" :class="[TEXT, scale.description, isCurrent(item) ? 'opacity-80' : 'text-cape-neutral-500 dark:text-cape-neutral-400']">{{ item.description }}</span>
                         </span>
                         <Badge v-if="item.badge" class="cape-nav-tree__badge shrink-0" :variant="badgeVariant(item)">{{ item.badge }}</Badge>
                     </a>
@@ -163,5 +179,9 @@ function badgeVariant(item) {
                 </li>
             </ul>
         </div>
+
+        <TooltipTip ref="tipRef" :view="hintView">
+            <span v-for="line in hintView.lines" :key="line" class="block">{{ line }}</span>
+        </TooltipTip>
     </nav>
 </template>

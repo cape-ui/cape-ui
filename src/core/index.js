@@ -50,6 +50,7 @@ export { createScrollHold } from './overlays/scrollHold.js';
 export { createSheet } from './overlays/sheet.js';
 export { createToastQueue } from './overlays/toasts.js';
 export { createTooltip } from './overlays/tooltip.js';
+export { createCutTextTooltip } from './overlays/cutTextTooltip.js';
 export { createCollapsible } from './display/collapsible.js';
 export { createSwipeRow } from './display/swipeRow.js';
 export { createTabs } from './display/tabs.js';

@@ -188,7 +188,7 @@ test.describe('file manager in a narrow column of a wide page', () => {
         await expect(manager(page).getByRole('columnheader').first()).toBeVisible();
 
         await manager(page).evaluate((node) => {
-            node.style.maxWidth = '600px';
+            node.style.width = '600px';
         });
 
         await expect(manager(page).getByRole('columnheader')).toHaveCount(0);
@@ -196,7 +196,7 @@ test.describe('file manager in a narrow column of a wide page', () => {
         await expect(manager(page).getByPlaceholder('Search in Shared')).toBeVisible();
 
         await manager(page).evaluate((node) => {
-            node.style.maxWidth = '';
+            node.style.width = '';
         });
 
         await expect(manager(page).getByRole('columnheader').first()).toBeVisible();
