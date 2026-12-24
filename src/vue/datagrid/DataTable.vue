@@ -1,15 +1,18 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref, unref } from 'vue';
 import { createTableFrame } from '../../core/datagrid/tableFrame.js';
 import { useController } from '../composables/useController.js';
 import { useTranslator } from '../context/translator.js';
 import Pagination from './Pagination.vue';
+import SelectionBar from './SelectionBar.vue';
 
 const props = defineProps({
     /** The rows of the current page. The table draws them through the default slot; it reads the list itself only to tell empty from filled. */
     rows: { type: Array, required: true },
     /** What the pagination shows: `paginated`, `page`, `lastPage`, `total`, `from` and `to`. Without `paginated` there is no pagination bar. */
     meta: { type: Object, default: () => ({}) },
+    /** The selection made from these rows. While there are any, a row under the toolbar shows how many, the actions from the `selection` slot and a way to let go of them. */
+    selection: { type: Object, default: null },
     /** How many rows a page holds, shown as the current choice in the pagination. */
     perPage: { type: [Number, String], default: 30 },
     /** The page sizes offered in the pagination. Unset, the Pagination's own list applies. */
@@ -107,6 +110,7 @@ const isTable = computed(() => view.value.isTable);
 const isCards = computed(() => view.value.isCards);
 const isList = computed(() => view.value.isList);
 const fits = computed(() => view.value.fits);
+const selecting = computed(() => Boolean(unref(props.selection?.any)));
 </script>
 
 <template>
@@ -133,7 +137,7 @@ const fits = computed(() => view.value.fits);
 
         <div
             v-if="view.toolbar.up"
-            class="pointer-events-none fixed z-20 flex justify-center"
+            class="pointer-events-none fixed z-20 flex flex-col items-center gap-2"
             :style="view.toolbar.style"
         >
             <div
@@ -142,6 +146,16 @@ const fits = computed(() => view.value.fits);
             >
                 <slot name="toolbar" />
             </div>
+            <div v-if="selecting" class="floating-bar is-top pointer-events-auto w-max max-w-full" :class="view.toolbar.leaving ? 'is-leaving' : ''">
+                <SelectionBar :selection="selection"><slot name="selection" /></SelectionBar>
+            </div>
+        </div>
+
+        <div v-if="selecting" class="cape-data-table__selection border-b border-cape-neutral-200 bg-cape-primary-50 dark:border-white/10 dark:bg-cape-primary-500/10">
+            <SelectionBar :selection="selection">
+                <!-- The buttons that act on the ticked rows, in the row under the toolbar. Needs `selection`. -->
+                <slot name="selection" />
+            </SelectionBar>
         </div>
 
         <!-- Error banner -->
@@ -302,6 +316,20 @@ const fits = computed(() => view.value.fits);
     }
     :where(.cape-data-table__table[data-dividers] > tbody > tr) {
         @apply border-t border-cape-neutral-100 dark:border-white/10;
+    }
+    /* A row drawn across several columns is a heading, a detail or a placeholder, not an entry. */
+    @media (hover: hover) {
+        :where(.cape-data-table__table > tbody > tr:hover:not(:has(> [colspan]))) {
+            @apply bg-cape-neutral-50 dark:bg-white/5;
+        }
+    }
+    :where(.cape-data-table__table > tbody > tr:has(.cape-selection-box input:checked)) {
+        @apply bg-cape-primary-50 dark:bg-cape-primary-500/10;
+    }
+    @media (hover: hover) {
+        :where(.cape-data-table__table > tbody > tr:hover:has(.cape-selection-box input:checked)) {
+            @apply bg-cape-primary-100 dark:bg-cape-primary-500/20;
+        }
     }
     :where(.cape-data-table__head) :where(th) {
         @apply text-[10px] font-medium uppercase tracking-wide text-cape-neutral-500 dark:text-cape-neutral-400;

@@ -262,7 +262,7 @@ these rules without one.
 | CompactList |  | `cape-file-manager__compact-list` |
 | ConfirmHost |  | `cape-confirm__title` `data-variant`, `cape-confirm__message` |
 | ControlSlider | `cape-gallery-slider` `data-dragging` |  |
-| DataTable | `cape-data-table` | `cape-data-table__table` `data-dividers`, `cape-data-table__head` |
+| DataTable | `cape-data-table` | `cape-data-table__selection`, `cape-data-table__table` `data-dividers`, `cape-data-table__head` |
 | DateRangeField | `cape-date-range-field` `data-variant` `data-size` `data-state` `data-disabled` | `cape-date-range-field__input`, `cape-date-range-field__open`, `cape-date-range-field__trigger`, `cape-date-range-field__picker`, `cape-date-range-field__shortcuts`, `cape-date-range-field__months`, `cape-date-range-field__calendar`, `cape-date-range-field__days`, `cape-date-range-field__footer`, `cape-date-range-field__draft` |
 | DateTimeField | `cape-date-time-field` `data-mode` `data-variant` `data-size` `data-state` `data-disabled` | `cape-date-time-field__input`, `cape-date-time-field__open`, `cape-date-time-field__shortcuts`, `cape-date-time-field__picker`, `cape-date-time-field__calendar`, `cape-date-time-field__days`, `cape-date-time-field__clock`, `cape-date-time-field__footer`, `cape-date-time-field__draft` |
 | EditButton | `cape-edit-button` `data-size` | `cape-edit-button__glyph` |

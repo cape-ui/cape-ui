@@ -7,8 +7,6 @@ const rowsOf = new WeakMap();
 // What a tick box in a pattern calls to select its entry; the same box then shows whether it is.
 const SELECTS = '[cape-change="select"]';
 
-const CHOSEN = 'bg-cape-primary-50 dark:bg-cape-primary-500/10';
-
 /** What the server sent for the entry a node stands in, `null` outside of one. */
 export function rowOf(node) {
     for (let place = node; place; place = place.parentElement) {
@@ -109,7 +107,7 @@ export const PatternEntry = {
             const { entry, stamp } = current();
 
             if (entry.localName === 'tr') {
-                return h('tr', { ...attributesOf(entry), class: [entry.className, props.chosen ? CHOSEN : ''], onVnodeBeforeMount: keep, onVnodeUpdated: keep }, [slots.before?.(), ...cells(entry, stamp)]);
+                return h('tr', { ...attributesOf(entry), onVnodeBeforeMount: keep, onVnodeUpdated: keep }, [slots.before?.(), ...cells(entry, stamp)]);
             }
 
             return h(entry.localName, {

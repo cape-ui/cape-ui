@@ -115,9 +115,9 @@ async function removeView() {
 
 // ----- Selection -----
 
-const selection = useSelection(rows, { key: settings.rowKey, matchedTotal: computed(() => meta.value.total ?? 0) });
-
 const filter = computed(() => Object.fromEntries(['q', ...filterKeys].map((key) => [key, state[key]])));
+
+const selection = useSelection(rows, { key: settings.rowKey, matchedTotal: computed(() => meta.value.total ?? 0), filter });
 
 const selected = computed(() => ({
     count: selection.count.value,
@@ -128,9 +128,6 @@ const selected = computed(() => ({
 }));
 
 watch(() => [selection.scope.value, selection.ids.value, selection.excludedIds.value], () => emit('selection-change', selected.value));
-
-// "Everything the filter finds" would mean other rows after the filter has changed than the person ticked.
-watch(() => JSON.stringify(filter.value), () => selection.any.value && selection.clear());
 
 // ----- Filters -----
 
@@ -174,6 +171,7 @@ defineExpose({ reload: () => table.reload(), resetFilters, rowOf, selected, clea
             v-bind="$attrs"
             :class="slots.filters ? 'min-w-0 flex-1' : ''"
             :rows="rows"
+            :selection="settings.selectable ? selection : null"
             :meta="meta"
             :mode="state.mode"
             :per-page="state.perPage"
@@ -193,43 +191,37 @@ defineExpose({ reload: () => table.reload(), resetFilters, rowOf, selected, clea
             @per-page-change="table.setPerPage"
         >
             <template #toolbar>
-                <template v-if="selection.any.value">
-                    <span class="flex h-cape-control items-center text-sm font-medium tabular-nums">{{ t(':count selected', { count: selection.count.value }) }}</span>
-                    <Button v-if="selection.allOnPage.value && selection.canSelectMatching.value && !selection.isMatchingScope.value" variant="ghost" @click="selection.selectMatching()">{{ t('Select all :count', { count: selection.matched.value }) }}</Button>
-                    <slot name="selection" />
-                    <Button variant="ghost" class="ml-auto" @click="selection.clear()">{{ t('Clear selection') }}</Button>
-                </template>
-                <template v-else>
-                    <SearchInput v-if="settings.search" :model-value="state.q" :placeholder="settings.searchPlaceholder" @update:model-value="table.onSearchInput" @clear="table.clearSearch()" />
-                    <slot name="toolbar" />
+                <SearchInput v-if="settings.search" :model-value="state.q" :placeholder="settings.searchPlaceholder" @update:model-value="table.onSearchInput" @clear="table.clearSearch()" />
+                <slot name="toolbar" />
 
-                    <div v-if="views || picker || slots.filters || modes.length > 1 || (state.mode !== 'table' && sortable.length)" class="ml-auto flex items-center gap-2">
-                        <ViewProfileMenu
-                            v-if="views"
-                            :profiles="views.profiles.value"
-                            :active="views.active.value"
-                            :changed="views.changed.value"
-                            :dirty="views.dirty.value"
-                            :busy="views.busy.value"
-                            @apply="views.open"
-                            @reset="views.reset"
-                            @save="saveView"
-                            @update="views.replace"
-                            @rename="views.rename"
-                            @remove="removeView"
-                            @set-default="views.setDefault(true)"
-                            @unset-default="views.setDefault(false)"
-                        />
-                        <SortMenu v-if="state.mode !== 'table' && sortable.length" :options="sortable" :sort="state.sort" :dir="state.dir" @sort="table.setSort" />
-                        <ColumnPicker v-if="picker && state.mode === 'table'" :columns="settings.columns" :visible="picker.keys.value" :changed="picker.changed.value" @update="picker.set" @reset="picker.reset" />
-                        <span v-if="slots.filters" class="flex items-center gap-1 text-sm tabular-nums text-cape-primary-600 dark:text-cape-primary-400">
-                            {{ activeFilterCount || '' }}
-                            <IconButton :label="t('Filters')" size="lg" :variant="filtersOpen ? 'active' : 'quiet'" @click="toggleFilters"><Icon name="cape:solid:filter" /></IconButton>
-                        </span>
-                        <OptionStrip v-if="modes.length > 1" :model-value="state.mode" :options="modeChoices" variant="segmented" :marker="false" :aria-label="t('View')" @update:model-value="setMode" />
-                    </div>
-                </template>
+                <div v-if="views || picker || slots.filters || modes.length > 1 || (state.mode !== 'table' && sortable.length)" class="ml-auto flex items-center gap-2">
+                    <ViewProfileMenu
+                        v-if="views"
+                        :profiles="views.profiles.value"
+                        :active="views.active.value"
+                        :changed="views.changed.value"
+                        :dirty="views.dirty.value"
+                        :busy="views.busy.value"
+                        @apply="views.open"
+                        @reset="views.reset"
+                        @save="saveView"
+                        @update="views.replace"
+                        @rename="views.rename"
+                        @remove="removeView"
+                        @set-default="views.setDefault(true)"
+                        @unset-default="views.setDefault(false)"
+                    />
+                    <SortMenu v-if="state.mode !== 'table' && sortable.length" :options="sortable" :sort="state.sort" :dir="state.dir" @sort="table.setSort" />
+                    <ColumnPicker v-if="picker && state.mode === 'table'" :columns="settings.columns" :visible="picker.keys.value" :changed="picker.changed.value" @update="picker.set" @reset="picker.reset" />
+                    <span v-if="slots.filters" class="flex items-center gap-1 text-sm tabular-nums text-cape-primary-600 dark:text-cape-primary-400">
+                        {{ activeFilterCount || '' }}
+                        <IconButton :label="t('Filters')" size="lg" :variant="filtersOpen ? 'active' : 'quiet'" @click="toggleFilters"><Icon name="cape:solid:filter" /></IconButton>
+                    </span>
+                    <OptionStrip v-if="modes.length > 1" :model-value="state.mode" :options="modeChoices" variant="segmented" :marker="false" :aria-label="t('View')" @update:model-value="setMode" />
+                </div>
             </template>
+
+            <template #selection><slot name="selection" /></template>
 
             <template #head>
                 <th v-if="settings.selectable" class="w-10">

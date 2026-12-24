@@ -2,6 +2,20 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
+## 1.3.0
+
+- Bulk actions of a `DataTable` stand in a row of their own under the toolbar. Given `selection` from
+  `useSelection`, the table shows how many rows are ticked, the buttons of the new `selection` slot, "Select all"
+  and "Clear selection"; before, every page built this itself. Search and filters stay in reach.
+- `<cape-data-table selectable>` shows the same row; before, its bar took the place of the toolbar.
+- Ticked rows of `<cape-data-table>` stay ticked when the filter changes. Only "everything the filter finds" is
+  let go of. `useSelection` takes `filter` for the same behaviour; give it wherever you give `matchedTotal`.
+- "Select all" is not offered while rows are ticked that came from another filter, which it would have dropped.
+- A row of a `DataTable` answers the pointer with a light tint, and a row with a ticked `SelectionBox` keeps the
+  primary tint. A background class of your own on the row wins.
+- The words ":count selected", "Select all :count" and "Clear selection" now come from the table in every
+  framework and go through your translator.
+
 ## 1.2.1
 
 - A row of a `NavTree` whose label or description is cut off grows to the right until it fits, on hover and on

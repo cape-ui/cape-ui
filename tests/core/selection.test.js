@@ -92,3 +92,30 @@ test('rows are identified by the named field', () => {
 test('the count never drops below zero', () => {
     assert.equal(selectionCount({ matching: true, matched: 1, excluded: new Set(['a1', 'a2']), chosen: new Set() }), 0);
 });
+
+test('another filter keeps ticked rows and lets go of everything the old one found', () => {
+    const { selection } = mount();
+
+    selection.toggle('a1');
+    selection.filterChanged();
+    assert.deepEqual(selection.view().ids, ['a1']);
+
+    selection.selectMatching();
+    selection.filterChanged();
+    assert.equal(selection.view().isMatchingScope, false);
+    assert.equal(selection.view().count, 0);
+});
+
+test('the wider scope is not offered while rows from another filter are ticked', () => {
+    const { selection } = mount();
+
+    selection.filterChanged();
+    assert.equal(selection.view().canSelectMatching, true);
+
+    selection.toggle('a1');
+    selection.filterChanged();
+    assert.equal(selection.view().canSelectMatching, false);
+
+    selection.toggle('a1');
+    assert.equal(selection.view().canSelectMatching, true);
+});
