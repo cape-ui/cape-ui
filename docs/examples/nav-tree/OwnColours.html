@@ -1,0 +1,19 @@
+<div style="display: flex; flex-wrap: wrap; align-items: start; gap: 32px">
+    <cape-nav-tree current="#/pastries" highlight-color="#d97706" text-color="#d97706" list-style="rings" style="width: 224px" groups='[
+        { "label": "Bakery", "items": [{ "label": "Bread", "href": "#/bread" }, { "label": "Pastries", "href": "#/pastries" }, { "label": "Cakes", "href": "#/cakes" }] }
+    ]'></cape-nav-tree>
+    <cape-nav-tree current="#/pastries" highlight="solid" highlight-color="#fbbf24" list-style="rings" style="width: 224px" groups='[
+        { "label": "Bakery", "items": [{ "label": "Bread", "href": "#/bread" }, { "label": "Pastries", "href": "#/pastries" }, { "label": "Cakes", "href": "#/cakes" }] }
+    ]'></cape-nav-tree>
+</div>
+
+<script>
+    const trees = document.querySelectorAll('cape-nav-tree');
+
+    trees.forEach((tree) => tree.addEventListener('navigate', (event) => {
+        const [item, click] = event.detail;
+
+        click.preventDefault();
+        trees.forEach((each) => (each.current = item.href));
+    }));
+</script>

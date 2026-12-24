@@ -205,6 +205,10 @@ All from `@cape-ui/cape-ui/vue`.
   - `active`: A tool that is switched on
   - `plain`: Inside another control, without a surface
   <!-- /usage -->
+- `NavTree` has no `variant`; its look is six settings that combine freely: `listStyle`, `highlight`,
+  `highlightColor`, `textColor`, `groupSurface` and `headings`. For the sidebar of an application start from
+  `docs/examples/nav-tree/Sidebar.vue`, and set them once in the theme under `navTree`. Entries without a group
+  go into a group without a `label`; never hide a heading with CSS. Remember folded groups with `closed`.
 - `Badge` `variant`, one line each; `neutral` is the default:
   <!-- usage:badge.variant -->
   - `neutral`: No status, or nothing is known
@@ -213,6 +217,7 @@ All from `@cape-ui/cape-ui/vue`.
   - `success`: Fine: done, paid, active
   - `warning`: Worth a look: pending, due soon
   - `danger`: Wrong: failed, overdue, blocked
+  - `filled`: A count that waits for someone, such as unread mail
   <!-- /usage -->
 - `Alert` `variant`, one line each; `neutral` is the default:
   <!-- usage:alert.variant -->

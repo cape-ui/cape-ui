@@ -295,7 +295,7 @@ these rules without one.
 | MoveModal |  | `cape-file-manager__move-failed` |
 | MultiCombobox | `cape-multi-combobox` `data-variant` `data-size` `data-state` `data-count` | `cape-multi-combobox__trigger`, `cape-multi-combobox__search`, `cape-multi-combobox__list`, `cape-multi-combobox__loading`, `cape-multi-combobox__heading`, `cape-multi-combobox__option` `data-state`, `cape-multi-combobox__empty`, `cape-multi-combobox__clear-option` |
 | MultiSelect | `cape-multi-select` `data-variant` `data-size` `data-state` `data-count` | `cape-multi-select__trigger`, `cape-multi-select__list`, `cape-multi-select__option` `data-state`, `cape-multi-select__empty`, `cape-multi-select__clear-option` |
-| NavTree | `cape-nav-tree` `data-size` | `cape-nav-tree__group` `data-state`, `cape-nav-tree__heading`, `cape-nav-tree__items`, `cape-nav-tree__item` `data-state` |
+| NavTree | `cape-nav-tree` `data-size` `data-list-style` `data-highlight` `data-group-surface` | `cape-nav-tree__group` `data-state`, `cape-nav-tree__heading`, `cape-nav-tree__icon`, `cape-nav-tree__items`, `cape-nav-tree__item` `data-state`, `cape-nav-tree__description`, `cape-nav-tree__badge`, `cape-nav-tree__rail`, `cape-nav-tree__mark` |
 | NumberField | `cape-number-field` `data-variant` `data-size` `data-disabled` | `cape-number-field__step`, `cape-number-field__affix` |
 | OptionStrip | `cape-option-strip` `data-variant` `data-size` `data-disabled` `data-collapsed` | `cape-option-strip__surface`, `cape-option-strip__option` `data-state`, `cape-option-strip__count`, `cape-option-strip__marker` |
 | PageFooter | `cape-page-footer` | `cape-page-footer__start`, `cape-page-footer__end` |
@@ -423,7 +423,7 @@ key by key, so a theme adds or replaces one entry and keeps the rest.
 | `editButton` | `size: 'sm'` | `sizes` | EditButton |
 | `progress` | `variant: 'primary'` `size: 'sm'` | `variants` `tint` `colors` `sizes` | Progress |
 | `avatar` | `size: 'md'` | `sizes` | Avatar |
-| `navTree` | `size: 'md'` | `sizes` `items` | NavTree |
+| `navTree` | `size: 'md'` `listStyle: 'none'` `highlight: 'soft'` `highlightColor: 'primary'` `textColor: 'primary'` `groupSurface: 'none'` `headings: 'strong'` | `sizes` `items` `listStyles` `highlights` `highlightColors` `textColors` `tint` `colors` `groupSurfaces` `headingStyles` | NavTree |
 
 <!-- /theming -->
 

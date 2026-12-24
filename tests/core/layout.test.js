@@ -31,6 +31,55 @@ test('a tree that does not fold shows every group', () => {
     assert.equal(tree.view().isOpen(GROUPS[1]), true);
 });
 
+test('a list of closed groups makes the host the one who holds the state', () => {
+    const emitted = [];
+    const settings = { groups: GROUPS, current: '/tides', collapsible: true, closed: [] };
+    const tree = createNavTree({ read: () => settings, emit: (name, value) => emitted.push([name, value]) });
+
+    assert.equal(tree.view().isOpen(GROUPS[1]), true);
+
+    tree.toggle(GROUPS[1]);
+    assert.equal(tree.view().isOpen(GROUPS[1]), true);
+    assert.deepEqual(emitted, [['update:closed', ['Fleet']]]);
+
+    settings.closed = ['Fleet', 'hidden-from-this-person'];
+    assert.equal(tree.view().isOpen(GROUPS[1]), false);
+
+    settings.current = '/boats';
+    tree.sync();
+    assert.deepEqual(emitted.at(-1), ['update:closed', ['hidden-from-this-person']]);
+});
+
+test('a stored fold holds for the group of the current page', () => {
+    const tree = createNavTree({ read: () => ({ groups: GROUPS, current: '/tides', collapsible: true, closed: ['Harbour'] }) });
+
+    assert.equal(tree.view().isOpen(GROUPS[0]), false);
+});
+
+test('a tree that holds its own state tells which groups are folded', () => {
+    const emitted = [];
+    const tree = createNavTree({ read: () => ({ groups: GROUPS, current: '/tides', collapsible: true }), emit: (name, value) => emitted.push([name, value]) });
+
+    tree.toggle(GROUPS[0]);
+    assert.deepEqual(emitted, [['update:closed', ['Harbour', 'Fleet']]]);
+});
+
+test('a group is known by its key, so a translated label changes nothing', () => {
+    const groups = [{ ...GROUPS[0], key: 'harbour', label: 'Hafen' }];
+    const tree = createNavTree({ read: () => ({ groups, current: '', collapsible: true, closed: ['harbour'] }) });
+
+    assert.equal(tree.view().isOpen(groups[0]), false);
+});
+
+test('a group without a label never folds', () => {
+    const loose = { items: [{ label: 'Search', href: '/search' }] };
+    const tree = createNavTree({ read: () => ({ groups: [loose, ...GROUPS], current: '', collapsible: true }) });
+
+    tree.toggle(loose);
+    assert.equal(tree.view().folds(loose), false);
+    assert.equal(tree.view().isOpen(loose), true);
+});
+
 test('headings indent from the outermost level down to the deepest step', () => {
     const items = [{ id: 'tides', level: 2 }, { id: 'spring', level: 3 }, { id: 'neap', level: 9 }];
 

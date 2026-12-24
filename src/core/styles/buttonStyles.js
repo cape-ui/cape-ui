@@ -99,6 +99,7 @@ export const BADGE_VARIANTS = {
     success: 'bg-cape-success-100 text-cape-success-700 dark:bg-cape-success-500/15 dark:text-cape-success-300',
     warning: 'bg-cape-warning-100 text-cape-warning-700 dark:bg-cape-warning-500/15 dark:text-cape-warning-300',
     danger: 'bg-cape-danger-100 text-cape-danger-700 dark:bg-cape-danger-500/15 dark:text-cape-danger-300',
+    filled: 'bg-[color:var(--cape-badge-fill,var(--color-cape-primary-600))] text-[color:var(--cape-badge-ink,white)]',
 };
 
 export const BADGE_TINT =

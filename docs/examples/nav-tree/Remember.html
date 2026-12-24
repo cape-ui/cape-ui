@@ -1,0 +1,25 @@
+<div style="display: flex; flex-wrap: wrap; align-items: start; gap: 32px">
+    <cape-nav-tree id="tree" groups="[]" current="#/upcoming" collapsible closed='["office"]' style="width: 256px"></cape-nav-tree>
+    <p>To store: <code id="closed">["office"]</code></p>
+</div>
+
+<script>
+    const tree = document.getElementById('tree');
+
+    tree.groups = [
+        { key: 'trips', label: 'Trips', items: [{ label: 'Upcoming', href: '#/upcoming' }, { label: 'Past', href: '#/past' }] },
+        { key: 'fleet', label: 'Fleet', items: [{ label: 'Coaches', href: '#/coaches' }, { label: 'Drivers', href: '#/drivers' }] },
+        { key: 'office', label: 'Office', items: [{ label: 'Timetable', href: '#/timetable' }, { label: 'Fares', href: '#/fares' }] },
+    ];
+
+    tree.addEventListener('update:closed', () => {
+        document.getElementById('closed').textContent = JSON.stringify(tree.closed);
+    });
+
+    tree.addEventListener('navigate', (event) => {
+        const [item, click] = event.detail;
+
+        click.preventDefault();
+        tree.current = item.href;
+    });
+</script>

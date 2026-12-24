@@ -3,7 +3,7 @@ import './house.css';
 import { createApp, defineComponent, h, nextTick, shallowRef } from 'vue';
 import * as Cape from '@cape-ui/cape-ui/vue';
 
-const NAMES = /\.(size|variant|radio|mediaRatio)$|^tabs\.variants\.\w+\.button\./;
+const NAMES = /\.(size|variant|radio|mediaRatio)$|^navTree\.(listStyle|highlight|highlightColor|textColor|groupSurface|headings)$|^tabs\.variants\.\w+\.button\./;
 
 const scene = shallowRef([]);
 
@@ -53,8 +53,10 @@ const Region = defineComponent({
 });
 
 const Page = defineComponent({
-    props: { region: { type: Object, default: null }, toasts: { type: Array, required: true } },
+    props: { region: { type: Object, default: null }, toasts: { type: Array, required: true }, icons: { type: Object, required: true } },
     setup(props) {
+        Cape.provideIcons(props.icons);
+
         const toast = Cape.provideToasts();
 
         props.toasts.forEach((request) => toast.show(request));
@@ -68,10 +70,10 @@ const Page = defineComponent({
 
 window.theming = {
     entries: () => entriesOf(Cape.defaultTheme),
-    async draw(pieces, { theme = {}, marked = false, region = null, toasts = [] } = {}) {
+    async draw(pieces, { theme = {}, marked = false, region = null, toasts = [], icons = {} } = {}) {
         app?.unmount();
         scene.value = pieces;
-        app = createApp(Page, { region, toasts });
+        app = createApp(Page, { region, toasts, icons });
         app.use(Cape.cape, { theme: marked ? Cape.mergeTheme(markedTheme(), theme) : theme });
         app.mount('#app');
         await nextTick();
