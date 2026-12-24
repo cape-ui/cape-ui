@@ -239,10 +239,15 @@ From a flag on the row:
 import { computed } from 'vue';
 import { useSelection } from '@cape-ui/cape-ui/vue';
 
-const selection = useSelection(rows, { key: 'id', matchedTotal: computed(() => meta.value.total) });
+const selection = useSelection(rows, {
+    key: 'id',
+    matchedTotal: computed(() => meta.value.total),
+    filter: () => ({ q: state.q, status: state.status }),
+});
 ```
 
-`rows` is the ref `useDataTable` returns; `matchedTotal` takes a number or a ref.
+`rows` is the ref `useDataTable` returns; `matchedTotal` takes a number or a ref, `filter` a ref or a function.
+Leave out `matchedTotal` where the server only takes ids: the table then never offers more than the ticked rows.
 
 ```vue
 <th class="w-10">
@@ -254,20 +259,18 @@ const selection = useSelection(rows, { key: 'id', matchedTotal: computed(() => m
 </td>
 ```
 
-The bar that takes the toolbar's place once anything is selected:
+Give the selection to the table and put the actions into its `selection` slot. The row under the
+toolbar, the count, "Select all" and "Clear selection" come from the table. The toolbar keeps the search
+and the filters; never put a bulk action there:
 
 ```vue
-<div v-if="selection.any.value" class="flex items-center gap-3">
-    <span class="tabular-nums">{{ selection.count.value }} selected</span>
-    <Button
-        v-if="selection.allOnPage.value && selection.canSelectMatching.value && !selection.isMatchingScope.value"
-        variant="ghost" size="sm" @click="selection.selectMatching()"
-    >
-        Select all {{ selection.matched.value }}
-    </Button>
-    <Button variant="danger" size="sm" @click="removeSelected">Delete selected</Button>
-    <Button variant="ghost" size="sm" @click="selection.clear()">Clear selection</Button>
-</div>
+<DataTable :rows="rows" :selection="selection" …>
+    <template #toolbar>…</template>
+
+    <template #selection>
+        <Button variant="danger" @click="removeSelected">Delete selected</Button>
+    </template>
+</DataTable>
 ```
 
 The action sends the selection the way it was made:

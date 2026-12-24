@@ -26,7 +26,7 @@ const props = defineProps({
     url: { type: [Boolean, String], default: true },
     /** The field of a row that tells it from the others. */
     rowKey: { type: String, default: 'id' },
-    /** Puts a box in front of every row. While rows are ticked, a bar with their number and the `selection` slot takes the place of the toolbar. */
+    /** Puts a box in front of every row. While rows are ticked, a row under the toolbar shows how many and the buttons of the `selection` slot. Ticked rows stay ticked while a person searches, filters and turns pages. */
     selectable: { type: Boolean, default: false },
     /** Puts a button in the toolbar that shows and hides columns. A heading with `optional` starts hidden, one with `locked` always shows. */
     columnPicker: { type: Boolean, default: false },
@@ -99,7 +99,7 @@ defineExpose({
             <slot name="toolbar" />
         </template>
         <template #selection>
-            <!-- The buttons for the ticked rows, in the bar that stands in for the toolbar with `selectable`. -->
+            <!-- The buttons for the ticked rows, in the row under the toolbar. Needs `selectable`. -->
             <slot name="selection" />
         </template>
         <template v-if="$slots.filters" #filters>

@@ -54,6 +54,10 @@ endpoints they expect in a contract; any backend answering them works.
   `size` and `shape` may be and its boolean states; it has no file. Two things in the examples belong to the docs alone and stay
   out of your code: `<Named>`, a wrapper that prints a caption under its content, and
   everything imported from `../_support/`, which draws placeholder pictures and data.
+- Bulk actions of a `DataTable` stand in a row of their own under the toolbar: give the table
+  `:selection="selection"` from `useSelection` and put the buttons into its `selection` slot. Never put them, or a
+  count of ticked rows, into the `toolbar` slot, and never hide the search while rows are ticked. Row hover and the
+  tint of ticked rows come from the table; write no classes for them.
 - Corners come from the radius tokens: `rounded-cape-control` on what a pointer aims at,
   `rounded-cape-menu` on menus and small tiles, `rounded-cape-card` on cards and frames. Never a
   fixed `rounded-md` or `rounded-lg` on something of your own beside library components.
@@ -92,7 +96,7 @@ description: `docs/elements.md`.
   `<template>`: the pattern of every row, with `{field}` for a value. `sort="field"` on a `<th>` sorts, a
   field with a `name` in `slot="toolbar"` filters. The pattern knows no conditions or formats; the server
   sends finished text. `selectable` with buttons in `slot="selection"` and `element.selection` is a bulk
-  action. `column-picker` lets columns be hidden, `slot="filters"` puts filters into a panel, and
+  action, in a row of its own under the toolbar. `column-picker` lets columns be hidden, `slot="filters"` puts filters into a panel, and
   `<template slot="cards">` or `<template slot="list">` draws the same rows another way; `views-url` saves views. Read
   `docs/html-list-views.md` before building one. Its parts are in
   `src/elements/table`.

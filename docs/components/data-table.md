@@ -24,7 +24,7 @@ The parts of a data table: the `toolbar` slot with search and filters, the `head
 
 ```example data-table/BulkShip
 Selection and a bulk action
-The selection collects the ticked rows and `SelectionBox` draws the boxes. With a full page ticked, the bar offers every match of the filter; the action then sends the filter instead of the ids.
+The selection collects the ticked rows and `SelectionBox` draws the boxes. The actions stand in a row of their own under the toolbar, so a person can search and go on ticking. With a full page ticked, the row offers every match of the filter; the action then sends the filter instead of the ids.
 ```
 
 ## Notes
@@ -488,25 +488,27 @@ A selection is a promise about a set of rows. On one page it is a list of ids; a
 filtered result of ten thousand rows it cannot be, so the selection knows two scopes and
 lets a bulk action describe the set the same way the filter does.
 
-- **`page`** is the default. Ticked rows are collected by id in `ids`.
+- **`page`** is the default. Ticked rows are collected by id in `ids` and stay ticked across
+  searches, filters and pages.
 - **`matching`** means "everything the filter answers with". Instead of ids, the selection
   collects the rows the person ticked *off* in `excludedIds`. `count` is the matched total
-  minus those exclusions.
+  minus those exclusions. Another filter lets go of it, because it would then mean other rows.
 
 ### The selection
 
-It is made from the rows on screen and takes two settings:
+It is made from the rows on screen and takes three settings:
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `key` | `'id'` | The row property that identifies a row. |
 | `matchedTotal` | `null` | How many rows the current filter matches, usually `meta.total`. Without it the matching scope cannot count and stays unavailable. |
+| `filter` | `null` | The search and filters the rows are asked for with. Give it wherever `matchedTotal` is given: it is how the selection learns that "everything" would now mean other rows. |
 
 | Returns | Meaning |
 | --- | --- |
 | `scope` | `'page'` or `'matching'`. |
 | `isMatchingScope` | Whether the scope is `matching`. |
-| `canSelectMatching` | `true` when the result has more rows than the page shows. |
+| `canSelectMatching` | `true` when the result has more rows than the page shows and no row was ticked under another filter. |
 | `matched` | The matched total, as a number. |
 | `ids` | The ticked ids; empty in matching scope. |
 | `excludedIds` | The unticked ids; empty in page scope. |
@@ -519,15 +521,19 @@ It is made from the rows on screen and takes two settings:
 | `selectPage()` | Back to the page scope with the page ticked. |
 | `remove(id)` | Unticks one row. |
 | `clear()` | Drops the selection and returns to the page scope. |
+| `filterChanged()` | What `filter` calls by itself; for a page that keeps its filter elsewhere. |
 
 `SelectionBox` is the checkbox for a row or the header. It stops the click from reaching the
 row, so a selectable row can still open on click.
 
-### The bulk bar
+### The row for bulk actions
 
-Once anything is selected, the toolbar makes room for the count and the actions. When the
-page is fully ticked and the result is larger than the page, offer the rest with
-`selectMatching()`.
+Given the `selection`, the table shows a row of its own between the toolbar and the headings as
+soon as anything is ticked: the count, the actions from the `selection` slot and "Clear selection".
+When the page is fully ticked and the result is larger than the page, it offers the rest as well.
+
+The toolbar stays as it is. A person ticks a few rows, searches for others and goes on ticking, so
+a bulk action never replaces the search and never stands beside it.
 
 ### Sending the selection
 
@@ -548,6 +554,12 @@ again and skip the excluded ids. It never receives ten thousand ids:
 
 The selection describes a result. If the result changed between selecting and acting, the
 action follows the data. Say so in the confirm when that matters.
+
+### Rows under the pointer
+
+A row answers the pointer with a light tint, and a row whose `SelectionBox` is ticked keeps the
+primary tint. Both come from the table. A row that spans columns with `colspan`, such as a group
+heading, does not answer the pointer. A background class of your own on the row wins.
 
 ## Responsive behaviour
 
@@ -618,12 +630,13 @@ Columns · Reset columns · Sort by · Asc · Desc · Filters · Minimize · Cle
 Views · Save view · Save as new · Save changes · Rename · Delete · Reset view · Shared with you
 Your views · unsaved · Name this view · No saved views yet. Apply filters or change the sort order, then save the current view.
 Set as default · Unset default · Default view
+:count selected · Select all :count · Clear selection
 ```
 
 The table in HTML builds its own toolbar and passes these too:
 
 ```
-Select page · Select row · :count selected · Select all :count · Clear selection · Reset filters
+Select page · Select row · Reset filters
 View · Table · Cards · List · Could not save this view
 ```
 

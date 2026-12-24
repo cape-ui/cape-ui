@@ -9,15 +9,19 @@ import { createStore } from '../state/store.js';
  * @property {Set<any>} excluded The ids ticked off again in the `matching` scope.
  * @property {any[]} pageIds The ids of the rows on screen.
  * @property {number} matched How many rows the current filter matches.
+ * @property {boolean} mixed Some of the ticked rows were ticked under another filter.
  */
 
 export function pageIdsOf(rows, key) {
     return (rows ?? []).map((row) => row[key]);
 }
 
-/** Offering the wider scope is pointless while a page already holds every match. */
+/**
+ * Offering the wider scope is pointless while a page already holds every match, and it would drop
+ * rows ticked under another filter without a word.
+ */
 export function canSelectMatching(reading) {
-    return reading.matched > reading.pageIds.length;
+    return reading.matched > reading.pageIds.length && !reading.mixed;
 }
 
 export function selectedIds(reading) {
@@ -65,19 +69,19 @@ export function isSelected(reading, id) {
  * @param {{read: () => {rows: object[], matchedTotal?: number|null, key?: string}}} host
  */
 export function createSelection({ read }) {
-    const store = createStore({ scope: 'page', chosen: new Set(), excluded: new Set() });
+    const store = createStore({ scope: 'page', chosen: new Set(), excluded: new Set(), mixed: false });
 
     function reading() {
         const { rows, matchedTotal = null, key = 'id' } = read();
-        const { scope, chosen, excluded } = store.get();
+        const { scope, chosen, excluded, mixed } = store.get();
 
-        return { matching: scope === 'matching', chosen, excluded, pageIds: pageIdsOf(rows, key), matched: Number(matchedTotal ?? 0) };
+        return { matching: scope === 'matching', chosen, excluded, mixed, pageIds: pageIdsOf(rows, key), matched: Number(matchedTotal ?? 0) };
     }
 
     function write(target, mutate) {
         const next = new Set(store.get()[target]);
         mutate(next);
-        store.set({ [target]: next });
+        store.set({ [target]: next, ...(target === 'chosen' && next.size === 0 ? { mixed: false } : {}) });
     }
 
     function has(id) {
@@ -117,11 +121,11 @@ export function createSelection({ read }) {
     }
 
     function selectMatching() {
-        store.set({ scope: 'matching', excluded: new Set(), chosen: new Set() });
+        store.set({ scope: 'matching', excluded: new Set(), chosen: new Set(), mixed: false });
     }
 
     function selectPage() {
-        store.set({ scope: 'page', excluded: new Set(), chosen: new Set(reading().pageIds) });
+        store.set({ scope: 'page', excluded: new Set(), chosen: new Set(reading().pageIds), mixed: false });
     }
 
     function remove(id) {
@@ -129,7 +133,21 @@ export function createSelection({ read }) {
     }
 
     function clear() {
-        store.set({ scope: 'page', chosen: new Set(), excluded: new Set() });
+        store.set({ scope: 'page', chosen: new Set(), excluded: new Set(), mixed: false });
+    }
+
+    /**
+     * To be called when the rows are filtered another way. Rows ticked one by one stay ticked;
+     * "everything the filter finds" is let go of, because it would now mean other rows.
+     */
+    function filterChanged() {
+        const current = reading();
+
+        if (current.matching) {
+            clear();
+        } else if (current.chosen.size > 0) {
+            store.set({ mixed: true });
+        }
     }
 
     function view() {
@@ -150,5 +168,5 @@ export function createSelection({ read }) {
         };
     }
 
-    return { store, view, subscribe: store.subscribe, has, set, toggle, togglePage, selectMatching, selectPage, remove, clear };
+    return { store, view, subscribe: store.subscribe, has, set, toggle, togglePage, selectMatching, selectPage, remove, clear, filterChanged };
 }

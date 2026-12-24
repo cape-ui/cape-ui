@@ -210,7 +210,7 @@ test.describe('a table in HTML that loads from a server', () => {
         await expect(rows(page).nth(1)).toContainText('B-103');
         await rows(page).nth(1).getByRole('checkbox').check({ force: true });
         await expect(page.getByText('1 selected')).toBeVisible();
-        await expect(page.getByPlaceholder('Search bookings')).toHaveCount(0);
+        await expect(page.getByPlaceholder('Search bookings')).toBeVisible();
 
         await page.getByRole('button', { name: 'Cancel bookings' }).click();
         expect(await page.evaluate(() => window.sent)).toEqual({ count: 1, scope: 'page', ids: [3], excludedIds: [], filter: { q: '', state: 'open', locked: '' } });
@@ -222,22 +222,56 @@ test.describe('a table in HTML that loads from a server', () => {
         expect(await page.evaluate(() => window.sent)).toMatchObject({ count: 11, scope: 'matching', ids: [], excludedIds: [1] });
 
         await page.getByRole('button', { name: 'Clear selection' }).click();
-        await expect(page.getByPlaceholder('Search bookings')).toBeVisible();
+        await expect(page.getByText('selected')).toHaveCount(0);
         await expect(page.locator('cape-combobox')).toContainText('Open');
         expect(await page.evaluate(() => window.told)).toEqual([1, 5, 12, 11, 0]);
         expect(problems).toEqual([]);
     });
 
-    test('a step back to another filter lets go of what was ticked', async ({ page }) => {
+    test('a choice is put together from several searches, and only "all" is let go of', async ({ page }) => {
         await open(page, table({ attributes: 'selectable' }));
-        await page.locator('cape-combobox [role=combobox]').click();
-        await page.getByRole('option', { name: 'Paid' }).click();
-        await expect(rows(page).first()).toContainText('B-102');
+
+        const search = page.getByPlaceholder('Search bookings');
+        const chosen = () => page.evaluate(() => JSON.parse(JSON.stringify(document.getElementById('bookings').selection)));
+
         await rows(page).first().getByRole('checkbox').check({ force: true });
-        await expect(page.getByText('1 selected')).toBeVisible();
-        await page.goBack();
-        await expect(page.getByPlaceholder('Search bookings')).toBeVisible();
-        expect(await page.evaluate(() => document.getElementById('bookings').selection.count)).toBe(0);
+        await search.fill('Petrel');
+        await expect(rows(page).first()).toContainText('B-103');
+        await rows(page).first().getByRole('checkbox').check({ force: true });
+        await expect(page.getByText('2 selected')).toBeVisible();
+        expect((await chosen()).ids).toEqual([1, 3]);
+
+        await search.fill('');
+        await expect(rows(page).first()).toContainText('B-101');
+        await expect(rows(page).first().getByRole('checkbox')).toBeChecked();
+
+        await page.getByRole('checkbox', { name: 'Select page' }).check({ force: true });
+        await expect(page.getByText('5 selected')).toBeVisible();
+        await expect(page.getByRole('button', { name: /Select all/ })).toHaveCount(0);
+
+        await page.getByRole('button', { name: 'Clear selection' }).click();
+        await page.getByRole('checkbox', { name: 'Select page' }).check({ force: true });
+        await page.getByRole('button', { name: 'Select all 23' }).click();
+        await search.fill('Heron');
+        await expect(rows(page).nth(1)).toContainText('B-105');
+        expect((await chosen()).count).toBe(0);
+        expect(problems).toEqual([]);
+    });
+
+    test('a row answers the pointer and keeps a tint while it is ticked', async ({ page }) => {
+        await open(page, table({ attributes: 'selectable' }));
+
+        const surface = (at) => rows(page).nth(at).evaluate((node) => getComputedStyle(node).backgroundColor);
+        const still = await surface(0);
+
+        await rows(page).nth(1).hover();
+        expect(await surface(1)).not.toBe(still);
+        expect(await surface(0)).toBe(still);
+
+        await rows(page).nth(2).getByRole('checkbox').check({ force: true });
+        await rows(page).nth(0).hover();
+        expect(await surface(2)).not.toBe(still);
+        expect(await surface(1)).toBe(still);
     });
 
     const CHOICE = `<tr><th sort="number" locked>Number</th><th sort="boat">Boat</th><th name="state" optional>State</th><th name="action">Action</th><th sort="price" numeric>Price</th></tr>`;

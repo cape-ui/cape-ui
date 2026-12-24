@@ -203,9 +203,12 @@ view into `shared-view`, with `"owned": false`.
 
 ## Selection and bulk actions
 
-`selectable` puts a box in front of every row. Once one is ticked, a bar takes the place of the
-toolbar: how many are ticked, your buttons from `slot="selection"`, and a way to let go of them.
+`selectable` puts a box in front of every row. Once one is ticked, a row appears under
+the toolbar: how many are ticked, your buttons from `slot="selection"`, and a way to let go of them.
 With a full page ticked it also offers everything the filter finds, on pages never opened too.
+
+Ticked rows stay ticked while a person searches, filters and turns pages, so a choice can be put
+together from several searches. Only "everything the filter finds" is let go of when the filter changes.
 
 ```html
 <cape-data-table id="invoices" src="/api/invoices" selectable>
