@@ -149,3 +149,8 @@ test.describe('datagrid on a backend of the application\'s own', () => {
         await expect(table(page).getByPlaceholder('Search invoices')).toHaveValue('Kelp');
     });
 });
+
+test('the toolbar of a table blurs nothing, as nothing is ever behind it', async ({ page }) => {
+    await page.goto('/datagrid.html');
+    await expect(page.locator('.cape-data-table > .sticky').first()).toHaveCSS('backdrop-filter', 'none');
+});

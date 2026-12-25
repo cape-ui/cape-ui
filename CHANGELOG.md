@@ -10,6 +10,7 @@ Within 1.x a minor version may change options, events and class names. Such chan
 - A `Modal` and the `Lightbox` no longer blur the page behind them; the modal dims it slightly more, the
   lightbox covers it completely. The browser recomputed the blur over the whole screen for every frame as long as
   anything moved, on the page or in the dialog.
+- The toolbar of a `DataTable` no longer blurs what is behind it, as nothing ever is. It looks the same.
 
 ## 1.3.2
 
