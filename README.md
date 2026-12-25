@@ -1,41 +1,37 @@
-# Cape UI
+<p align="center">
+  <a href="https://github.com/cape-ui/cape-ui">
+    <img src="https://cape-ui.github.io/cape-ui/logo.svg" alt="Cape UI Logo" width="200">
+  </a>
+</p>
 
-Refined interfaces for elegant apps. A UI library with a framework-free core, styled with Tailwind CSS 4. Its
-components come as Vue components and as HTML elements for any page. It knows no backend.
+<h1 align="center">Cape UI</h1>
 
-## In any page
+<p align="center">
+Refined interfaces for elegant apps.<br>
+A UI library with a framework-free core, styled with Tailwind CSS 4.
+</p>
 
-No build and nothing to install:
+<p align="center">
+  <a href="https://www.npmjs.com/package/@cape-ui/cape-ui"><img src="https://img.shields.io/npm/v/@cape-ui/cape-ui.svg?style=flat-square" alt="Latest Version on npm"></a>
+  <a href="https://www.npmjs.com/package/@cape-ui/cape-ui"><img src="https://img.shields.io/npm/dm/@cape-ui/cape-ui.svg?style=flat-square" alt="Monthly Downloads"></a>
+  <a href="https://github.com/cape-ui/cape-ui/blob/main/LICENSE.md"><img src="https://img.shields.io/npm/l/@cape-ui/cape-ui.svg?style=flat-square" alt="License"></a>
+</p>
 
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/cape.css" />
-<script src="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/html/cape.js"></script>
+---
 
-<cape-button variant="cta">Book berth</cape-button>
-```
+Everything an application's interface needs, from buttons and fields to a data table, a gallery, a global search and a file manager. Use it as Vue components or as HTML elements on any page.
 
-See `docs/elements.md`.
+## Highlights
 
-## In a page with Vue from a CDN
+- **The whole interface** — controls, overlays, data table, gallery, global search and file manager in one look
+- **One shared core** — state, keyboard, positioning and requests live in a core without a framework, ready for components of your own
+- **No backend built in** — components that need a server describe their requests in a contract; any backend that answers them works
+- **Themed with tokens** — colours, radii and control heights are CSS variables, with native dark mode
+- **Ready for AI agents** — `AGENTS.md` ships with the package and holds the rules, the inventory and the contracts
 
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/cape.css" />
-<script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/vue/cape.js"></script>
+## Installation
 
-<div id="app">
-    <cape-button variant="cta">Book berth</cape-button>
-</div>
-
-<script>
-    Vue.createApp({ components: { CapeButton: Cape.Button } }).use(Cape.cape).mount('#app');
-</script>
-```
-
-Each script holds one flavour only and is complete, with the text editor and all Heroicons. The addresses load the newest version; the files can also be
-copied from the folder `dist` of the package and served by the application.
-
-## In a Vue application with a build
+**With a build**
 
 Needs Vue 3.4 or newer and Tailwind CSS 4.
 
@@ -43,99 +39,51 @@ Needs Vue 3.4 or newer and Tailwind CSS 4.
 npm install @cape-ui/cape-ui
 ```
 
-```css
-@import 'tailwindcss';
-@import '@cape-ui/cape-ui/css/theme.css';
+Then add the styles and the Vite option from the [installation guide](https://cape-ui.github.io/cape-ui/installation).
 
-@source '../node_modules/@cape-ui/cape-ui/src';
+**Without a build**
 
-@custom-variant dark (&:where(.dark, .dark *));
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/cape.css" />
+<script src="https://cdn.jsdelivr.net/npm/@cape-ui/cape-ui/dist/html/cape.js"></script>
 ```
 
-The line `optimizeDeps` is required: without it Vite's development server loads the package twice.
+## A Quick Look
 
-```js
-// vite.config.js
-import { defineConfig } from 'vite';
-import vue from '@vitejs/plugin-vue';
-import tailwindcss from '@tailwindcss/vite';
-
-export default defineConfig({
-    plugins: [vue(), tailwindcss()],
-    optimizeDeps: { exclude: ['@cape-ui/cape-ui'] },
-});
-```
-
-```js
-import { createApp } from 'vue';
-import { cape } from '@cape-ui/cape-ui/vue';
-import App from './App.vue';
-
-createApp(App).use(cape).mount('#app');
-```
+**Vue**
 
 ```vue
 <script setup>
-import { Button, TextField } from '@cape-ui/cape-ui/vue';
+import { ref } from 'vue';
+import { Button, Modal, TextField } from '@cape-ui/cape-ui/vue';
+
+const boat = ref('');
+const open = ref(false);
 </script>
+
+<template>
+    <TextField v-model="boat" aria-label="Boat name" />
+    <Button variant="cta" @click="open = true">Book berth</Button>
+    <Modal :open="open" title="Booked" @close="open = false">{{ boat }}</Modal>
+</template>
 ```
 
-## The core alone
+**HTML**
 
-State, keyboard, positioning and requests without markup and without a framework, for components of
-your own. See `docs/core.md`.
-
-```js
-import { createCombobox } from '@cape-ui/cape-ui';
+```html
+<cape-text-field aria-label="Boat name"></cape-text-field>
+<cape-button variant="cta">Book berth</cape-button>
 ```
 
-## Entries
+## Documentation
 
-| Import | Contents |
-| --- | --- |
-| `@cape-ui/cape-ui` | the core: controllers, theme, style tables, colour and date formatting, the request client |
-| `@cape-ui/cape-ui/vue` | every Vue component, composable and provider |
-| `@cape-ui/cape-ui/vue/wysiwyg` | the rich-text editor, needs TipTap |
-| `@cape-ui/cape-ui/vue/heroicons` | Heroicon picker and named icons, needs `@heroicons/vue` |
-| `@cape-ui/cape-ui/elements` | the HTML elements for a project with a build |
-| `@cape-ui/cape-ui/dist/html/cape.js` | the HTML elements for a page without a build |
-| `@cape-ui/cape-ui/dist/vue/cape.js` | the Vue components for a page without a build, needs Vue on the page |
-| `@cape-ui/cape-ui/dist/cape.css` | the look for both |
-| `@cape-ui/cape-ui/css/theme.css` | design tokens (`cape-*`) |
+Full guide, every component with live examples and the server contracts: **[cape-ui.github.io/cape-ui](https://cape-ui.github.io/cape-ui/)**
 
-## Blocks
-
-Layout presets built from the components, under `src/blocks`. They are not exported: copy a
-block into your project and adapt it.
-
-| Block | Path |
-| --- | --- |
-| Sign-in | `src/blocks/vue/sign-in` |
-| List view | `src/blocks/vue/list-view` |
-| Free view | `src/blocks/vue/free-view` |
-
-## Server contracts
-
-A component that needs a server describes the endpoints it expects. Any backend answering
-them works; requests go through the client the application provides.
-
-| Component | Contract |
-| --- | --- |
-| Datagrid | `docs/contracts/datagrid.md` |
-| Search | `docs/contracts/search.md` |
-| File manager | `docs/contracts/file-manager.md` |
-
-## AI agents
-
-`AGENTS.md` ships with the package: the rules, the inventory, the contracts and the blocks
-with their paths, for an agent working in a project that uses Cape.
-
-## Playground
+## Testing
 
 ```bash
 cd playground
 npm install
-npm run dev
 npm test
 ```
 
