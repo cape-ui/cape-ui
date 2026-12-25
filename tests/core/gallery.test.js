@@ -122,7 +122,7 @@ test('a video without a poster takes its bars from a frame of its own', () => {
 
 function drawingBoard(t) {
     const drawn = [];
-    const canvas = () => ({ width: 0, height: 0, isConnected: true, getContext: function () { return { drawImage: (source, ...area) => drawn.push({ source, area }) }; } });
+    const canvas = () => ({ width: 0, height: 0, isConnected: true, getContext: function () { return { fillRect() {}, drawImage: (source, ...area) => drawn.push({ source, area, canvas: this }) }; } });
 
     globalThis.document = { createElement: canvas };
     t.after(() => delete globalThis.document);
@@ -142,20 +142,23 @@ test('a picture is reduced once and its outermost pixels are drawn into each bar
     assert.equal(drawn.length, 0);
 
     gallery.stillLoaded(picture, { target: element });
-    assert.deepEqual(drawn.map(({ area }) => area), [
+    assert.deepEqual(drawn.slice(0, 3).map(({ area }) => area), [
         [0, 0, 900, 1600, 0, 0, 256, 256],
         [0, 0, 256, 256, 0, 0, 32, 32],
-        [0, 0, 1, 32, 0, 0, 1, 12],
-        [0, 0, 1, 12, 0, 0, 1, 128],
+        [0, 0, 1, 32, 0, 0, 1, 32],
     ]);
+    assert.equal(drawn.at(-1).canvas, start);
+    assert.deepEqual([start.width, start.height], [1, 96]);
+
+    const forOneBar = drawn.length - 2;
 
     gallery.edge(end, picture, 'x', 'end');
-    assert.deepEqual(drawn[4].area, [31, 0, 1, 32, 0, 0, 1, 12]);
+    assert.deepEqual(drawn[forOneBar + 2].area, [31, 0, 1, 32, 0, 0, 1, 32]);
 
     gallery.stillLoaded(picture, { target: element });
     gallery.edge(start, picture, 'x', 'start');
     gallery.edge(end, picture, 'x', 'end');
-    assert.equal(drawn.length, 6);
+    assert.equal(drawn.length, 2 + forOneBar * 2);
 });
 
 test('a video without a poster draws its bars from its first frame', (t) => {
@@ -163,13 +166,16 @@ test('a video without a poster draws its bars from its first frame', (t) => {
     const film = { src: 'harbour/dredger.mp4', type: 'video' };
     const { gallery } = mount({ images: [film, ...HARBOUR] });
 
-    gallery.edge(canvas(), film, 'y', 'end');
+    const bar = canvas();
+
+    gallery.edge(bar, film, 'y', 'end');
     gallery.frameLoaded(film, { target: { videoWidth: 1600, videoHeight: 900, readyState: 1 } });
     assert.equal(drawn.length, 0);
 
     gallery.frameLoaded(film, { target: { videoWidth: 1600, videoHeight: 900, readyState: 2 } });
-    assert.deepEqual(drawn[2].area, [0, 31, 32, 1, 0, 0, 12, 1]);
-    assert.deepEqual(drawn[3].area, [0, 0, 12, 1, 0, 0, 128, 1]);
+    assert.deepEqual(drawn[2].area, [0, 31, 32, 1, 0, 0, 32, 1]);
+    assert.equal(drawn.at(-1).canvas, bar);
+    assert.deepEqual([bar.width, bar.height], [96, 1]);
 });
 
 test('a poster in front of a player is loaded for its bars once', (t) => {
@@ -189,7 +195,7 @@ test('a poster in front of a player is loaded for its bars once', (t) => {
     gallery.edge(canvas(), image, 'y', 'start');
     gallery.edge(canvas(), image, 'y', 'end');
     assert.deepEqual(requested, ['harbour/tour-bars.jpg']);
-    assert.equal(drawn.length, 6);
+    assert.equal(drawn.filter(({ area }) => area[2] === 1280).length, 1);
 });
 
 test('a video without a poster is measured by its own address', () => {
