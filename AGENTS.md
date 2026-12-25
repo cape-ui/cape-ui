@@ -376,7 +376,7 @@ order of the toolbar and the root element with `useViewWidth()`.
 ## Showing pictures
 
 - `Gallery` shows every picture whole by default (`fit="ambient"`): that is `contain` with the
-  bars beside the picture filled from its own blurred edge. Leave `fit` unset unless the design asks for
+  bars beside the picture filled with the shades of its own edge. Leave `fit` unset unless the design asks for
   plain bars (`contain`) or for cropping every picture to the stage (`cover`).
 - A picture is `{ src, thumb?, preview?, caption?, alt? }`. `src` is the full version, `thumb`
   the small one for strips, `preview` a version the page has already loaded.

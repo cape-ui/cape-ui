@@ -28,7 +28,7 @@ How a picture fills the stage
 
 ```example gallery/Ambient
 Pictures of different shapes
-A gallery shows every picture whole. A portrait or a panorama keeps its frame, and the bars beside it continue the picture's own edge, softly blurred.
+A gallery shows every picture whole. A portrait or a panorama keeps its frame, and the bars beside it continue the shades of the picture's own edge.
 ```
 
 ```example gallery/FromList
@@ -114,8 +114,8 @@ open lightbox keeps the keys.
 
 
 `fit="ambient"`, the default, is `contain` with bars that continue the picture: a picture that does
-not fit the stage keeps its whole frame, and each bar shows the picture's outermost edge, stretched
-across it and softly blurred. A portrait gets bars left and right, a panorama above and below. A
+not fit the stage keeps its whole frame, and each bar continues the shades of the
+picture's outermost edge as a soft gradient. A portrait gets bars left and right, a panorama above and below. A
 picture within 5% of the stage ratio is cropped to fill instead.
 
 A video and an embedded player get the same bars from their `poster`, before and while they play on
@@ -123,7 +123,7 @@ the stage. A video without a `poster` takes them from its first frame, which is 
 so a video from any server gets them too; an embedded player without a `poster` has none. A video's
 bars follow the video's own shape once it has loaded.
 
-The bars draw the picture itself and read none of its pixels, so a picture from any server gets them,
+The bars are drawn once, from a tiny copy of the picture, and read none of its pixels, so a picture from any server gets them,
 with or without CORS headers. Which bars a picture needs is known once it has loaded. To know it
 before, pass the stored size:
 

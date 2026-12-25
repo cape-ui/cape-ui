@@ -41,62 +41,74 @@ export function barShare(size, ratio) {
     return Math.max(0, (1 - covered) / 2);
 }
 
-export function cssUrl(src) {
-    return `url("${String(src).replace(/["\\]/g, '\\$&').replace(/\n/g, '\\a ')}")`;
+export function ambientStyle(size, ratio) {
+    return { '--cape-gallery-ambient-bar': `${(barShare(size, ratio) * 100).toFixed(3)}%` };
 }
 
-export function ambientStyle(size, ratio, src = null) {
-    const bar = { '--cape-gallery-ambient-bar': `${(barShare(size, ratio) * 100).toFixed(3)}%` };
+// ----- Bars drawn once from a tiny copy of the picture -----
 
-    return src ? { ...bar, '--cape-gallery-ambient-image': cssUrl(src) } : bar;
+const REDUCED = 256;
+const COPY = 32;
+const SHADES = 12;
+const BAR_LENGTH = 128;
+const copies = new Map();
+
+function redraw(source, [x, y, width, height], canvas) {
+    const context = canvas.getContext('2d');
+
+    if (context) {
+        context.imageSmoothingQuality = 'high';
+        context.drawImage(source, x, y, width, height, 0, 0, canvas.width, canvas.height);
+    }
+
+    return canvas;
 }
 
-// ----- Bars from a frame of a video without a poster -----
+function blank(width, height) {
+    const canvas = document.createElement('canvas');
 
-const EDGE_SHARE = 0.04;
-const FRAME_LENGTH = 160;
-const frames = new Map();
+    return Object.assign(canvas, { width, height });
+}
 
-// The frame is only ever drawn onto another canvas, never read, so a video from a server without CORS headers works too.
-export function takeFrame(src, video) {
-    if (frames.has(src)) {
+// The copy is only ever drawn onto another canvas, never read, so media from a server without CORS headers works too.
+export function takeCopy(src, media) {
+    if (copies.has(src)) {
         return true;
     }
 
-    if (typeof document === 'undefined' || !(video?.videoWidth > 0) || video.readyState < 2) {
+    const width = media?.naturalWidth || (media?.readyState >= 2 && media.videoWidth) || 0;
+    const height = media?.naturalHeight || (media?.readyState >= 2 && media.videoHeight) || 0;
+
+    if (typeof document === 'undefined' || !width || !height) {
         return false;
     }
 
-    const scale = Math.min(1, FRAME_LENGTH / Math.max(video.videoWidth, video.videoHeight));
-    const frame = document.createElement('canvas');
+    const reduced = redraw(media, [0, 0, width, height], blank(REDUCED, REDUCED));
 
-    frame.width = Math.max(1, Math.round(video.videoWidth * scale));
-    frame.height = Math.max(1, Math.round(video.videoHeight * scale));
-    frame.getContext('2d')?.drawImage(video, 0, 0, frame.width, frame.height);
-    frames.set(src, frame);
+    copies.set(src, redraw(reduced, [0, 0, REDUCED, REDUCED], blank(COPY, COPY)));
 
     return true;
 }
 
+/*
+ * The outermost pixels of the tiny copy, one row or column of them, are reduced to a dozen shades and drawn back
+ * out over the length of the bar. What lies between two shades is blended by the drawing itself, which makes a soft
+ * gradient along the edge; across the bar the canvas is one pixel wide and stretched.
+ */
 export function paintEdge(canvas, src, axis, side) {
-    const frame = frames.get(src);
-    const context = frame ? canvas?.getContext?.('2d') : null;
+    const copy = copies.get(src);
 
-    if (!context) {
-        return;
+    if (!canvas || !copy) {
+        return false;
     }
 
     const across = axis === 'x';
-    const length = across ? frame.width : frame.height;
-    const strip = Math.max(1, Math.round(length * EDGE_SHARE));
-    const from = side === 'end' ? length - strip : 0;
+    const at = side === 'end' ? COPY - 1 : 0;
+    const shades = redraw(copy, across ? [at, 0, 1, COPY] : [0, at, COPY, 1], across ? blank(1, SHADES) : blank(SHADES, 1));
 
-    canvas.width = across ? 8 : 64;
-    canvas.height = across ? 64 : 8;
+    canvas.width = across ? 1 : BAR_LENGTH;
+    canvas.height = across ? BAR_LENGTH : 1;
+    redraw(shades, [0, 0, shades.width, shades.height], canvas);
 
-    if (across) {
-        context.drawImage(frame, from, 0, strip, frame.height, 0, 0, canvas.width, canvas.height);
-    } else {
-        context.drawImage(frame, 0, from, frame.width, strip, 0, 0, canvas.width, canvas.height);
-    }
+    return true;
 }

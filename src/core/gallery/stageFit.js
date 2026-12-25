@@ -10,14 +10,11 @@ export function stageFit(fit, size, ratio) {
 }
 
 export function stageAmbient(fit, image, size, ratio) {
-    const edge = stillOf(image);
-    const fromFrame = !edge && isVideo(image);
-
-    if (fit !== 'ambient' || !image || !(edge || fromFrame) || !size || cropsToFrame(size, ratio)) {
+    if (fit !== 'ambient' || !image || !(stillOf(image) || isVideo(image)) || !size || cropsToFrame(size, ratio)) {
         return null;
     }
 
-    return { axis: ambientAxis(size, ratio), style: ambientStyle(size, ratio, edge), fromFrame };
+    return { axis: ambientAxis(size, ratio), style: ambientStyle(size, ratio) };
 }
 
 export function playerSize(image) {

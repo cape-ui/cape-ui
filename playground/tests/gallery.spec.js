@@ -26,6 +26,17 @@ async function openLightbox(page) {
     await expect(lightbox(page)).toBeVisible();
 }
 
+/* Whether each bar of a slide has been drawn; a bar drawn from another server cannot be read back and names the refusal. */
+function painted(slide) {
+    return slide.locator('canvas.cape-gallery-ambient-edge').evaluateAll((bars) => bars.map((bar) => {
+        try {
+            return bar.getContext('2d').getImageData(Math.floor(bar.width / 2), Math.floor(bar.height / 2), 1, 1).data[3] > 0;
+        } catch (error) {
+            return error.name;
+        }
+    }));
+}
+
 async function closeLightbox(page) {
     await page.keyboard.press('Escape');
     await expect(lightbox(page)).toBeHidden();
@@ -461,13 +472,14 @@ test.describe('video', () => {
         const still = media(page).locator('[style*="translate3d(0%"]');
 
         await expect(still).toHaveAttribute('data-ambient', 'y');
-        await expect(still).toHaveAttribute('style', /--cape-gallery-ambient-image: url\("\.\/videos\/flower\.jpg"\)/);
+        await expect.poll(() => painted(still)).toEqual([true, true]);
 
         await inline(page).scrollIntoViewIfNeeded();
         const playing = inline(page).locator('[style*="translate3d(0%"]');
 
         await expect(playing).toHaveAttribute('data-ambient', 'y');
         await expect(playing).toHaveAttribute('style', /--cape-gallery-ambient-bar: 7\.813%/);
+        await expect.poll(() => painted(playing)).toEqual([true, true]);
         await expect(inline(page).getByLabel('Bee on a flower')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     });
 
@@ -728,12 +740,11 @@ test.describe('ambient bars', () => {
         await ambient(page).scrollIntoViewIfNeeded();
 
         await expect(current(page)).toHaveAttribute('data-ambient', 'x');
-        await expect(current(page)).toHaveAttribute('style', /--cape-gallery-ambient-image: url\("https:\/\/picsum\.photos\/id\/1025\/1000\/1500"\)/);
         await expect(current(page)).toHaveAttribute('style', /--cape-gallery-ambient-bar: 27\.778%/);
         await expect(current(page).locator('img')).toHaveClass(/object-contain/);
 
-        const bar = await current(page).evaluate((slide) => getComputedStyle(slide, '::before').backgroundImage);
-        expect(bar).toContain('picsum.photos/id/1025/1000/1500');
+        await expect.poll(() => painted(current(page))).toEqual(['SecurityError', 'SecurityError']);
+        await expect(current(page).locator('canvas').first()).toHaveCSS('filter', 'none');
         expect(read).toEqual([]);
     });
 
@@ -763,11 +774,7 @@ test.describe('ambient bars', () => {
         await expect(slide.locator('canvas.cape-gallery-ambient-edge')).toHaveCount(2);
         await expect(slide.locator('video')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 
-        await expect.poll(() => slide.locator('canvas[data-edge="end"]').evaluate((canvas) => {
-            const pixel = canvas.getContext('2d').getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data;
-
-            return canvas.height === 8 && pixel[3] > 0;
-        })).toBe(true);
+        await expect.poll(() => painted(slide)).toEqual([true, true]);
     });
 
     test('fills them from a video of another server without CORS headers, drawing and never reading it', async ({ page }) => {
@@ -779,15 +786,7 @@ test.describe('ambient bars', () => {
         await foreign.scrollIntoViewIfNeeded();
         await expect(slide).toHaveAttribute('data-ambient', 'y');
 
-        await expect.poll(() => slide.locator('canvas[data-edge="start"]').evaluate((canvas) => {
-            try {
-                canvas.getContext('2d').getImageData(0, 0, 1, 1);
-
-                return 'readable';
-            } catch (error) {
-                return `${error.name} ${canvas.width}x${canvas.height}`;
-            }
-        })).toBe('SecurityError 64x8');
+        await expect.poll(() => painted(slide)).toEqual(['SecurityError', 'SecurityError']);
         expect(errors).toEqual([]);
     });
 });

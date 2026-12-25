@@ -1,6 +1,6 @@
 import { createReactions } from '../state/reactions.js';
 import { createStore, deferred } from '../state/store.js';
-import { knownSize, measureImage, paintEdge, ratioOf, storedSize, takeFrame } from './ambient.js';
+import { knownSize, measureImage, paintEdge, ratioOf, storedSize, takeCopy } from './ambient.js';
 import { listenForArrows } from './inlineKeys.js';
 import { isEmbed, isImage, isPlayable, isVideo, stillOf } from './media.js';
 import { MIN_DRAG, dominantAxis, speed } from './pointer.js';
@@ -38,6 +38,7 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     let hovered = false;
     let stopArrows = null;
     const edges = new Map();
+    const awaited = new Set();
 
     const stops = [
         store.subscribe(reactions.schedule),
@@ -149,6 +150,7 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
         }
 
         if (read().fit === 'ambient') {
+            drawEdges(stillOf(image), event.target);
             remember(stillOf(image), knownSize(image) ?? measureImage(stillOf(image), event.target));
         }
     }
@@ -162,23 +164,56 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     }
 
     function frameLoaded(image, event) {
-        if (read().fit !== 'ambient' || stillOf(image) || !takeFrame(image.src, event.target)) {
+        if (read().fit === 'ambient' && !stillOf(image)) {
+            drawEdges(image.src, event.target);
+        }
+    }
+
+    function drawEdges(src, media) {
+        if (!takeCopy(src, media)) {
             return;
         }
 
-        for (const [canvas, target] of edges) {
+        for (const [canvas, bar] of edges) {
             if (!canvas.isConnected) {
                 edges.delete(canvas);
-            } else if (target.src === image.src) {
-                paintEdge(canvas, target.src, target.axis, target.side);
+            } else if (bar.src === src) {
+                bar.painted ||= paintEdge(canvas, src, bar.axis, bar.side);
             }
         }
     }
 
+    // A poster stands in a player or on a video, so no picture on the stage reports that it has loaded.
+    function awaitPoster(src) {
+        if (awaited.has(src) || typeof Image === 'undefined') {
+            return;
+        }
+
+        const poster = new Image();
+
+        awaited.add(src);
+        poster.onload = () => drawEdges(src, poster);
+        poster.src = src;
+    }
+
     function edge(canvas, image, axis, side) {
-        if (canvas && image) {
-            edges.set(canvas, { src: image.src, axis, side });
-            paintEdge(canvas, image.src, axis, side);
+        if (!canvas || !image) {
+            return;
+        }
+
+        const src = measureKey(image);
+        const bar = edges.get(canvas);
+
+        if (bar?.src === src && bar.axis === axis && bar.painted) {
+            return;
+        }
+
+        const painted = paintEdge(canvas, src, axis, side);
+
+        edges.set(canvas, { src, axis, side, painted });
+
+        if (!painted && isPlayable(image) && stillOf(image)) {
+            awaitPoster(src);
         }
     }
 
