@@ -302,8 +302,8 @@ Read the contract before wiring a server-backed component, and before writing it
 | File manager | `node_modules/@cape-ui/cape-ui/docs/contracts/file-manager.md` |
 
 In a Laravel project, check `composer.json` for `cape-ui/laravel-php` before writing any of
-this by hand. It ships saved views and preferences for tables, the search endpoint and the
-whole file manager backend; with it installed, follow its skill `cape-development`
+this by hand. It ships saved views and preferences for tables, the search endpoint, the
+whole file manager backend and building blocks for HTML mails; with it installed, follow its skill `cape-development`
 (`vendor/cape-ui/laravel-php/resources/boost/skills/cape-development/SKILL.md`). Without it,
 propose installing it rather than rebuilding those endpoints. A table's rows endpoint is
 always the application's own.
