@@ -1,3 +1,7 @@
+---
+description: A screen with a free layout inside the application frame, to copy into a project.
+---
+
 # Free View
 
 A view that is not a list: a settings page, a small dashboard, a form. A list has a shell to

@@ -1,3 +1,7 @@
+---
+description: 'Colours, radii, control heights and class tables: how to give Cape UI the look of your application.'
+---
+
 # Theming
 
 The components ship one look and four ways to change it, each usable on its own. Nothing changes

@@ -1,3 +1,7 @@
+---
+description: Spacing, layout and class conventions for screens built with Cape UI and Tailwind CSS.
+---
+
 # Layout & Styling
 
 The components are styled with Tailwind utility classes, and views built from them follow the

@@ -1,3 +1,7 @@
+---
+description: The requests of the global search and the answers it expects from the server.
+---
+
 # Search: server contract
 
 What a backend has to answer for `GlobalSearch` to work. Any backend that follows this page

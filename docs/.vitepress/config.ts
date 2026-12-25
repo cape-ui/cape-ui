@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig } from 'vitepress'
+import { defineConfig, type HeadConfig } from 'vitepress'
 import { libraryDocs } from './markdown/plugin'
 import { DESIGN_HEAD_SCRIPT } from './theme/design'
 import { FRAMEWORKS } from './theme/frameworks.js'
@@ -38,6 +38,7 @@ export default defineConfig({
    cleanUrls: true,
    scrollOffset: 80,
    lastUpdated: true,
+   sitemap: { hostname: manifest.homepage },
 
    head: [
       ['link', { rel: 'icon', type: 'image/svg+xml', href: '/cape-ui/logo-small.svg' }],
@@ -51,13 +52,15 @@ export default defineConfig({
       ['script', {}, DESIGN_HEAD_SCRIPT],
    ],
 
-   transformHead: ({ title, description }) => [
+   transformHead: ({ page, title, description }) => [
+      ...(page === '404.md' ? [] : [['link', { rel: 'canonical', href: `${manifest.homepage}${page.replace(/(index)?\.md$/, '')}` }] as HeadConfig]),
       ['meta', { property: 'og:title', content: title }],
       ['meta', { property: 'og:description', content: description }],
    ],
 
    themeConfig: {
       repository,
+      version: manifest.version,
 
       nav: [
          { text: 'Guide', link: '/introduction' },
@@ -96,12 +99,14 @@ export default defineConfig({
                { text: 'Server contract: lists', link: '/contracts/datagrid' },
                { text: 'Server contract: search', link: '/contracts/search' },
                { text: 'Server contract: files', link: '/contracts/file-manager' },
+               { text: 'Laravel', link: '/laravel' },
             ],
          },
          {
             text: 'Reference',
             items: [
                { text: 'For AI agents', link: '/agents' },
+               { text: 'Changelog', link: '/changelog' },
             ],
          },
       ],
@@ -111,7 +116,7 @@ export default defineConfig({
          links: [
             { text: 'GitHub', link: repository },
             { text: 'npm', link: `https://www.npmjs.com/package/${manifest.name}` },
-            { text: 'Changelog', link: `${repository}/blob/main/CHANGELOG.md` },
+            { text: 'Changelog', link: '/changelog' },
             { text: 'MIT License', link: `${repository}/blob/main/LICENSE.md` },
          ],
       },

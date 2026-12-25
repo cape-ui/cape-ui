@@ -1,3 +1,7 @@
+---
+description: Controllers for state, keyboard, positioning and requests, to build components with your own markup.
+---
+
 # Framework-free core
 
 What a component does lives outside any framework. Opening and closing, the keyboard, searching a

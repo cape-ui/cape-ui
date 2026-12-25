@@ -1,3 +1,7 @@
+---
+description: The Vue composables of Cape UI for translation, requests, navigation and components of your own.
+---
+
 # Composables
 
 Everything below is exported from `@cape-ui/cape-ui/vue` and works inside any Vue component. The Vue

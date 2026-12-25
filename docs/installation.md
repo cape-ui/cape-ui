@@ -1,3 +1,7 @@
+---
+description: Install Cape UI with a build or from a CDN and set up theme, translation and requests.
+---
+
 # Installation
 
 Every step shows its code in tabs, one per framework. The choice holds on every page.

@@ -1,3 +1,7 @@
+---
+description: A sign-in screen to copy into a project.
+---
+
 # Sign-in
 
 ```text

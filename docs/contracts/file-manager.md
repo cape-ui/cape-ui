@@ -1,3 +1,7 @@
+---
+description: The requests of the file manager and the answers it expects from the server.
+---
+
 # File manager: server contract
 
 What a backend has to answer for `FileManager` to work. Any backend that follows this page

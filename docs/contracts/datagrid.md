@@ -1,3 +1,7 @@
+---
+description: The requests of the data table and the answers it expects from the server.
+---
+
 # Datagrid: server contract
 
 What a backend has to answer for the datagrid to work. Any backend that follows this page

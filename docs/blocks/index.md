@@ -1,3 +1,7 @@
+---
+description: Whole screens built from Cape UI components, to copy into a project.
+---
+
 # Blocks
 
 Blocks are layout presets built from Cape's components: a whole screen, or the whole of one

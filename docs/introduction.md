@@ -1,3 +1,7 @@
+---
+description: What Cape UI contains, how its layers fit together and what the application provides.
+---
+
 # Introduction
 
 Cape UI is a UI library. It contains the whole interface of an application: basic controls,
@@ -48,7 +52,7 @@ file manager. Each of them:
 | File manager | [File manager: server contract](/contracts/file-manager) |
 
 Any backend that answers these requests works, in any language. Laravel is one possible
-backend: the optional package [`cape-ui/laravel-php`](https://github.com/cape-ui/laravel-php) implements the three contracts.
+backend: the optional package [`cape-ui/laravel-php`](/laravel) implements the three contracts.
 
 ## What the application provides
 

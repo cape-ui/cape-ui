@@ -1,3 +1,7 @@
+---
+description: A start page with hero, actions and features to copy into a project.
+---
+
 # Home
 
 ```text
