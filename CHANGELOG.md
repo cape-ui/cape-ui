@@ -12,6 +12,9 @@ Within 1.x a minor version may change options, events and class names. Such chan
   anything moved, on the page or in the dialog.
 - The toolbar of a `DataTable` no longer blurs what is behind it, as nothing ever is. It looks the same.
 - The floating toolbar and footer of a `DataTable` are solid instead of blurred glass.
+- A `Gallery` on a page rendered on a server fills the bars beside a portrait or a panorama from the start. Before,
+  they stayed plain when the picture had loaded before the scripts of the page. So did those of a second gallery
+  with the same picture.
 
 ## 1.3.2
 

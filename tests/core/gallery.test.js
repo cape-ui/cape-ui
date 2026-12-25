@@ -16,11 +16,11 @@ const HARBOUR = [
     { src: 'harbour/slipway.jpg', type: 'image' },
 ];
 
-function mount(overrides = {}) {
+function mount(overrides = {}, track = null) {
     const settings = { images: HARBOUR, start: 0, aspect: '3 / 2', fit: 'ambient', loop: true, lightbox: true, captions: true, ...overrides };
     const emitted = [];
     const stage = { clientWidth: 600, captured: [], setPointerCapture(id) { this.captured.push(id); }, getBoundingClientRect: () => ({ left: 10, top: 20, width: 600, height: 400 }) };
-    const gallery = createGallery({ read: () => settings, emit: (name, index) => emitted.push(index), elements: { stage: () => stage, track: () => null } });
+    const gallery = createGallery({ read: () => settings, emit: (name, index) => emitted.push(index), elements: { stage: () => stage, track: () => track } });
 
     return { gallery, settings, emitted, stage };
 }
@@ -67,6 +67,51 @@ test('a loaded picture is measured for its bars and the measure is kept', () => 
     gallery.stillLoaded(gallery.view().slides[1].image, { target: { naturalWidth: 600, naturalHeight: 1200 } });
     assert.equal(gallery.view().slides[1].ambient.axis, 'x');
     assert.equal(knownSize({ src: 'harbour/mast.jpg' }).width, 600);
+});
+
+test('a picture that loaded before the gallery was mounted is measured on mounting', () => {
+    globalThis.ResizeObserver = class { observe() {} disconnect() {} };
+
+    const loaded = { complete: true, naturalWidth: 500, naturalHeight: 1000 };
+    const waiting = { complete: false, naturalWidth: 0, naturalHeight: 0 };
+    const slot = (element) => ({ querySelector: () => element });
+    const images = [{ src: 'harbour/buoy.jpg', type: 'image' }, { src: 'harbour/crane.jpg', type: 'image' }, { src: 'harbour/pier.jpg', type: 'image' }];
+    const { gallery } = mount({ images }, { children: [slot(waiting), slot(loaded), slot(waiting)] });
+
+    gallery.mount();
+    assert.equal(gallery.view().slides[1].ambient.axis, 'x');
+    assert.equal(gallery.view().slides[2].ambient, null);
+
+    gallery.destroy();
+    delete globalThis.ResizeObserver;
+});
+
+test('a second gallery with the same picture draws its bars too', () => {
+    const images = [{ src: 'harbour/winch.jpg', type: 'image' }];
+    const galleries = [mount({ images }).gallery, mount({ images }).gallery];
+    const redrawn = [];
+
+    galleries.forEach((gallery, index) => gallery.subscribe(() => redrawn.push(index)));
+    galleries.forEach((gallery) => gallery.stillLoaded(images[0], { target: { naturalWidth: 500, naturalHeight: 1000 } }));
+
+    assert.deepEqual(redrawn, [0, 1]);
+});
+
+test('until it is mounted, a gallery draws what a server knows', () => {
+    globalThis.ResizeObserver = class { observe() {} disconnect() {} };
+
+    const images = [{ src: 'harbour/ladder.jpg', type: 'image' }];
+
+    mount({ images }).gallery.stillLoaded(images[0], { target: { naturalWidth: 500, naturalHeight: 1000 } });
+
+    const { gallery } = mount({ images });
+
+    assert.equal(gallery.view().slides[1].ambient, null);
+    gallery.mount();
+    assert.equal(gallery.view().slides[1].ambient.axis, 'x');
+
+    gallery.destroy();
+    delete globalThis.ResizeObserver;
 });
 
 test('ambient bars stand beside a picture that leaves room, and beside a video from its poster', () => {

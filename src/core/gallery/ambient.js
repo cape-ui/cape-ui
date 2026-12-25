@@ -8,10 +8,14 @@ export function ratioOf(aspect, fallback = 3 / 2) {
     return width > 0 && height > 0 ? width / height : fallback;
 }
 
-export function knownSize(image) {
+export function storedSize(image) {
     const stored = image?.ambient;
 
-    return stored?.width > 0 && stored?.height > 0 ? stored : sizes.get(image?.src) ?? null;
+    return stored?.width > 0 && stored?.height > 0 ? stored : null;
+}
+
+export function knownSize(image) {
+    return storedSize(image) ?? sizes.get(image?.src) ?? null;
 }
 
 export function measureImage(src, element) {
