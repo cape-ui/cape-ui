@@ -46,3 +46,5 @@ document.documentElement.classList.toggle('dark', dark);
 Store the choice wherever the application keeps preferences and apply it before the first paint to avoid a flash.
 
 A `dark` class on an ancestor cannot be taken back further in. The boxes above therefore set their two looks with their own style rules and hold nothing that depends on `dark:` variants; on a page that is already dark, a component inside them would stay dark in the light state. That is also why the button stands outside the box.
+
+To offer following the system as an answer of its own, take [ThemeSwitch](./theme-switch).

@@ -156,7 +156,7 @@ All from `@cape-ui/cape-ui/vue`.
 | Inline editing | `InlineEdit`, `FieldGroup`, `FieldSegment`, `ChoiceSegment`, `EditSegment` |
 | Overlays | `Modal`, `FormModal`, `Sheet`, `Popover`, `Tooltip`, `HoverCard`, `Menu`, `MenuItem`, `MenuGroup`, `MenuSeparator`, `MenuSub`, `ConfirmHost`, `useConfirm`, `ToastHost`, `useToast` |
 | Display | `Card`, `CardMedia`, `Badge`, `Avatar`, `Alert`, `Progress`, `Skeleton`, `Separator`, `Kbd`, `List`, `ListItem`, `PersonChip`, `RemovableChip`, `ShimmerText`, `Collapsible`, `Tabs`, `Table`, `SwipeRow`, `SwipeSlide` |
-| Layout | `AppShell`, `NavTree`, `Breadcrumbs`, `TableOfContents`, `CodeBlock`, `Prose`, `ThemeToggle`, `PageLinks`, `PageFooter` |
+| Layout | `AppShell`, `NavTree`, `Breadcrumbs`, `TableOfContents`, `CodeBlock`, `Prose`, `ThemeToggle`, `ThemeSwitch`, `PageLinks`, `PageFooter` |
 | Datagrid | `DataTable`, `Pagination`, `FilterPanel`, `ColumnPicker`, `ViewProfileMenu`, `SearchInput`, `SelectionBox`, `SortButton`, `SortMenu`, `useDataTable`, `useSelection`, `useViewProfiles`, `useColumnPicker`, `useAutoMobileMode`, `useFilterPanelDock` |
 | Gallery | `Gallery`, `Lightbox`, `Thumbnails`, `useSlider`, `openLightbox`, `vPreloadImage`, `preloadImage`, `GALLERY_LABELS` |
 | Search | `GlobalSearch`, `SearchTrigger`, `registerSearchRows` |
@@ -263,6 +263,10 @@ All from `@cape-ui/cape-ui/vue`.
   An option's `count` shows as a badge beside its label. In a panel that can get narrow, such as a
   sidebar, give the strip `collapsible`: it spans its container and drops the labels of options with
   an `icon` once they do not fit, keeping icon and count.
+- Choosing the colour scheme is a `ThemeSwitch` with the value `system`, `light` or `dark`; a single button that
+  only flips between light and dark is a `ThemeToggle` with a boolean. Both only report the wish: put the class
+  `dark` on the root element yourself, and with `system` follow `prefers-color-scheme` when it changes.
+  Never build the strip of monitor, sun and moon by hand.
 - Icons: `<Icon name="…">` and every `icon` prop read the set the application registers with
   `provideIcons()`. Glyphs the components draw themselves are named `cape:solid:<name>` or
   `cape:outline:<name>`, such as `cape:solid:x-mark`. Only the names listed in `BUILTIN_ICONS` exist;

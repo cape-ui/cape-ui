@@ -172,6 +172,20 @@ test.describe('layout', () => {
         await expect(page.locator('#scheme')).toHaveText('light');
     });
 
+    test('the theme switch offers the system, light and dark', async ({ page }) => {
+        const schemes = page.getByRole('radiogroup', { name: 'Colour scheme' });
+
+        await expect(schemes.getByRole('radio')).toHaveCount(3);
+        await expect(schemes.getByRole('radio', { name: 'Light' })).toBeChecked();
+
+        await schemes.getByRole('radio', { name: 'System' }).click();
+        await expect(page.locator('#scheme')).toHaveText('system');
+
+        await schemes.getByRole('radio', { name: 'Dark' }).click();
+        await expect(page.locator('#scheme')).toHaveText('dark');
+        await expect(page.locator('html')).toHaveClass(/dark/);
+    });
+
     test('the page links lead to the neighbours', async ({ page }) => {
         const links = page.locator('.cape-page-links');
 

@@ -101,6 +101,7 @@ export { default as TableOfContents } from './layout/TableOfContents.vue';
 export { default as CodeBlock } from './layout/CodeBlock.vue';
 export { default as Prose } from './layout/Prose.vue';
 export { default as ThemeToggle } from './layout/ThemeToggle.vue';
+export { default as ThemeSwitch } from './layout/ThemeSwitch.vue';
 export { default as PageLinks } from './layout/PageLinks.vue';
 export { default as PageFooter } from './layout/PageFooter.vue';
 

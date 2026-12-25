@@ -1,0 +1,10 @@
+<div style="display: flex; align-items: center; gap: 16px">
+    <cape-theme-switch value="system"></cape-theme-switch>
+    <span>Picked: <span id="picked">system</span></span>
+</div>
+
+<script>
+    document.querySelector('cape-theme-switch').addEventListener('change', (event) => {
+        document.getElementById('picked').textContent = event.target.value;
+    });
+</script>

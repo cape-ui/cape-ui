@@ -1,0 +1,43 @@
+<style>
+    .preview {
+        background: white;
+        color: var(--color-cape-neutral-900);
+        box-shadow: 0 0 0 1px var(--color-cape-neutral-200);
+    }
+
+    .preview.dark {
+        background: var(--color-cape-neutral-900);
+        color: white;
+        box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15);
+    }
+</style>
+
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 448px">
+    <cape-theme-switch value="system"></cape-theme-switch>
+    <div class="preview" style="width: 100%; padding: 20px; border-radius: var(--radius-cape-card)">
+        <p>Night ferry to Lindholm</p>
+        <p>Boarding closes at 21:40, cabins open from 21:00.</p>
+        <p id="reason"></p>
+    </div>
+</div>
+
+<script>
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const picker = document.querySelector('cape-theme-switch');
+
+    let scheme = 'system';
+
+    function show() {
+        const dark = scheme === 'system' ? system.matches : scheme === 'dark';
+
+        document.querySelector('.preview').classList.toggle('dark', dark);
+        document.getElementById('reason').textContent = scheme === 'system' ? `Your system asks for ${dark ? 'dark' : 'light'}.` : `You picked ${scheme}.`;
+    }
+
+    picker.addEventListener('change', () => {
+        scheme = picker.value;
+        show();
+    });
+    system.addEventListener('change', show);
+    show();
+</script>
