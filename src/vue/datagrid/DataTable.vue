@@ -129,7 +129,7 @@ const selecting = computed(() => Boolean(unref(props.selection?.any)));
         -->
         <div
             ref="toolbarBox"
-            class="sticky top-0 z-20 rounded-t-[inherit] flex min-h-[var(--table-toolbar-h,auto)] w-full flex-wrap items-center gap-2 border-b border-cape-neutral-200 bg-white/80 p-3 backdrop-blur-sm dark:border-white/10 dark:bg-cape-neutral-900/80"
+            class="sticky top-0 z-20 rounded-t-[inherit] flex min-h-[var(--table-toolbar-h,auto)] w-full flex-wrap items-center gap-2 border-b border-cape-neutral-200 bg-white p-3 dark:border-white/10 dark:bg-cape-neutral-900"
         >
             <!-- The controls above the rows, such as search and filters; drawn a second time in the floating bar with `floating-toolbar`. -->
             <slot name="toolbar" />
