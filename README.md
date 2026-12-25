@@ -1,6 +1,6 @@
 # Cape UI
 
-Ready interfaces for your apps. A UI library with a framework-free core, styled with Tailwind CSS 4. Its
+Refined interfaces for elegant apps. A UI library with a framework-free core, styled with Tailwind CSS 4. Its
 components come as Vue components and as HTML elements for any page. It knows no backend.
 
 ## In any page
