@@ -22,6 +22,13 @@ test.describe('list view block', () => {
         expect(problems).toEqual([]);
     });
 
+    test('the floating footer is solid', async ({ page }) => {
+        const bar = page.locator('.floating-bar');
+
+        await expect(bar).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+        await expect(bar).toHaveCSS('backdrop-filter', 'none');
+    });
+
     test('a scope narrows the list and goes back to the first page', async ({ page }) => {
         await page.getByRole('tab', { name: 'Paid', exact: true }).click();
 
