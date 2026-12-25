@@ -58,7 +58,7 @@ watch(() => controller.observed(), () => controller.sync(), { immediate: true })
         <Transition name="cape-modal-fade" @after-leave="controller.left">
             <div
                 v-if="open"
-                class="cape-modal fixed inset-0 flex justify-center bg-cape-neutral-900/60 p-4 backdrop-blur-[2px] dark:bg-black/70"
+                class="cape-modal fixed inset-0 flex justify-center bg-cape-neutral-900/65 p-4 dark:bg-black/75"
                 :class="pinnedToTop ? 'items-start pt-[10vh]' : 'items-center'"
                 :data-size="resolvedSize"
                 :style="view.overlayStyle"

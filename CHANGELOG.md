@@ -7,6 +7,9 @@ Within 1.x a minor version may change options, events and class names. Such chan
 - New: `ThemeSwitch`, and `<cape-theme-switch>` in HTML, offers "System", "Light" and "Dark" as three icons and
   reports `system`, `light` or `dark`. `ThemeToggle` stays as it is.
 - New built-in icon `cape:outline:computer-desktop`.
+- A `Modal` and the `Lightbox` no longer blur the page behind them; the modal dims it slightly more instead. The
+  browser recomputed the blur over the whole screen for every frame as long as anything moved, on the page or in the
+  dialog.
 
 ## 1.3.2
 

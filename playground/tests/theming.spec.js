@@ -284,6 +284,11 @@ test.describe('defaults', () => {
         await expect(page.locator('.cape-menu-item').nth(1)).toHaveAttribute('data-variant', 'default');
     });
 
+    test('a modal dims the page without blurring it', async ({ page }) => {
+        await draw(page, [['Modal', { open: true, title: 'Book' }, 'Text']]);
+        expect(await page.locator('.cape-modal').evaluate((node) => getComputedStyle(node).backdropFilter)).toBe('none');
+    });
+
     test('a modal takes its size from modal.size', async ({ page }) => {
         const width = async (props, theme) => {
             await draw(page, [['Modal', { open: true, title: 'Book', ...props }, 'Text']], { theme });
