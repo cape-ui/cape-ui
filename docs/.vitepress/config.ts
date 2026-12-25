@@ -31,7 +31,7 @@ export default defineConfig({
    },
 
    title: 'Cape UI',
-   description: 'Ready interfaces for your apps. A UI library with a framework-free core and Vue components, styled with Tailwind CSS 4.',
+   description: 'Refined interfaces for elegant apps. A UI library with a framework-free core and Vue components, styled with Tailwind CSS 4.',
    base: '/cape-ui/',
    cleanUrls: true,
    scrollOffset: 80,
@@ -44,7 +44,7 @@ export default defineConfig({
       ['meta', { property: 'og:image', content: `${manifest.homepage}preview.png` }],
       ['meta', { property: 'og:image:width', content: '1200' }],
       ['meta', { property: 'og:image:height', content: '630' }],
-      ['meta', { property: 'og:image:alt', content: 'Cape UI. Ready interfaces for your apps.' }],
+      ['meta', { property: 'og:image:alt', content: 'Cape UI. Refined interfaces for elegant apps.' }],
       ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
       ['script', {}, DESIGN_HEAD_SCRIPT],
    ],

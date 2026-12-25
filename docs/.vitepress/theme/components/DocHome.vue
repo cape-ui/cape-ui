@@ -17,7 +17,7 @@ defineProps({
         <header class="relative h-[clamp(33rem,30vw,42.5rem)] overflow-hidden">
             <div class="relative z-10 mx-auto w-full max-w-6xl px-6 pt-14 lg:pt-28">
                 <h1 class="font-brand text-6xl font-bold tracking-tight text-cape-neutral-950 lg:text-[5.25rem] lg:leading-none dark:text-white">{{ name }}</h1>
-                <p class="mt-4 text-balance font-brand text-2xl font-medium text-(--brand-text) max-sm:max-w-60 sm:text-3xl lg:mt-5 lg:text-[2.125rem]">{{ tagline }}</p>
+                <p class="mt-4 text-balance font-brand text-2xl font-medium text-(--brand-text) max-xl:max-w-sm sm:text-3xl lg:mt-5 lg:text-[2.125rem]">{{ tagline }}</p>
                 <div class="mt-8 flex flex-wrap gap-3">
                     <Button v-for="action in actions" :key="action.href" :href="action.href" :variant="action.variant" size="lg">{{ action.label }}</Button>
                 </div>
