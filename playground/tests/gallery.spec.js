@@ -33,7 +33,11 @@ async function closeLightbox(page) {
 
 test('the lightbox covers the page without blurring it', async ({ page }) => {
     await openLightbox(page);
-    expect(await lightbox(page).locator('> div').first().evaluate((node) => getComputedStyle(node).backdropFilter)).toBe('none');
+    const backdrop = lightbox(page).locator('> div').first();
+
+    await expect(backdrop).toHaveCSS('backdrop-filter', 'none');
+    await expect(backdrop).toHaveCSS('opacity', '1');
+    expect(await backdrop.evaluate((node) => getComputedStyle(node).backgroundColor)).not.toContain('/');
 });
 
 test.describe('trackpad', () => {
