@@ -2,7 +2,7 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
-## Unreleased
+## 1.5.0
 
 - New: building blocks for HTML mails under `@cape-ui/cape-ui/mail`: `document`, `header`, `heading`, `text`,
   `columns`, `statTile`, `image`, `card`, `badge`, `codeBlock` and `compactList`. They run on the server, need `mustache`
