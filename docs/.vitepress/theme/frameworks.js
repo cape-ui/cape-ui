@@ -47,4 +47,10 @@ export const FRAMEWORKS = [
     },
 ];
 
+/** The languages of code that runs on the server, such as the one that builds a mail. */
+export const SERVER_LANGUAGES = [
+    { value: 'node', label: 'Node.js' },
+    { value: 'php', label: 'PHP' },
+];
+
 export const FRAMEWORK_ICONS = Object.fromEntries(FRAMEWORKS.map((framework) => [`doc-framework-${framework.value}`, framework.logo]));

@@ -1,6 +1,6 @@
 {
     "name": "@cape-ui/cape-ui",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "description": "Refined interfaces for elegant apps. A UI library with a framework-free core, as components and as HTML elements, styled with Tailwind CSS 4.",
     "keywords": [
         "ui",
@@ -30,6 +30,7 @@
         "test:core": "node --test \"tests/core/*.test.js\"",
         "usage": "node scripts/usage.mjs",
         "theming": "node scripts/theming.mjs",
+        "mail": "node scripts/mail.mjs",
         "prepack": "npm --prefix playground run build:cdn"
     },
     "unpkg": "./dist/html/cape.js",
@@ -50,6 +51,7 @@
         "docs/styling.md",
         "docs/theming.md",
         "docs/laravel.md",
+        "docs/mail.md",
         "AGENTS.md",
         "CHANGELOG.md"
     ],
@@ -59,6 +61,7 @@
         "./elements": "./src/elements/index.js",
         "./vue/wysiwyg": "./src/vue/wysiwyg.js",
         "./vue/heroicons": "./src/vue/heroicons.js",
+        "./mail": "./src/mail/index.js",
         "./css/theme.css": "./src/css/theme.css",
         "./dist/html/cape.js": "./dist/html/cape.js",
         "./dist/vue/cape.js": "./dist/vue/cape.js",
@@ -70,6 +73,7 @@
         "@tiptap/pm": "^2.0.0 || ^3.0.0",
         "@tiptap/starter-kit": "^2.0.0 || ^3.0.0",
         "@tiptap/vue-3": "^2.0.0 || ^3.0.0",
+        "mustache": "^4.2.0",
         "vue": "^3.4"
     },
     "peerDependenciesMeta": {
@@ -85,8 +89,14 @@
         "@tiptap/vue-3": {
             "optional": true
         },
+        "mustache": {
+            "optional": true
+        },
         "vue": {
             "optional": true
         }
+    },
+    "devDependencies": {
+        "mustache": "4.2.0"
     }
 }

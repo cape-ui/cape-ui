@@ -1,0 +1,408 @@
+[
+    {
+        "name": "header",
+        "example": {
+            "block": "header",
+            "title": "Import report",
+            "subtitle": "12 May, 07:00 to 13 May, 07:00"
+        },
+        "html": "<h1 class=\"cape-ink\" style=\"color:#101828;margin:0;font-size:22px;line-height:29px;font-weight:700\">Import report</h1><p class=\"cape-soft\" style=\"color:#4a5565;margin:2px 0 0;font-size:14px;line-height:21px\">12 May, 07:00 to 13 May, 07:00</p>"
+    },
+    {
+        "name": "header without a subtitle",
+        "example": {
+            "block": "header",
+            "title": "<script>alert(\"x\")</script> & 'more'"
+        },
+        "html": "<h1 class=\"cape-ink\" style=\"color:#101828;margin:0;font-size:22px;line-height:29px;font-weight:700\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</h1>"
+    },
+    {
+        "name": "heading",
+        "example": {
+            "block": "heading",
+            "text": "<script>alert(\"x\")</script> & 'more'"
+        },
+        "html": "<h2 class=\"cape-ink\" style=\"color:#101828;margin:0;padding-top:12px;font-size:16px;line-height:24px;font-weight:700\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</h2>"
+    },
+    {
+        "name": "text",
+        "example": {
+            "block": "text",
+            "text": "<script>alert(\"x\")</script> & 'more'"
+        },
+        "html": "<p class=\"cape-body\" style=\"color:#364153;margin:0;font-size:14px;line-height:21px\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</p>"
+    },
+    {
+        "name": "ready-made HTML",
+        "example": {
+            "block": "text",
+            "text": {
+                "block": "html",
+                "value": "See <a href=\"https://example.test\">the log</a>"
+            }
+        },
+        "html": "<p class=\"cape-body\" style=\"color:#364153;margin:0;font-size:14px;line-height:21px\">See <a href=\"https://example.test\">the log</a></p>"
+    },
+    {
+        "name": "image",
+        "example": {
+            "block": "image",
+            "src": "https://example.test/?a=1&b=\"2\"",
+            "alt": "<script>alert(\"x\")</script> & 'more'",
+            "width": 252
+        },
+        "html": "<img src=\"https://example.test/?a=1&amp;b=&quot;2&quot;\" alt=\"&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;\" width=\"252\" style=\"display:block;width:100%;max-width:252px;height:auto;border:0\">"
+    },
+    {
+        "name": "badge neutral",
+        "example": {
+            "block": "badge",
+            "label": "<script>alert(\"x\")</script> & 'more'",
+            "variant": "neutral"
+        },
+        "html": "<span class=\"cape-badge-neutral\" style=\"background-color:#f3f4f6;color:#4a5565;display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;line-height:20px;white-space:nowrap\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</span>"
+    },
+    {
+        "name": "tile neutral",
+        "example": {
+            "block": "statTile",
+            "value": 48,
+            "label": "Files",
+            "variant": "neutral"
+        },
+        "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" class=\"cape-surface\" style=\"background-color:#ffffff;border:1px solid #e5e7eb;border-radius:20px;border-collapse:separate\"><tr><td valign=\"top\" style=\"padding:20px;word-break:break-word\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><p class=\"cape-figure-neutral\" style=\"color:#101828;margin:0;font-size:44px;line-height:48px;font-weight:700\">48</p><p class=\"cape-ink\" style=\"color:#101828;margin:0;font-size:14px;line-height:21px\">Files</p></td></tr></table></td></tr></table>"
+    },
+    {
+        "name": "badge info",
+        "example": {
+            "block": "badge",
+            "label": "<script>alert(\"x\")</script> & 'more'",
+            "variant": "info"
+        },
+        "html": "<span class=\"cape-badge-info\" style=\"background-color:#eff6ff;color:#1447e6;display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;line-height:20px;white-space:nowrap\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</span>"
+    },
+    {
+        "name": "tile info",
+        "example": {
+            "block": "statTile",
+            "value": 48,
+            "label": "Files",
+            "variant": "info"
+        },
+        "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" class=\"cape-surface\" style=\"background-color:#ffffff;border:1px solid #e5e7eb;border-radius:20px;border-collapse:separate\"><tr><td valign=\"top\" style=\"padding:20px;word-break:break-word\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><p class=\"cape-figure-info\" style=\"color:#155dfc;margin:0;font-size:44px;line-height:48px;font-weight:700\">48</p><p class=\"cape-ink\" style=\"color:#101828;margin:0;font-size:14px;line-height:21px\">Files</p></td></tr></table></td></tr></table>"
+    },
+    {
+        "name": "badge success",
+        "example": {
+            "block": "badge",
+            "label": "<script>alert(\"x\")</script> & 'more'",
+            "variant": "success"
+        },
+        "html": "<span class=\"cape-badge-success\" style=\"background-color:#ecfdf5;color:#007a55;display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;line-height:20px;white-space:nowrap\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</span>"
+    },
+    {
+        "name": "tile success",
+        "example": {
+            "block": "statTile",
+            "value": 48,
+            "label": "Files",
+            "variant": "success"
+        },
+        "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" class=\"cape-surface\" style=\"background-color:#ffffff;border:1px solid #e5e7eb;border-radius:20px;border-collapse:separate\"><tr><td valign=\"top\" style=\"padding:20px;word-break:break-word\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><p class=\"cape-figure-success\" style=\"color:#007a55;margin:0;font-size:44px;line-height:48px;font-weight:700\">48</p><p class=\"cape-ink\" style=\"color:#101828;margin:0;font-size:14px;line-height:21px\">Files</p></td></tr></table></td></tr></table>"
+    },
+    {
+        "name": "badge warning",
+        "example": {
+            "block": "badge",
+            "label": "<script>alert(\"x\")</script> & 'more'",
+            "variant": "warning"
+        },
+        "html": "<span class=\"cape-badge-warning\" style=\"background-color:#fffbeb;color:#bb4d00;display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;line-height:20px;white-space:nowrap\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</span>"
+    },
+    {
+        "name": "tile warning",
+        "example": {
+            "block": "statTile",
+            "value": 48,
+            "label": "Files",
+            "variant": "warning"
+        },
+        "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" class=\"cape-surface\" style=\"background-color:#ffffff;border:1px solid #e5e7eb;border-radius:20px;border-collapse:separate\"><tr><td valign=\"top\" style=\"padding:20px;word-break:break-word\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><p class=\"cape-figure-warning\" style=\"color:#bb4d00;margin:0;font-size:44px;line-height:48px;font-weight:700\">48</p><p class=\"cape-ink\" style=\"color:#101828;margin:0;font-size:14px;line-height:21px\">Files</p></td></tr></table></td></tr></table>"
+    },
+    {
+        "name": "badge danger",
+        "example": {
+            "block": "badge",
+            "label": "<script>alert(\"x\")</script> & 'more'",
+            "variant": "danger"
+        },
+        "html": "<span class=\"cape-badge-danger\" style=\"background-color:#fef2f2;color:#c10007;display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;line-height:20px;white-space:nowrap\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</span>"
+    },
+    {
+        "name": "tile danger",
+        "example": {
+            "block": "statTile",
+            "value": 48,
+            "label": "Files",
+            "variant": "danger"
+        },
+        "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" class=\"cape-surface\" style=\"background-color:#ffffff;border:1px solid #e5e7eb;border-radius:20px;border-collapse:separate\"><tr><td valign=\"top\" style=\"padding:20px;word-break:break-word\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><p class=\"cape-figure-danger\" style=\"color:#e7000b;margin:0;font-size:44px;line-height:48px;font-weight:700\">48</p><p class=\"cape-ink\" style=\"color:#101828;margin:0;font-size:14px;line-height:21px\">Files</p></td></tr></table></td></tr></table>"
+    },
+    {
+        "name": "tile with note and picture",
+        "example": {
+            "block": "statTile",
+            "value": 2,
+            "label": "Failed",
+            "note": "Both from Northwind",
+            "variant": "danger",
+            "image": {
+                "block": "image",
+                "src": "cid:failed-per-hour",
+                "alt": "Failed files per hour",
+                "width": 252
+            }
+        },
+        "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" class=\"cape-surface\" style=\"background-color:#ffffff;border:1px solid #e5e7eb;border-radius:20px;border-collapse:separate\"><tr><td valign=\"top\" style=\"padding:20px;word-break:break-word\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><p class=\"cape-figure-danger\" style=\"color:#e7000b;margin:0;font-size:44px;line-height:48px;font-weight:700\">2</p><p class=\"cape-ink\" style=\"color:#101828;margin:0;font-size:14px;line-height:21px\">Failed</p><p class=\"cape-muted\" style=\"color:#6a7282;margin:0;font-size:13px;line-height:20px\">Both from Northwind</p></td></tr><tr><td style=\"padding-top:14px\"><img src=\"cid:failed-per-hour\" alt=\"Failed files per hour\" width=\"252\" style=\"display:block;width:100%;max-width:252px;height:auto;border:0\"></td></tr></table></td></tr></table>"
+    },
+    {
+        "name": "code block",
+        "example": {
+            "block": "codeBlock",
+            "lines": [
+                "app/Imports/PriceImport:88",
+                "app/Jobs/ImportFile:41",
+                "app/Console/Import:<27>"
+            ]
+        },
+        "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" class=\"cape-inset\" style=\"background-color:#f9fafb;table-layout:fixed;border-radius:8px\"><tr><td class=\"cape-code cape-muted\" style=\"color:#6a7282;padding:9px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:21px\"><div class=\"cape-ink\" style=\"color:#101828\">app/Imports/PriceImport:88</div><div>app/Jobs/ImportFile:41</div><div>app/Console/Import:&lt;27&gt;</div></td></tr></table>"
+    },
+    {
+        "name": "code block with one line",
+        "example": {
+            "block": "codeBlock",
+            "lines": [
+                "<script>alert(\"x\")</script> & 'more'"
+            ]
+        },
+        "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" class=\"cape-inset\" style=\"background-color:#f9fafb;table-layout:fixed;border-radius:8px\"><tr><td class=\"cape-code cape-muted\" style=\"color:#6a7282;padding:9px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:21px\"><div class=\"cape-ink\" style=\"color:#101828\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</div></td></tr></table>"
+    },
+    {
+        "name": "code block without lines",
+        "example": {
+            "block": "codeBlock",
+            "lines": []
+        },
+        "html": ""
+    },
+    {
+        "name": "compact list",
+        "example": {
+            "block": "compactList",
+            "rows": [
+                {
+                    "count": 0,
+                    "name": "stock.csv",
+                    "detail": "Northwind"
+                },
+                {
+                    "count": "1,204",
+                    "name": "<script>alert(\"x\")</script> & 'more'",
+                    "detail": "<script>alert(\"x\")</script> & 'more'"
+                },
+                {
+                    "count": 7,
+                    "name": {
+                        "block": "html",
+                        "value": "<i>orders.csv</i>"
+                    }
+                }
+            ]
+        },
+        "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" class=\"cape-body\" style=\"color:#364153;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums\"><tr valign=\"top\"><td align=\"right\" width=\"1\" nowrap style=\"padding:3px 12px 3px 0\"><b>0</b></td><td style=\"padding:3px 0\">stock.csv</td><td align=\"right\" class=\"cape-muted\" style=\"color:#6a7282;padding:3px 0 3px 12px;word-break:normal\">Northwind</td></tr><tr valign=\"top\"><td align=\"right\" width=\"1\" nowrap style=\"padding:3px 12px 3px 0\"><b>1,204</b></td><td style=\"padding:3px 0\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</td><td align=\"right\" class=\"cape-muted\" style=\"color:#6a7282;padding:3px 0 3px 12px;word-break:normal\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</td></tr><tr valign=\"top\"><td align=\"right\" width=\"1\" nowrap style=\"padding:3px 12px 3px 0\"><b>7</b></td><td style=\"padding:3px 0\"><i>orders.csv</i></td><td align=\"right\" class=\"cape-muted\" style=\"color:#6a7282;padding:3px 0 3px 12px;word-break:normal\"></td></tr></table>"
+    },
+    {
+        "name": "compact list without rows",
+        "example": {
+            "block": "compactList",
+            "rows": []
+        },
+        "html": ""
+    },
+    {
+        "name": "columns",
+        "example": {
+            "block": "columns",
+            "left": {
+                "block": "statTile",
+                "value": 48,
+                "label": "Files"
+            },
+            "right": "<script>alert(\"x\")</script> & 'more'"
+        },
+        "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"table-layout:fixed\"><tr><td class=\"cape-column\" width=\"50%\" height=\"1\" valign=\"top\" style=\"padding-right:8px\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" class=\"cape-surface\" style=\"background-color:#ffffff;border:1px solid #e5e7eb;border-radius:20px;border-collapse:separate\"><tr><td valign=\"top\" style=\"padding:20px;word-break:break-word\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><p class=\"cape-figure-neutral\" style=\"color:#101828;margin:0;font-size:44px;line-height:48px;font-weight:700\">48</p><p class=\"cape-ink\" style=\"color:#101828;margin:0;font-size:14px;line-height:21px\">Files</p></td></tr></table></td></tr></table></td><td class=\"cape-column\" width=\"50%\" height=\"1\" valign=\"top\" style=\"padding-left:8px\"><p class=\"cape-body\" style=\"color:#364153;margin:0;font-size:14px;line-height:21px\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</p></td></tr></table>"
+    },
+    {
+        "name": "card",
+        "example": {
+            "block": "card",
+            "title": "prices.csv",
+            "badge": {
+                "block": "badge",
+                "label": "3 attempts",
+                "variant": "danger"
+            },
+            "content": [
+                "Column \"price\" is missing",
+                {
+                    "block": "codeBlock",
+                    "lines": [
+                        "app/Imports/PriceImport:88",
+                        "app/Jobs/ImportFile:41",
+                        "app/Console/Import:<27>"
+                    ]
+                }
+            ],
+            "footer": "Northwind · 03:00"
+        },
+        "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" class=\"cape-surface\" style=\"background-color:#ffffff;border:1px solid #e5e7eb;border-radius:20px;border-collapse:separate\"><tr><td valign=\"top\" style=\"padding:20px;word-break:break-word\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><h3 class=\"cape-ink\" style=\"color:#101828;margin:0;font-size:16px;line-height:24px;font-weight:600\">prices.csv</h3></td><td align=\"right\" valign=\"top\" style=\"padding-left:12px\"><span class=\"cape-badge-danger\" style=\"background-color:#fef2f2;color:#c10007;display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;line-height:20px;white-space:nowrap\">3 attempts</span></td></tr></table></td></tr><tr><td style=\"padding-top:12px\"><p class=\"cape-body\" style=\"color:#364153;margin:0;font-size:14px;line-height:21px\">Column &quot;price&quot; is missing</p></td></tr><tr><td style=\"padding-top:12px\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" class=\"cape-inset\" style=\"background-color:#f9fafb;table-layout:fixed;border-radius:8px\"><tr><td class=\"cape-code cape-muted\" style=\"color:#6a7282;padding:9px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:21px\"><div class=\"cape-ink\" style=\"color:#101828\">app/Imports/PriceImport:88</div><div>app/Jobs/ImportFile:41</div><div>app/Console/Import:&lt;27&gt;</div></td></tr></table></td></tr><tr><td style=\"padding-top:12px\"><p class=\"cape-muted\" style=\"color:#6a7282;margin:0;font-size:12px;line-height:18px\">Northwind · 03:00</p></td></tr></table></td></tr></table>"
+    },
+    {
+        "name": "card with a title only",
+        "example": {
+            "block": "card",
+            "title": "<script>alert(\"x\")</script> & 'more'"
+        },
+        "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" class=\"cape-surface\" style=\"background-color:#ffffff;border:1px solid #e5e7eb;border-radius:20px;border-collapse:separate\"><tr><td valign=\"top\" style=\"padding:20px;word-break:break-word\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><h3 class=\"cape-ink\" style=\"color:#101828;margin:0;font-size:16px;line-height:24px;font-weight:600\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</h3></td></tr></table></td></tr></table>"
+    },
+    {
+        "name": "card with a badge only",
+        "example": {
+            "block": "card",
+            "badge": {
+                "block": "badge",
+                "label": "3 attempts",
+                "variant": "danger"
+            }
+        },
+        "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" class=\"cape-surface\" style=\"background-color:#ffffff;border:1px solid #e5e7eb;border-radius:20px;border-collapse:separate\"><tr><td valign=\"top\" style=\"padding:20px;word-break:break-word\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td></td><td align=\"right\" valign=\"top\" style=\"padding-left:12px\"><span class=\"cape-badge-danger\" style=\"background-color:#fef2f2;color:#c10007;display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;line-height:20px;white-space:nowrap\">3 attempts</span></td></tr></table></td></tr></table></td></tr></table>"
+    },
+    {
+        "name": "card with content only",
+        "example": {
+            "block": "card",
+            "content": [
+                null,
+                "",
+                {
+                    "block": "codeBlock",
+                    "lines": []
+                },
+                {
+                    "block": "compactList",
+                    "rows": [
+                        {
+                            "count": 0,
+                            "name": "stock.csv",
+                            "detail": "Northwind"
+                        },
+                        {
+                            "count": "1,204",
+                            "name": "<script>alert(\"x\")</script> & 'more'",
+                            "detail": "<script>alert(\"x\")</script> & 'more'"
+                        },
+                        {
+                            "count": 7,
+                            "name": {
+                                "block": "html",
+                                "value": "<i>orders.csv</i>"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" class=\"cape-surface\" style=\"background-color:#ffffff;border:1px solid #e5e7eb;border-radius:20px;border-collapse:separate\"><tr><td valign=\"top\" style=\"padding:20px;word-break:break-word\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" class=\"cape-body\" style=\"color:#364153;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums\"><tr valign=\"top\"><td align=\"right\" width=\"1\" nowrap style=\"padding:3px 12px 3px 0\"><b>0</b></td><td style=\"padding:3px 0\">stock.csv</td><td align=\"right\" class=\"cape-muted\" style=\"color:#6a7282;padding:3px 0 3px 12px;word-break:normal\">Northwind</td></tr><tr valign=\"top\"><td align=\"right\" width=\"1\" nowrap style=\"padding:3px 12px 3px 0\"><b>1,204</b></td><td style=\"padding:3px 0\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</td><td align=\"right\" class=\"cape-muted\" style=\"color:#6a7282;padding:3px 0 3px 12px;word-break:normal\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</td></tr><tr valign=\"top\"><td align=\"right\" width=\"1\" nowrap style=\"padding:3px 12px 3px 0\"><b>7</b></td><td style=\"padding:3px 0\"><i>orders.csv</i></td><td align=\"right\" class=\"cape-muted\" style=\"color:#6a7282;padding:3px 0 3px 12px;word-break:normal\"></td></tr></table></td></tr></table></td></tr></table>"
+    },
+    {
+        "name": "empty card",
+        "example": {
+            "block": "card"
+        },
+        "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" class=\"cape-surface\" style=\"background-color:#ffffff;border:1px solid #e5e7eb;border-radius:20px;border-collapse:separate\"><tr><td valign=\"top\" style=\"padding:20px;word-break:break-word\"></td></tr></table>"
+    },
+    {
+        "name": "document",
+        "example": {
+            "block": "document",
+            "title": "<script>alert(\"x\")</script> & 'more'",
+            "preheader": "<script>alert(\"x\")</script> & 'more'",
+            "lang": "de",
+            "content": [
+                {
+                    "block": "header",
+                    "title": "Import report",
+                    "subtitle": "12 May"
+                },
+                {
+                    "block": "columns",
+                    "left": {
+                        "block": "statTile",
+                        "value": 2,
+                        "label": "Failed",
+                        "note": "Both from Northwind",
+                        "variant": "danger",
+                        "image": {
+                            "block": "image",
+                            "src": "cid:failed-per-hour",
+                            "alt": "Failed files per hour",
+                            "width": 252
+                        }
+                    },
+                    "right": {
+                        "block": "statTile",
+                        "value": 48,
+                        "label": "Files"
+                    }
+                },
+                {
+                    "block": "heading",
+                    "text": "Failed"
+                },
+                {
+                    "block": "card",
+                    "title": "prices.csv",
+                    "badge": {
+                        "block": "badge",
+                        "label": "3 attempts",
+                        "variant": "danger"
+                    },
+                    "content": [
+                        "<script>alert(\"x\")</script> & 'more'",
+                        {
+                            "block": "codeBlock",
+                            "lines": [
+                                "app/Imports/PriceImport:88",
+                                "app/Jobs/ImportFile:41",
+                                "app/Console/Import:<27>"
+                            ]
+                        }
+                    ],
+                    "footer": "Northwind"
+                },
+                "Nothing else failed."
+            ],
+            "footer": "<script>alert(\"x\")</script> & 'more'"
+        },
+        "html": "<!DOCTYPE html><html lang=\"de\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"format-detection\" content=\"telephone=no,date=no,address=no,email=no,url=no\"><meta name=\"color-scheme\" content=\"light dark\"><meta name=\"supported-color-schemes\" content=\"light dark\"><title>&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</title><style>:root{color-scheme:light dark;supported-color-schemes:light dark}</style><style>@media (prefers-color-scheme:dark){.cape-page{background-color:#030712!important}.cape-surface{background-color:#101828!important;border-color:rgba(255,255,255,.1)!important}.cape-inset{background-color:rgba(255,255,255,.05)!important}.cape-ink{color:#f3f4f6!important}.cape-body{color:#d1d5dc!important}.cape-soft{color:#99a1af!important}.cape-muted{color:#99a1af!important}.cape-figure-neutral{color:#f3f4f6!important}.cape-figure-info{color:#51a2ff!important}.cape-figure-success{color:#00d492!important}.cape-figure-warning{color:#ffb900!important}.cape-figure-danger{color:#ff6467!important}.cape-badge-neutral{background-color:#1e2939!important;color:#d1d5dc!important}.cape-badge-info{background-color:rgba(43,127,255,.15)!important;color:#8ec5ff!important}.cape-badge-success{background-color:rgba(0,188,125,.15)!important;color:#5ee9b5!important}.cape-badge-warning{background-color:rgba(254,154,0,.15)!important;color:#ffd230!important}.cape-badge-danger{background-color:rgba(251,44,54,.15)!important;color:#ffa2a2!important}}@media (max-width:480px){.cape-column{display:block!important;width:100%!important;height:auto!important;padding:0!important}.cape-column+.cape-column{padding-top:16px!important}}</style><!--[if mso]><style>td,p,h1,h2,h3{font-family:'Segoe UI',Arial,sans-serif}.cape-code{font-family:Consolas,monospace}</style><![endif]--></head><body class=\"cape-page\" style=\"background-color:#f3f4f6;margin:0;padding:0;-webkit-text-size-adjust:100%\"><div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</div><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" class=\"cape-page\" style=\"background-color:#f3f4f6\"><tr><td align=\"center\" style=\"padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif\"><!--[if mso]><table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><![endif]--><div style=\"max-width:600px;text-align:left;word-break:break-word\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><h1 class=\"cape-ink\" style=\"color:#101828;margin:0;font-size:22px;line-height:29px;font-weight:700\">Import report</h1><p class=\"cape-soft\" style=\"color:#4a5565;margin:2px 0 0;font-size:14px;line-height:21px\">12 May</p></td></tr><tr><td style=\"padding-top:16px\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"table-layout:fixed\"><tr><td class=\"cape-column\" width=\"50%\" height=\"1\" valign=\"top\" style=\"padding-right:8px\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" class=\"cape-surface\" style=\"background-color:#ffffff;border:1px solid #e5e7eb;border-radius:20px;border-collapse:separate\"><tr><td valign=\"top\" style=\"padding:20px;word-break:break-word\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><p class=\"cape-figure-danger\" style=\"color:#e7000b;margin:0;font-size:44px;line-height:48px;font-weight:700\">2</p><p class=\"cape-ink\" style=\"color:#101828;margin:0;font-size:14px;line-height:21px\">Failed</p><p class=\"cape-muted\" style=\"color:#6a7282;margin:0;font-size:13px;line-height:20px\">Both from Northwind</p></td></tr><tr><td style=\"padding-top:14px\"><img src=\"cid:failed-per-hour\" alt=\"Failed files per hour\" width=\"252\" style=\"display:block;width:100%;max-width:252px;height:auto;border:0\"></td></tr></table></td></tr></table></td><td class=\"cape-column\" width=\"50%\" height=\"1\" valign=\"top\" style=\"padding-left:8px\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" class=\"cape-surface\" style=\"background-color:#ffffff;border:1px solid #e5e7eb;border-radius:20px;border-collapse:separate\"><tr><td valign=\"top\" style=\"padding:20px;word-break:break-word\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><p class=\"cape-figure-neutral\" style=\"color:#101828;margin:0;font-size:44px;line-height:48px;font-weight:700\">48</p><p class=\"cape-ink\" style=\"color:#101828;margin:0;font-size:14px;line-height:21px\">Files</p></td></tr></table></td></tr></table></td></tr></table></td></tr><tr><td style=\"padding-top:16px\"><h2 class=\"cape-ink\" style=\"color:#101828;margin:0;padding-top:12px;font-size:16px;line-height:24px;font-weight:700\">Failed</h2></td></tr><tr><td style=\"padding-top:16px\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" class=\"cape-surface\" style=\"background-color:#ffffff;border:1px solid #e5e7eb;border-radius:20px;border-collapse:separate\"><tr><td valign=\"top\" style=\"padding:20px;word-break:break-word\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><h3 class=\"cape-ink\" style=\"color:#101828;margin:0;font-size:16px;line-height:24px;font-weight:600\">prices.csv</h3></td><td align=\"right\" valign=\"top\" style=\"padding-left:12px\"><span class=\"cape-badge-danger\" style=\"background-color:#fef2f2;color:#c10007;display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;line-height:20px;white-space:nowrap\">3 attempts</span></td></tr></table></td></tr><tr><td style=\"padding-top:12px\"><p class=\"cape-body\" style=\"color:#364153;margin:0;font-size:14px;line-height:21px\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</p></td></tr><tr><td style=\"padding-top:12px\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" class=\"cape-inset\" style=\"background-color:#f9fafb;table-layout:fixed;border-radius:8px\"><tr><td class=\"cape-code cape-muted\" style=\"color:#6a7282;padding:9px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:21px\"><div class=\"cape-ink\" style=\"color:#101828\">app/Imports/PriceImport:88</div><div>app/Jobs/ImportFile:41</div><div>app/Console/Import:&lt;27&gt;</div></td></tr></table></td></tr><tr><td style=\"padding-top:12px\"><p class=\"cape-muted\" style=\"color:#6a7282;margin:0;font-size:12px;line-height:18px\">Northwind</p></td></tr></table></td></tr></table></td></tr><tr><td style=\"padding-top:16px\"><p class=\"cape-body\" style=\"color:#364153;margin:0;font-size:14px;line-height:21px\">Nothing else failed.</p></td></tr><tr><td style=\"padding-top:16px\"><p class=\"cape-soft\" style=\"color:#4a5565;margin:0;padding-top:8px;font-size:12px;line-height:18px;text-align:center\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#039;more&#039;</p></td></tr></table></div><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>"
+    },
+    {
+        "name": "document without content",
+        "example": {
+            "block": "document",
+            "title": "Import report",
+            "content": []
+        },
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"format-detection\" content=\"telephone=no,date=no,address=no,email=no,url=no\"><meta name=\"color-scheme\" content=\"light dark\"><meta name=\"supported-color-schemes\" content=\"light dark\"><title>Import report</title><style>:root{color-scheme:light dark;supported-color-schemes:light dark}</style><style>@media (prefers-color-scheme:dark){.cape-page{background-color:#030712!important}.cape-surface{background-color:#101828!important;border-color:rgba(255,255,255,.1)!important}.cape-inset{background-color:rgba(255,255,255,.05)!important}.cape-ink{color:#f3f4f6!important}.cape-body{color:#d1d5dc!important}.cape-soft{color:#99a1af!important}.cape-muted{color:#99a1af!important}.cape-figure-neutral{color:#f3f4f6!important}.cape-figure-info{color:#51a2ff!important}.cape-figure-success{color:#00d492!important}.cape-figure-warning{color:#ffb900!important}.cape-figure-danger{color:#ff6467!important}.cape-badge-neutral{background-color:#1e2939!important;color:#d1d5dc!important}.cape-badge-info{background-color:rgba(43,127,255,.15)!important;color:#8ec5ff!important}.cape-badge-success{background-color:rgba(0,188,125,.15)!important;color:#5ee9b5!important}.cape-badge-warning{background-color:rgba(254,154,0,.15)!important;color:#ffd230!important}.cape-badge-danger{background-color:rgba(251,44,54,.15)!important;color:#ffa2a2!important}}@media (max-width:480px){.cape-column{display:block!important;width:100%!important;height:auto!important;padding:0!important}.cape-column+.cape-column{padding-top:16px!important}}</style><!--[if mso]><style>td,p,h1,h2,h3{font-family:'Segoe UI',Arial,sans-serif}.cape-code{font-family:Consolas,monospace}</style><![endif]--></head><body class=\"cape-page\" style=\"background-color:#f3f4f6;margin:0;padding:0;-webkit-text-size-adjust:100%\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" class=\"cape-page\" style=\"background-color:#f3f4f6\"><tr><td align=\"center\" style=\"padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif\"><!--[if mso]><table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><![endif]--><div style=\"max-width:600px;text-align:left;word-break:break-word\"></div><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>"
+    }
+]

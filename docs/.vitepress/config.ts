@@ -99,6 +99,7 @@ export default defineConfig({
                { text: 'Server contract: lists', link: '/contracts/datagrid' },
                { text: 'Server contract: search', link: '/contracts/search' },
                { text: 'Server contract: files', link: '/contracts/file-manager' },
+               { text: 'Mail', link: '/mail' },
                { text: 'Laravel', link: '/laravel' },
             ],
          },

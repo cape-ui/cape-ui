@@ -1,6 +1,6 @@
 ---
 title: Laravel
-description: The ready-made Laravel backend for the data table, the search and the file manager.
+description: The ready-made Laravel backend for the data table, the search and the file manager, and building blocks for mails.
 ---
 
 # Laravel
@@ -15,6 +15,7 @@ The package [`cape-ui/laravel-php`](https://github.com/cape-ui/laravel-php) answ
 | Data table | Saved views and preferences per user. The rows come from your own controller. |
 | Search | One endpoint over any number of sources, each deciding who may see it. |
 | File manager | Drives, uploads, thumbnails, trash and text search, with access rules per drive. |
+| Mail | Building blocks for HTML mails in the look of Cape. |
 
 The package registers no routes, pages or migrations by itself. The application chooses the
 address, the middleware and the access rules.
@@ -142,3 +143,26 @@ Route::middleware(['web', 'auth', 'can:files.use'])->prefix('files')->group(func
 
 Drives, access rules and upkeep:
 [File manager guide](https://github.com/cape-ui/laravel-php/blob/main/docs/file-manager.md)
+
+## Mail
+
+HTML mails are put together from PHP classes, without a view:
+
+```php
+use CapeUi\Laravel\Mail\Badge;
+use CapeUi\Laravel\Mail\Card;
+use CapeUi\Laravel\Mail\Document;
+use CapeUi\Laravel\Mail\Header;
+use CapeUi\Laravel\Mail\Variant;
+
+public function content(): Content
+{
+    return new Content(htmlString: (new Document('Import report', [
+        new Header('Import report', '12 May, 07:00 to 13 May, 07:00'),
+        new Card('prices.csv', new Badge('3 attempts', Variant::Danger), ['Column "price" is missing']),
+    ]))->toHtml());
+}
+```
+
+All blocks: [Mail](/mail). Embedding pictures:
+[Mail guide](https://github.com/cape-ui/laravel-php/blob/main/docs/mail.md)
