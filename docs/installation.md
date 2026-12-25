@@ -86,7 +86,7 @@ same for all.
 
 The addresses carry no version and therefore load the newest one. A new version can take a few days
 to arrive, because the CDN and browsers keep files for a while. To stay on one version, write it into the
-address: `@cape-ui/cape-ui@1.3.2`. The files can also be copied from the package and served by the
+address: `@cape-ui/cape-ui@1.4.0`. The files can also be copied from the package and served by the
 application.
 
 For a layout of its own the page can add Tailwind CSS as well. Cape tells it its tokens, so
