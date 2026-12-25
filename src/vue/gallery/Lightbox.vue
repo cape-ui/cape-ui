@@ -366,14 +366,15 @@ defineExpose({ close: controller.close });
     }
 
     .cape-gallery-progress {
+        transform-origin: left;
         animation-name: cape-gallery-progress;
         animation-timing-function: linear;
         animation-fill-mode: forwards;
     }
 
     @keyframes cape-gallery-progress {
-        from { width: 0; }
-        to { width: 100%; }
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
     }
 }
 </style>
