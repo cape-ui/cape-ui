@@ -1,10 +1,12 @@
 <script setup>
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { Content, useData, useRoute, withBase } from 'vitepress';
 import { AppShell, Breadcrumbs, Button, NavTree, PageFooter, OptionStrip, PageLinks, Prose, TableOfContents } from '@cape-ui/cape-ui/vue';
-import HomePage from '../../../src/blocks/vue/home/HomePage.vue';
+import BrandArtwork from './brand/BrandArtwork.vue';
 import DesignSwitch from './components/DesignSwitch.vue';
 import DocFrameworks from './components/DocFrameworks.vue';
+import DocHome from './components/DocHome.vue';
+import DocNotFound from './components/DocNotFound.vue';
 import DocSearch from './components/DocSearch.vue';
 
 const { site, theme, frontmatter, page, isDark } = useData();
@@ -13,10 +15,22 @@ const SCHEMES = [{ value: false, label: 'Light' }, { value: true, label: 'Dark' 
 const route = useRoute();
 
 const navigationOpen = ref(false);
+const mounted = ref(false);
+
+// The pages are built without knowing the scheme, so the switch may only show it once the page has taken over.
+const darkScheme = computed({
+    get: () => mounted.value && isDark.value,
+    set: (value) => {
+        isDark.value = value;
+    },
+});
+
+onMounted(() => {
+    mounted.value = true;
+});
 
 const isHome = computed(() => frontmatter.value.layout === 'home');
 const isComponentPage = computed(() => Boolean(frontmatter.value.group));
-const logo = computed(() => withBase(isDark.value ? theme.value.logo.dark : theme.value.logo.light));
 const currentPath = computed(() => route.path.replace(/(index)?\.html$/, '').replace(/(?<=.)\/$/, ''));
 
 const groups = computed(() =>
@@ -45,7 +59,6 @@ const headings = computed(() => {
 
 const hero = computed(() => frontmatter.value.hero ?? {});
 const heroActions = computed(() => (hero.value.actions ?? []).map((action) => ({ label: action.text, href: withBase(action.link), variant: action.theme === 'brand' ? 'cta' : 'secondary' })));
-const heroImage = computed(() => (hero.value.image ? withBase(isDark.value ? hero.value.image.dark : hero.value.image.light) : null));
 
 watch(() => route.path, () => {
     navigationOpen.value = false;
@@ -57,15 +70,15 @@ watch(() => route.path, () => {
         <template #header>
             <div class="flex w-full items-center gap-4">
                 <a :href="withBase('/')" class="flex shrink-0 items-center gap-2 font-semibold">
-                    <img :src="logo" alt="" class="size-6" />
-                    <span class="hidden sm:inline">{{ site.title }}</span>
+                    <BrandArtwork name="cape" class="size-8" />
+                    <span class="hidden font-brand text-lg font-bold tracking-tight sm:inline">{{ site.title }}</span>
                 </a>
-                <nav class="ml-4 hidden items-center gap-1 md:flex">
+                <nav class="ml-4 hidden items-center gap-1 lg:flex">
                     <Button v-for="item in theme.nav" :key="item.link" variant="ghost" size="sm" :href="withBase(item.link)">{{ item.text }}</Button>
                 </nav>
                 <div class="ml-auto flex items-center gap-2">
                     <DesignSwitch />
-                    <OptionStrip v-model="isDark" :options="SCHEMES" variant="segmented" :marker="false" aria-label="Colour scheme" />
+                    <OptionStrip v-model="darkScheme" :options="SCHEMES" variant="segmented" :marker="false" aria-label="Colour scheme" />
                     <DocSearch />
                 </div>
             </div>
@@ -75,17 +88,9 @@ watch(() => route.path, () => {
             <NavTree :groups="groups" :current="currentPath" size="sm" class="p-3" />
         </template>
 
-        <HomePage
-            v-if="isHome"
-            class="px-6"
-            :name="hero.name"
-            :tagline="hero.text"
-            :description="hero.tagline"
-            :actions="heroActions"
-            :features="frontmatter.features ?? []"
-        >
-            <template v-if="heroImage" #image><img :src="heroImage" :alt="hero.image.alt ?? ''" class="w-full max-w-xs" /></template>
-        </HomePage>
+        <DocHome v-if="isHome" :name="hero.name" :tagline="hero.text" :actions="heroActions" :features="frontmatter.features" />
+
+        <DocNotFound v-else-if="page.isNotFound" />
 
         <div v-else class="mx-auto w-full px-6 py-8 lg:px-10" :class="isComponentPage ? 'max-w-5xl' : 'max-w-4xl'">
             <Breadcrumbs v-if="breadcrumbs.length" :items="breadcrumbs" class="mb-4" />

@@ -1,11 +1,16 @@
 @import 'tailwindcss';
 @import '@cape-ui/cape-ui/css/theme.css';
+@import './brand/brand.css';
 
 @source '../../../src';
 @source '../../../playground/src';
 @source '../..';
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-brand: 'Bricolage Grotesque', var(--font-sans);
+}
 
 :root[data-accent='emerald'] {
     --color-cape-primary-50: var(--color-emerald-50);

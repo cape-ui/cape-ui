@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Cape UI">
-    <defs><clipPath id="disc"><circle cx="60" cy="60" r="60"/></clipPath></defs>
-    <circle cx="60" cy="60" r="60" fill="#134E4A"/>
-    <g clip-path="url(#disc)">
-        <rect x="0" y="80" width="120" height="40" fill="#0F766E"/>
-        <path d="M0 80 L0 50 C34 34 66 52 82 68 C90 76 96 79 102 80 Z" fill="#2DD4BF"/>
-        <path d="M0 80 L0 30 C18 16 40 28 50 54 C56 70 62 77 70 80 Z" fill="#CCFBF1"/>
-        <circle cx="92" cy="36" r="12" fill="#FB7185"/>
-    </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Cape UI"><defs><clipPath id="tile"><path d="M30 0 H90 A30 30 0 0 1 120 30 V90 A30 30 0 0 1 90 120 H30 A30 30 0 0 1 0 90 V30 A30 30 0 0 1 30 0 Z"/></clipPath></defs><g clip-path="url(#tile)"><path d="M0 0 H80 C78 46 50 85 0 98 Z" fill="#0F3D3A"/><path d="M76 0 C74 44 48 82 0 94 V120 H30 C70 97 92 55 92 0 Z" fill="#FF7F70"/><path d="M88 0 C88 54 66 96 26 120 H78 C102 93 110 53 106 0 Z" fill="#93E2D2"/><path d="M102 0 C106 52 98 92 74 120 H120 V0 Z" fill="#17756B"/></g></svg>

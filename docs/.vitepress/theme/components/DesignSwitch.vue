@@ -21,7 +21,7 @@ onMounted(() => {
     <span ref="trigger" class="inline-flex">
         <Button variant="primary" :aria-expanded="open" @click="open = !open">
             <template #icon><IconSwatch /></template>
-            Configurator
+            <span class="max-sm:sr-only">Configurator</span>
         </Button>
     </span>
     <Popover :anchor="trigger" :open="open" :width="320" @close="open = false">
