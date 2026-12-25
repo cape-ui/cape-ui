@@ -13,7 +13,8 @@ endpoints they expect in a contract; any backend answering them works.
 
 - Import everything from `@cape-ui/cape-ui/vue`. Never import a file from `@cape-ui/cape-ui/src` directly.
   Exceptions with their own entry: `@cape-ui/cape-ui/vue/wysiwyg` (rich text, needs TipTap),
-  `@cape-ui/cape-ui/vue/heroicons` (needs `@heroicons/vue`), and the framework-free `@cape-ui/cape-ui`.
+  `@cape-ui/cape-ui/vue/heroicons` (needs `@heroicons/vue`), the mail blocks `@cape-ui/cape-ui/mail`
+  (needs `mustache`, server only), and the framework-free `@cape-ui/cape-ui`.
 - Search the inventory below before building a control. A near-duplicate of an existing
   component is a defect.
 - Colours come from Cape's tokens: `cape-primary-*`, `cape-neutral-*` (`bg-cape-primary-600`,
@@ -43,7 +44,8 @@ endpoints they expect in a contract; any backend answering them works.
   with `v-model`; an option with an `update:<name>` event is bound with `v-model:<name>`. In HTML the
   value is `value`, told by `change`.
 - A page holds what is true in every framework. Code that differs stands in consecutive blocks marked
-  `flavour=vue` and `flavour=html`; take the one of your project. `<DocGuide topic="lists" />` stands
+  `flavour=vue` and `flavour=html`; take the one of your project. Server code is marked `flavour=node` and
+  `flavour=php`. `<DocGuide topic="lists" />` stands
   for a link to the guide of the framework: for HTML `docs/html-list-views.md`, for Vue
   `node_modules/@cape-ui/cape-ui/docs/vue-list-views.md`, the code of a whole list with `useDataTable`, `useSelection`, `useColumnPicker`, `useViewProfiles` and
   `useFilterPanelDock`. Read it before building a list; their settings are on the component pages.
@@ -307,6 +309,21 @@ whole file manager backend and building blocks for HTML mails; with it installed
 (`vendor/cape-ui/laravel-php/resources/boost/skills/cape-development/SKILL.md`). Without it,
 propose installing it rather than rebuilding those endpoints. A table's rows endpoint is
 always the application's own.
+
+## Mail
+
+An HTML mail is built from ready-made blocks, never from markup of your own. Read
+`node_modules/@cape-ui/cape-ui/docs/mail.md` before writing one: all blocks, their parameters and a complete
+mail.
+
+- Node.js: `import * as mail from '@cape-ui/cape-ui/mail'`, then `mail.document({ … })`, `mail.card({ … })`.
+  Every block takes one object; `String(block)` is the HTML. Install `mustache` beside the package.
+- Laravel in PHP: the classes of `CapeUi\Laravel\Mail` in `cape-ui/laravel-php`, with the same names and
+  parameters.
+- Text is escaped on its own. `mail.html()` and `HtmlString` switch that off; never pass text from outside
+  through them, such as an error message or a name.
+- Pictures are embedded and addressed as `cid:<name>`, never as `data:`.
+- Never write or change a Mustache template in an application.
 
 ## Blocks
 

@@ -139,6 +139,9 @@ npm install @cape-ui/cape-ui
 ```
 ````
 
+Code that runs on the server, such as a mail, takes a key of `SERVER_LANGUAGES` in the same file:
+`flavour=node`, `flavour=php`. Its choice is remembered on its own.
+
 A tab with nothing to do for its framework says so in a comment of that language. `npm test` in
 `playground` draws every `flavour=html` block and runs its script.
 

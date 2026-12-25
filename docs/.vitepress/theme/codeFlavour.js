@@ -1,43 +1,50 @@
 import { onMounted, ref, watch } from 'vue';
-import { FRAMEWORKS } from './frameworks.js';
-
-const STORAGE_KEY = 'cape-docs-code';
+import { FRAMEWORKS, SERVER_LANGUAGES } from './frameworks.js';
 
 export const FLAVOURS = FRAMEWORKS.map(({ value, label }) => ({ value, label }));
 
-const flavour = ref(FLAVOURS[0].value);
+export const SERVER_FLAVOURS = SERVER_LANGUAGES;
 
-let restored = false;
+function rememberedChoice(key, entries) {
+    const choice = ref(entries[0].value);
 
-function restore() {
-    if (restored) {
-        return;
-    }
+    let restored = false;
 
-    restored = true;
-
-    try {
-        const stored = window.localStorage.getItem(STORAGE_KEY);
-
-        if (FLAVOURS.some((entry) => entry.value === stored)) {
-            flavour.value = stored;
+    function restore() {
+        if (restored) {
+            return;
         }
-    } catch {
-        // Storage can be disabled; the choice then lasts for the visit.
-    }
 
-    watch(flavour, (value) => {
+        restored = true;
+
         try {
-            window.localStorage.setItem(STORAGE_KEY, value);
+            const stored = window.localStorage.getItem(key);
+
+            if (entries.some((entry) => entry.value === stored)) {
+                choice.value = stored;
+            }
         } catch {
-            // As above.
+            // Storage can be disabled; the choice then lasts for the visit.
         }
-    });
+
+        watch(choice, (value) => {
+            try {
+                window.localStorage.setItem(key, value);
+            } catch {
+                // As above.
+            }
+        });
+    }
+
+    return () => {
+        onMounted(restore);
+
+        return choice;
+    };
 }
 
 /** Which way of writing a code block shows, one choice for every block of the site. */
-export function useCodeFlavour() {
-    onMounted(restore);
+export const useCodeFlavour = rememberedChoice('cape-docs-code', FLAVOURS);
 
-    return flavour;
-}
+/** The same for code that runs on the server. */
+export const useServerFlavour = rememberedChoice('cape-docs-server-code', SERVER_FLAVOURS);

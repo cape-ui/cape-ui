@@ -2,6 +2,12 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
+## Unreleased
+
+- New: building blocks for HTML mails under `@cape-ui/cape-ui/mail`: `document`, `header`, `heading`, `text`,
+  `columns`, `statTile`, `image`, `card`, `badge`, `codeBlock` and `compactList`. They run on the server, need `mustache`
+  beside the package, and share their templates with the packages of other languages.
+
 ## 1.4.0
 
 - New: `ThemeSwitch`, and `<cape-theme-switch>` in HTML, offers "System", "Light" and "Dark" as three icons and

@@ -146,25 +146,23 @@ Drives, access rules and upkeep:
 
 ## Mail
 
-An HTML mail is put together from PHP classes, without a view or a template engine. Strings are
-escaped, blocks can be placed in one another:
+HTML mails are put together from PHP classes, without a view:
 
 ```php
 use CapeUi\Laravel\Mail\Badge;
 use CapeUi\Laravel\Mail\Card;
-use CapeUi\Laravel\Mail\CodeBlock;
 use CapeUi\Laravel\Mail\Document;
 use CapeUi\Laravel\Mail\Header;
 use CapeUi\Laravel\Mail\Variant;
 
-$html = (new Document('Import report', [
-    new Header('Import report', '12 May, 07:00 to 13 May, 07:00'),
-    new Card('prices.csv', new Badge('3 attempts', Variant::Danger), [
-        'Column "price" is missing',
-        new CodeBlock(['app/Imports/PriceImport.php:88', 'app/Jobs/ImportFile.php:41']),
-    ]),
-]))->toHtml();
+public function content(): Content
+{
+    return new Content(htmlString: (new Document('Import report', [
+        new Header('Import report', '12 May, 07:00 to 13 May, 07:00'),
+        new Card('prices.csv', new Badge('3 attempts', Variant::Danger), ['Column "price" is missing']),
+    ]))->toHtml());
+}
 ```
 
-All blocks, pictures and sending:
+All blocks: [Mail](/mail). Embedding pictures:
 [Mail guide](https://github.com/cape-ui/laravel-php/blob/main/docs/mail.md)
