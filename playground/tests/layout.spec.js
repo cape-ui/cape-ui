@@ -147,6 +147,20 @@ test.describe('layout', () => {
         expect(await page.locator('.cape-code-block__pre').first().evaluate((el) => getComputedStyle(el).padding)).toBe('0px');
     });
 
+    test('a wide table in prose scrolls on its own on a phone', async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 });
+
+        const table = await page.locator('.cape-prose').first().evaluate((prose) => {
+            prose.insertAdjacentHTML('beforeend', `<table><tbody><tr><td>${'wide'.repeat(100)}</td></tr></tbody></table>`);
+            const { clientWidth, scrollWidth } = prose.lastElementChild;
+
+            return { clientWidth, scrollWidth, proseWidth: prose.clientWidth };
+        });
+
+        expect(table.clientWidth).toBeLessThanOrEqual(table.proseWidth);
+        expect(table.scrollWidth).toBeGreaterThan(table.clientWidth);
+    });
+
     test('the theme toggle flips its model', async ({ page }) => {
         await page.getByRole('button', { name: 'Switch to dark mode' }).click();
 
