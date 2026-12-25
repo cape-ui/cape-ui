@@ -31,7 +31,7 @@ export default defineConfig({
    },
 
    title: 'Cape UI',
-   description: 'Composable by nature. A UI library with a framework-free core and Vue components, styled with Tailwind CSS 4.',
+   description: 'Interfaces ready to wear. A UI library with a framework-free core and Vue components, styled with Tailwind CSS 4.',
    base: '/cape-ui/',
    cleanUrls: true,
    scrollOffset: 80,
@@ -39,12 +39,22 @@ export default defineConfig({
 
    head: [
       ['link', { rel: 'icon', type: 'image/svg+xml', href: '/cape-ui/logo-small.svg' }],
+      ['meta', { property: 'og:type', content: 'website' }],
+      ['meta', { property: 'og:site_name', content: 'Cape UI' }],
+      ['meta', { property: 'og:image', content: `${manifest.homepage}preview.png` }],
+      ['meta', { property: 'og:image:width', content: '1200' }],
+      ['meta', { property: 'og:image:height', content: '630' }],
+      ['meta', { property: 'og:image:alt', content: 'Cape UI. Interfaces ready to wear.' }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
       ['script', {}, DESIGN_HEAD_SCRIPT],
    ],
 
-   themeConfig: {
-      logo: { light: '/logo-small.svg', dark: '/logo-small-dark.svg' },
+   transformHead: ({ title, description }) => [
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+   ],
 
+   themeConfig: {
       nav: [
          { text: 'Guide', link: '/introduction' },
          { text: 'Components', link: '/components/' },

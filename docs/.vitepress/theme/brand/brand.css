@@ -1,0 +1,24 @@
+@font-face {
+    font-family: 'Bricolage Grotesque';
+    font-weight: 500 700;
+    font-display: swap;
+    src: url('./fonts/bricolage-grotesque.woff2') format('woff2');
+}
+
+:root {
+    --brand-ground: #0b2b29;
+    --brand-back: #0f3d3a;
+    --brand-mid: #17756b;
+    --brand-front: #45b8a5;
+    --brand-lining: #ff7363;
+    --brand-text: #17756b;
+}
+
+:root.dark {
+    --brand-ground: #0f3d3a;
+    --brand-back: #17756b;
+    --brand-mid: #34a392;
+    --brand-front: #93e2d2;
+    --brand-lining: #ff7f70;
+    --brand-text: #93e2d2;
+}

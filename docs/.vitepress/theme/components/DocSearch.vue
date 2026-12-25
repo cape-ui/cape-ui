@@ -61,7 +61,7 @@ provideNavigator((url) => router.go(url));
 </script>
 
 <template>
-    <div class="w-56">
+    <div class="w-9 sm:w-56">
         <GlobalSearch search-url="/search" recent-key="cape-ui.docs.search.recent" />
     </div>
 </template>
