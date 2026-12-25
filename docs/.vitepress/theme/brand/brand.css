@@ -12,6 +12,14 @@
     --brand-front: #45b8a5;
     --brand-lining: #ff7363;
     --brand-text: #17756b;
+    --brand-fold-1: var(--brand-lining);
+    --brand-fold-2: #17756b;
+    --brand-fold-3: #239182;
+    --brand-fold-4: #45b8a5;
+    --brand-fold-5: #6fcdbc;
+    --brand-fold-6: #93e2d2;
+    --brand-fold-7: #b5ece0;
+    --brand-fold-8: #d3f5ee;
 }
 
 :root.dark {
@@ -21,4 +29,11 @@
     --brand-front: #93e2d2;
     --brand-lining: #ff7f70;
     --brand-text: #93e2d2;
+    --brand-fold-2: var(--brand-front);
+    --brand-fold-3: var(--brand-mid);
+    --brand-fold-4: var(--brand-back);
+    --brand-fold-5: var(--brand-ground);
+    --brand-fold-6: var(--brand-back);
+    --brand-fold-7: var(--brand-ground);
+    --brand-fold-8: var(--brand-back);
 }
