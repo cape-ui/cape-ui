@@ -1,3 +1,7 @@
+---
+description: A list screen with search, filters and a data table to copy into a project.
+---
+
 # List View
 
 A list that carries its own weight: scopes, search, filters, sort, a column picker, saved

@@ -7,6 +7,7 @@ import DesignSwitch from './components/DesignSwitch.vue';
 import DocFrameworks from './components/DocFrameworks.vue';
 import DocHome from './components/DocHome.vue';
 import DocNotFound from './components/DocNotFound.vue';
+import DocReport from './components/DocReport.vue';
 import DocSearch from './components/DocSearch.vue';
 import IconGitHub from './components/IconGitHub.vue';
 
@@ -29,6 +30,8 @@ const darkScheme = computed({
 onMounted(() => {
     mounted.value = true;
 });
+
+const isExternal = (link) => link.startsWith('https://');
 
 const isHome = computed(() => frontmatter.value.layout === 'home');
 const isComponentPage = computed(() => Boolean(frontmatter.value.group));
@@ -74,6 +77,7 @@ watch(() => route.path, () => {
                     <BrandArtwork name="cape" class="size-8" />
                     <span class="hidden font-brand text-lg font-bold tracking-tight sm:inline">{{ site.title }}</span>
                 </a>
+                <Button variant="secondary" size="xs" :href="withBase('/changelog')" class="tabular-nums max-xl:hidden">{{ `v${theme.version}` }}</Button>
                 <nav class="ml-4 hidden items-center gap-1 lg:flex">
                     <Button v-for="item in theme.nav" :key="item.link" variant="ghost" size="sm" :href="withBase(item.link)">{{ item.text }}</Button>
                 </nav>
@@ -100,6 +104,7 @@ watch(() => route.path, () => {
                 <Content />
             </Prose>
             <PageLinks :previous="previous" :next="next" class="mt-12" />
+            <DocReport class="mt-6" />
         </div>
 
         <DocFrameworks v-if="isHome" class="px-6" />
@@ -110,9 +115,9 @@ watch(() => route.path, () => {
 
         <template #footer>
             <PageFooter>
-                {{ theme.footer.copyright }}
+                {{ `${site.title} ${theme.version}` }} · {{ theme.footer.copyright }}
                 <template #end>
-                    <a v-for="item in theme.footer.links" :key="item.link" :href="item.link" target="_blank" rel="noopener" class="transition-colors hover:text-cape-neutral-900 dark:hover:text-cape-neutral-100">{{ item.text }}</a>
+                    <a v-for="item in theme.footer.links" :key="item.link" :href="withBase(item.link)" :target="isExternal(item.link) ? '_blank' : null" :rel="isExternal(item.link) ? 'noopener' : null" class="transition-colors hover:text-cape-neutral-900 dark:hover:text-cape-neutral-100">{{ item.text }}</a>
                 </template>
             </PageFooter>
         </template>

@@ -1,3 +1,7 @@
+---
+description: Every Cape UI component as an HTML element, for a page without a framework.
+---
+
 # HTML elements
 
 Every component is also an HTML element. A page loads two files and writes tags; there is nothing

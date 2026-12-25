@@ -1,3 +1,7 @@
+---
+description: 'The code of a whole list in Vue: table state, toolbar, selection, columns, saved views and filters.'
+---
+
 # List views in Vue
 
 How a list view is put together in Vue: rows from a server, search, filters, sorting, pages,

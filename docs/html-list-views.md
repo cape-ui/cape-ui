@@ -1,3 +1,7 @@
+---
+description: 'The markup of a whole list in HTML: rows, sorting, filters and selection.'
+---
+
 # List views in HTML
 
 How a list view is put together in a plain page: rows from a server, search, filters, sorting
