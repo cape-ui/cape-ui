@@ -1,26 +1,22 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue';
-import { OptionStrip } from '@cape-ui/cape-ui/vue';
-import IconDesktop from './IconDesktop.vue';
+import { ThemeSwitch } from '@cape-ui/cape-ui/vue';
 
 const STORAGE_KEY = 'vitepress-theme-appearance';
-
-const SCHEMES = [
-    { value: 'auto', label: 'System', icon: IconDesktop, hideLabel: true },
-    { value: 'light', label: 'Light', icon: 'cape:outline:sun', hideLabel: true },
-    { value: 'dark', label: 'Dark', icon: 'cape:outline:moon', hideLabel: true },
-];
+const FOLLOWS_SYSTEM = 'auto';
 
 const scheme = ref(null);
 
 function readScheme() {
-    scheme.value = window.localStorage.getItem(STORAGE_KEY) ?? 'auto';
+    const stored = window.localStorage.getItem(STORAGE_KEY) ?? FOLLOWS_SYSTEM;
+    scheme.value = stored === FOLLOWS_SYSTEM ? 'system' : stored;
 }
 
-function pickScheme(value) {
-    window.localStorage.setItem(STORAGE_KEY, value);
+function pickScheme(picked) {
+    const stored = picked === 'system' ? FOLLOWS_SYSTEM : picked;
+    window.localStorage.setItem(STORAGE_KEY, stored);
     // VitePress only offers light or dark; it takes over the third answer from its storage, as it does from another tab.
-    window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEY, newValue: value, storageArea: window.localStorage }));
+    window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEY, newValue: stored, storageArea: window.localStorage }));
 }
 
 onMounted(() => {
@@ -32,5 +28,5 @@ onUnmounted(() => window.removeEventListener('storage', readScheme));
 </script>
 
 <template>
-    <OptionStrip :model-value="scheme" :options="SCHEMES" variant="segmented" :marker="false" aria-label="Colour scheme" @update:model-value="pickScheme" />
+    <ThemeSwitch :model-value="scheme" @update:model-value="pickScheme" />
 </template>

@@ -332,6 +332,7 @@ these rules without one.
 | Tabs | `cape-tabs` `data-variant` `data-size` `data-icon-only` | `cape-tabs__tab` `data-state`, `cape-tabs__icon`, `cape-tabs__pill`, `cape-tabs__count`, `cape-tabs__mark` |
 | TextArea | `cape-text-area` `data-size` |  |
 | TextField | `cape-text-field-frame`, `cape-text-field` `data-size` | `cape-text-field__spinner`, `cape-text-field__affix` |
+| ThemeSwitch | `cape-theme-switch` |  |
 | ThemeToggle | `cape-theme-toggle` `data-state` |  |
 | Thumbnails | `cape-gallery-thumbnails`, `cape-gallery-thumbnail` `data-position`, `cape-gallery-thumbnail-active` `data-position` |  |
 | ToastHost | `cape-toasts`, `cape-toast` `data-variant` | `cape-toast__rail`, `cape-toast__icon`, `cape-toast__title`, `cape-toast__message`, `cape-toast__action`, `cape-toast__close`, `cape-toast__timer` |

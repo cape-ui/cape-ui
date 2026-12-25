@@ -10,6 +10,7 @@ import {
     Prose,
     Switch,
     TableOfContents,
+    ThemeSwitch,
     ThemeToggle,
 } from '@cape-ui/cape-ui/vue';
 import HomePage from '../../../src/blocks/vue/home/HomePage.vue';
@@ -60,7 +61,11 @@ const pages = groups.flatMap((group) => group.items.map((item) => ({ ...item, gr
 
 const current = ref(new URLSearchParams(window.location.search).get('page') === 'home' ? 'home' : '?page=installation');
 const navigationOpen = ref(false);
-const dark = ref(false);
+const scheme = ref('light');
+const dark = computed({
+    get: () => scheme.value === 'dark',
+    set: (on) => { scheme.value = on ? 'dark' : 'light'; },
+});
 const collapsible = ref(false);
 const navigated = ref('');
 
@@ -194,7 +199,8 @@ watch(dark, (on) => document.documentElement.classList.toggle('dark', on));
                 Tidewatch is invented for this playground.
                 <template #end>
                     <span id="navigated">{{ navigated }}</span>
-                    <span id="scheme">{{ dark ? 'dark' : 'light' }}</span>
+                    <span id="scheme">{{ scheme }}</span>
+                    <ThemeSwitch v-model="scheme" size="sm" />
                 </template>
             </PageFooter>
         </template>

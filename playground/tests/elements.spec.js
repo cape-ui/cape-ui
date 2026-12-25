@@ -624,3 +624,17 @@ test.describe('what stands at the end of a text field', () => {
         await expect(page.locator('#key input')).toHaveCSS('padding-right', '36px');
     });
 });
+
+test('the theme switch holds and reports its scheme as text', async ({ page }) => {
+    await page.goto('/elements-blank.html');
+    await page.waitForFunction(() => window.Cape && customElements.get('cape-theme-switch'));
+    await page.evaluate(() => {
+        document.body.insertAdjacentHTML('beforeend', '<cape-theme-switch value="dark"></cape-theme-switch>');
+        document.querySelector('cape-theme-switch').addEventListener('change', (event) => { document.body.dataset.picked = event.target.value; });
+    });
+
+    await expect(page.getByRole('radio', { name: 'Dark' })).toBeChecked();
+    await page.getByRole('radio', { name: 'System' }).click();
+    await expect(page.getByRole('radio', { name: 'System' })).toBeChecked();
+    await expect(page.locator('body')).toHaveAttribute('data-picked', 'system');
+});
