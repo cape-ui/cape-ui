@@ -31,6 +31,11 @@ async function closeLightbox(page) {
     await expect(lightbox(page)).toBeHidden();
 }
 
+test('the lightbox covers the page without blurring it', async ({ page }) => {
+    await openLightbox(page);
+    expect(await lightbox(page).locator('> div').first().evaluate((node) => getComputedStyle(node).backdropFilter)).toBe('none');
+});
+
 test.describe('trackpad', () => {
     /* A swipe as a trackpad sends it: the fingers push, then the system adds momentum that decays. Returns how far the stage has moved at the last event. */
     const stream = (page, pushes, momentum = true) => page.evaluate(async ([list, tail]) => {

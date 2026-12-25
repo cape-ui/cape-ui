@@ -108,7 +108,7 @@ defineExpose({ close: controller.close });
             @pointermove="controller.rootPointerMove"
         >
             <div
-                class="absolute inset-0 bg-neutral-950/95 backdrop-blur-2xl ease-out"
+                class="absolute inset-0 bg-neutral-950/95 ease-out"
                 :style="view.backdropStyle"
             />
 
