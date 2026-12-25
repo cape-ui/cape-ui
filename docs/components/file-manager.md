@@ -38,7 +38,7 @@ The component draws and coordinates; the files live on a server. It is given the
 folder and the addresses of its endpoints as options, and every later step is a request. The
 options, the shapes and all requests are described in the
 [file manager contract](/contracts/file-manager); the optional Laravel package
-`cape-ui/laravel-php` implements it.
+[`cape-ui/laravel-php`](https://github.com/cape-ui/laravel-php) implements it.
 
 ```vue flavour=vue
 <script setup>

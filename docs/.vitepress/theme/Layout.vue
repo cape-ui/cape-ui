@@ -1,13 +1,14 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue';
 import { Content, useData, useRoute, withBase } from 'vitepress';
-import { AppShell, Breadcrumbs, Button, NavTree, PageFooter, OptionStrip, PageLinks, Prose, TableOfContents } from '@cape-ui/cape-ui/vue';
+import { AppShell, Breadcrumbs, Button, IconButton, NavTree, PageFooter, OptionStrip, PageLinks, Prose, TableOfContents } from '@cape-ui/cape-ui/vue';
 import BrandArtwork from './brand/BrandArtwork.vue';
 import DesignSwitch from './components/DesignSwitch.vue';
 import DocFrameworks from './components/DocFrameworks.vue';
 import DocHome from './components/DocHome.vue';
 import DocNotFound from './components/DocNotFound.vue';
 import DocSearch from './components/DocSearch.vue';
+import IconGitHub from './components/IconGitHub.vue';
 
 const { site, theme, frontmatter, page, isDark } = useData();
 
@@ -68,7 +69,7 @@ watch(() => route.path, () => {
 <template>
     <AppShell v-model:navigation-open="navigationOpen" class="bg-white text-cape-neutral-900 dark:bg-cape-neutral-950 dark:text-cape-neutral-100">
         <template #header>
-            <div class="flex w-full items-center gap-4">
+            <div class="flex w-full items-center gap-4 max-sm:gap-2">
                 <a :href="withBase('/')" class="flex shrink-0 items-center gap-2 font-semibold">
                     <BrandArtwork name="cape" class="size-8" />
                     <span class="hidden font-brand text-lg font-bold tracking-tight sm:inline">{{ site.title }}</span>
@@ -76,10 +77,11 @@ watch(() => route.path, () => {
                 <nav class="ml-4 hidden items-center gap-1 lg:flex">
                     <Button v-for="item in theme.nav" :key="item.link" variant="ghost" size="sm" :href="withBase(item.link)">{{ item.text }}</Button>
                 </nav>
-                <div class="ml-auto flex items-center gap-2">
+                <div class="ml-auto flex items-center gap-2 max-sm:gap-1">
                     <DesignSwitch />
                     <OptionStrip v-model="darkScheme" :options="SCHEMES" variant="segmented" :marker="false" aria-label="Colour scheme" />
                     <DocSearch />
+                    <IconButton label="GitHub" size="lg" :href="theme.repository"><IconGitHub /></IconButton>
                 </div>
             </div>
         </template>
@@ -108,8 +110,10 @@ watch(() => route.path, () => {
 
         <template #footer>
             <PageFooter>
-                {{ theme.footer?.message }}
-                <template #end>{{ theme.footer?.copyright }}</template>
+                {{ theme.footer.copyright }}
+                <template #end>
+                    <a v-for="item in theme.footer.links" :key="item.link" :href="item.link" target="_blank" rel="noopener" class="transition-colors hover:text-cape-neutral-900 dark:hover:text-cape-neutral-100">{{ item.text }}</a>
+                </template>
             </PageFooter>
         </template>
     </AppShell>

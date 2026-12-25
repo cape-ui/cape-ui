@@ -48,7 +48,7 @@ file manager. Each of them:
 | File manager | [File manager: server contract](/contracts/file-manager) |
 
 Any backend that answers these requests works, in any language. Laravel is one possible
-backend: the optional package `cape-ui/laravel-php` implements the three contracts.
+backend: the optional package [`cape-ui/laravel-php`](https://github.com/cape-ui/laravel-php) implements the three contracts.
 
 ## What the application provides
 

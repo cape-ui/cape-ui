@@ -45,7 +45,7 @@ A list view has two halves:
 - **A server endpoint** answers `GET` requests with rows and pagination metadata. It receives
   every state key as a query parameter. The request and the answer are described in the
   [datagrid contract](/contracts/datagrid#rows); the optional Laravel package
-  `cape-ui/laravel-php` implements it.
+  [`cape-ui/laravel-php`](https://github.com/cape-ui/laravel-php) implements it.
 - **A view** declares its state as one `defaults` object and renders the result through
   `DataTable`. The request, the debounce, the URL, the history and the race guard follow from
   `defaults`; the skeleton, the empty state, the error banner and the floating bars follow
