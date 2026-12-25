@@ -62,7 +62,7 @@ defineProps({
         @apply font-semibold text-cape-neutral-900 dark:text-white;
     }
     &:where(code):not(:where(pre *)) {
-        @apply rounded-md bg-cape-neutral-100 px-1.5 py-0.5 font-mono text-[0.875em] text-cape-neutral-800 dark:bg-white/10 dark:text-cape-neutral-200;
+        @apply wrap-break-word rounded-md bg-cape-neutral-100 px-1.5 py-0.5 font-mono text-[0.875em] text-cape-neutral-800 dark:bg-white/10 dark:text-cape-neutral-200;
     }
     &:where(pre) {
         @apply my-5 scheme-dark overflow-x-auto rounded-cape-card bg-cape-neutral-900 p-4 font-mono text-[13px] leading-6 text-cape-neutral-100 ring-1 ring-cape-neutral-900 dark:bg-cape-neutral-950 dark:text-cape-neutral-100 dark:ring-white/10;
@@ -74,7 +74,7 @@ defineProps({
         @apply my-8 border-t border-cape-neutral-200 dark:border-white/10;
     }
     &:where(table) {
-        @apply my-5 w-full border-collapse text-left text-sm leading-6;
+        @apply my-5 w-full border-collapse text-left text-sm leading-6 max-sm:block max-sm:overflow-x-auto;
     }
     &:where(th) {
         @apply border-b border-cape-neutral-300 px-3 py-2 font-semibold text-cape-neutral-900 dark:border-white/20 dark:text-white;

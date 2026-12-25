@@ -10,6 +10,8 @@ import { componentNavigation } from './navigation'
 const packageRoot = fileURLToPath(new URL('../..', import.meta.url))
 const manifest = JSON.parse(readFileSync(`${packageRoot}package.json`, 'utf8'))
 
+const repository = manifest.repository.url.replace(/^git\+|\.git$/g, '')
+
 const libraryAliases = Object.entries(manifest.exports as Record<string, string>)
    .map(([subpath, target]) => ({
       name: subpath === '.' ? manifest.name : `${manifest.name}${subpath.slice(1)}`,
@@ -55,6 +57,8 @@ export default defineConfig({
    ],
 
    themeConfig: {
+      repository,
+
       nav: [
          { text: 'Guide', link: '/introduction' },
          { text: 'Components', link: '/components/' },
@@ -103,8 +107,13 @@ export default defineConfig({
       ],
 
       footer: {
-         message: 'Released under the MIT License.',
          copyright: 'Copyright © 2026 Jonas Gnioui',
+         links: [
+            { text: 'GitHub', link: repository },
+            { text: 'npm', link: `https://www.npmjs.com/package/${manifest.name}` },
+            { text: 'Changelog', link: `${repository}/blob/main/CHANGELOG.md` },
+            { text: 'MIT License', link: `${repository}/blob/main/LICENSE.md` },
+         ],
       },
 
       search: {

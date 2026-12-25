@@ -43,7 +43,7 @@ next visit. `ViewProfileMenu` is the control in the toolbar.
 
 Three requests store, change and remove a view; each answers with the person's complete list.
 They are described in the [datagrid contract](/contracts/datagrid#saved-views); the optional
-Laravel package `cape-ui/laravel-php` implements them.
+Laravel package [`cape-ui/laravel-php`](https://github.com/cape-ui/laravel-php) implements them.
 
 The views a page starts with are not fetched. The application hands them over:
 

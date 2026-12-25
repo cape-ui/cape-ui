@@ -19,7 +19,7 @@ onMounted(() => {
 
 <template>
     <span ref="trigger" class="inline-flex">
-        <Button variant="primary" :aria-expanded="open" @click="open = !open">
+        <Button variant="primary" class="max-sm:w-9 max-sm:px-0" :aria-expanded="open" @click="open = !open">
             <template #icon><IconSwatch /></template>
             <span class="max-sm:sr-only">Configurator</span>
         </Button>

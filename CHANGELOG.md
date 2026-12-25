@@ -2,6 +2,11 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
+## Unreleased
+
+- A table in a `Prose` that is wider than a phone scrolls sideways on its own, and long
+  inline code breaks; before, both pushed the whole page wider.
+
 ## 1.3.1
 
 - A row of a `DataTable` with a single cell, such as an entry that unfolds, no longer answers the pointer. The tint

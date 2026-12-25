@@ -36,4 +36,6 @@ The class `not-prose` does the same as `data-prose-reset`. `CodeBlock` and `Page
 
 A reset cannot be undone further in: a `Prose` nested inside a reset area styles nothing.
 
+On a phone a table wider than the screen scrolls sideways on its own.
+
 The rules have no specificity of their own, so any utility class on an element inside still wins. Headings get a `scroll-margin-top` of 5rem to land below a sticky header.

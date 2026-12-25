@@ -38,7 +38,7 @@ navigation, recent hits and search tips.
 
 What can be found is decided by the server. The component sends the typed term to one address
 and renders the groups of hits that come back. The request and the answer are described in
-the [search contract](/contracts/search); the optional Laravel package `cape-ui/laravel-php`
+the [search contract](/contracts/search); the optional Laravel package [`cape-ui/laravel-php`](https://github.com/cape-ui/laravel-php)
 implements it.
 
 
