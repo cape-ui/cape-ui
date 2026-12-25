@@ -1,7 +1,7 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { Content, useData, useRoute, withBase } from 'vitepress';
-import { AppShell, Breadcrumbs, Button, IconButton, NavTree, PageFooter, OptionStrip, PageLinks, Prose, TableOfContents } from '@cape-ui/cape-ui/vue';
+import { AppShell, Breadcrumbs, Button, IconButton, NavTree, PageFooter, PageLinks, Prose, TableOfContents } from '@cape-ui/cape-ui/vue';
 import BrandArtwork from './brand/BrandArtwork.vue';
 import DesignSwitch from './components/DesignSwitch.vue';
 import DocFrameworks from './components/DocFrameworks.vue';
@@ -10,26 +10,13 @@ import DocNotFound from './components/DocNotFound.vue';
 import DocReport from './components/DocReport.vue';
 import DocSearch from './components/DocSearch.vue';
 import IconGitHub from './components/IconGitHub.vue';
+import SchemeSwitch from './components/SchemeSwitch.vue';
 
-const { site, theme, frontmatter, page, isDark } = useData();
+const { site, theme, frontmatter, page } = useData();
 
-const SCHEMES = [{ value: false, label: 'Light' }, { value: true, label: 'Dark' }];
 const route = useRoute();
 
 const navigationOpen = ref(false);
-const mounted = ref(false);
-
-// The pages are built without knowing the scheme, so the switch may only show it once the page has taken over.
-const darkScheme = computed({
-    get: () => mounted.value && isDark.value,
-    set: (value) => {
-        isDark.value = value;
-    },
-});
-
-onMounted(() => {
-    mounted.value = true;
-});
 
 const isExternal = (link) => link.startsWith('https://');
 
@@ -83,7 +70,7 @@ watch(() => route.path, () => {
                 </nav>
                 <div class="ml-auto flex items-center gap-2 max-sm:gap-1">
                     <DesignSwitch />
-                    <OptionStrip v-model="darkScheme" :options="SCHEMES" variant="segmented" :marker="false" aria-label="Colour scheme" />
+                    <SchemeSwitch />
                     <DocSearch />
                     <IconButton label="GitHub" size="lg" :href="theme.repository"><IconGitHub /></IconButton>
                 </div>
