@@ -14,7 +14,7 @@ export function picture({ hue, width = 1200, height = 800 }) {
     ].join(' ');
 
     const svg = [
-        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">`,
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`,
         `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">`,
         `<stop offset="0" stop-color="hsl(${hue} 62% 30%)"/><stop offset="1" stop-color="hsl(${(hue + 40) % 360} 72% 68%)"/>`,
         `</linearGradient></defs>`,

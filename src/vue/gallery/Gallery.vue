@@ -89,7 +89,7 @@ const video = useVideo(controller.video);
                     :data-ambient="slide.ambient?.axis"
                     :style="{ transform: `translate3d(${slide.position * 100}%, 0, 0)`, visibility: slide.position !== 0 && view.resting ? 'hidden' : undefined, ...slide.ambient?.style }"
                 >
-                    <template v-if="slide.ambient?.fromFrame">
+                    <template v-if="slide.ambient">
                         <canvas
                             v-for="side in ['start', 'end']"
                             :key="side"
@@ -265,80 +265,47 @@ const video = useVideo(controller.video);
         background-color: rgb(0 0 0 / 0.45);
     }
 
-    /*
-     * Each bar shows the outermost 4% of the picture, stretched across the bar and blurred, so it
-     * continues the picture's own edge without reading a pixel. A video without a poster draws the
-     * same strip of its first frame into a canvas per bar. The bars reach past the slide by
-     * the blur's width, where the slide cuts them off, so the blur never fades into the stage.
-     */
+    /* The bars reach a pixel under the picture, so no gap shows where the two meet. */
     .cape-gallery-ambient {
-        --cape-gallery-ambient-reach: 96px;
         isolation: isolate;
-        overflow: hidden;
     }
 
-    .cape-gallery-ambient::before,
-    .cape-gallery-ambient::after,
     .cape-gallery-ambient-edge {
         position: absolute;
         z-index: -1;
-        filter: blur(44px) saturate(1.2);
         opacity: 0.62;
     }
 
-    .cape-gallery-ambient::before,
-    .cape-gallery-ambient::after {
-        content: '';
-        background-image: var(--cape-gallery-ambient-image);
-        background-repeat: no-repeat;
-    }
-
-    .dark .cape-gallery-ambient::before,
-    .dark .cape-gallery-ambient::after,
     .dark .cape-gallery-ambient-edge {
         opacity: 0.55;
     }
 
-    .cape-gallery-ambient[data-ambient='x']::before,
-    .cape-gallery-ambient[data-ambient='x']::after,
     .cape-gallery-ambient[data-ambient='x'] > .cape-gallery-ambient-edge {
-        top: calc(var(--cape-gallery-ambient-reach) * -1);
-        height: calc(100% + var(--cape-gallery-ambient-reach) * 2);
-        width: calc(var(--cape-gallery-ambient-bar) + var(--cape-gallery-ambient-reach) * 2);
-        background-size: 2500% 100%;
+        top: 0;
+        width: calc(var(--cape-gallery-ambient-bar) + 1px);
+        height: 100%;
     }
 
-    .cape-gallery-ambient[data-ambient='x']::before,
     .cape-gallery-ambient[data-ambient='x'] > [data-edge='start'] {
-        left: calc(var(--cape-gallery-ambient-reach) * -1);
-        background-position: left center;
+        left: 0;
     }
 
-    .cape-gallery-ambient[data-ambient='x']::after,
     .cape-gallery-ambient[data-ambient='x'] > [data-edge='end'] {
-        right: calc(var(--cape-gallery-ambient-reach) * -1);
-        background-position: right center;
+        right: 0;
     }
 
-    .cape-gallery-ambient[data-ambient='y']::before,
-    .cape-gallery-ambient[data-ambient='y']::after,
     .cape-gallery-ambient[data-ambient='y'] > .cape-gallery-ambient-edge {
-        left: calc(var(--cape-gallery-ambient-reach) * -1);
-        width: calc(100% + var(--cape-gallery-ambient-reach) * 2);
-        height: calc(var(--cape-gallery-ambient-bar) + var(--cape-gallery-ambient-reach) * 2);
-        background-size: 100% 2500%;
+        left: 0;
+        width: 100%;
+        height: calc(var(--cape-gallery-ambient-bar) + 1px);
     }
 
-    .cape-gallery-ambient[data-ambient='y']::before,
     .cape-gallery-ambient[data-ambient='y'] > [data-edge='start'] {
-        top: calc(var(--cape-gallery-ambient-reach) * -1);
-        background-position: center top;
+        top: 0;
     }
 
-    .cape-gallery-ambient[data-ambient='y']::after,
     .cape-gallery-ambient[data-ambient='y'] > [data-edge='end'] {
-        bottom: calc(var(--cape-gallery-ambient-reach) * -1);
-        background-position: center bottom;
+        bottom: 0;
     }
 
     .cape-gallery-play-badge {
