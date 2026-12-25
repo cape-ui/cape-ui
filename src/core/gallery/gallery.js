@@ -1,6 +1,6 @@
 import { createReactions } from '../state/reactions.js';
 import { createStore, deferred } from '../state/store.js';
-import { knownSize, measureImage, paintEdge, ratioOf, takeFrame } from './ambient.js';
+import { knownSize, measureImage, paintEdge, ratioOf, storedSize, takeFrame } from './ambient.js';
 import { listenForArrows } from './inlineKeys.js';
 import { isEmbed, isImage, isPlayable, isVideo, stillOf } from './media.js';
 import { MIN_DRAG, dominantAxis, speed } from './pointer.js';
@@ -22,7 +22,7 @@ import { createWheelSwipe } from './wheelSwipe.js';
  * @param {{read: () => object, emit: (name: string, index: number) => void, elements?: {root?: () => HTMLElement|null, stage?: () => HTMLElement|null, track?: () => HTMLElement|null}, afterRender?: (callback: () => void) => void}} host
  */
 export function createGallery({ read, emit, elements = {}, afterRender = deferred }) {
-    const store = createStore({ width: 0, lightboxIndex: null, measured: {}, videoPlaying: false, embedPlaying: false });
+    const store = createStore({ width: 0, lightboxIndex: null, measured: {}, mounted: false, videoPlaying: false, embedPlaying: false });
     const reactions = createReactions();
     const video = createVideo();
     const slider = createSlider({
@@ -34,7 +34,6 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
 
     let resizeObserver = null;
     let watchedStage = null;
-    let mounted = false;
     let drag = null;
     let hovered = false;
     let stopArrows = null;
@@ -88,7 +87,10 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     }
 
     function sizeOf(image) {
-        return store.get().measured[measureKey(image)] ?? knownSize(image);
+        const { measured, mounted } = store.get();
+
+        // Until it is mounted, a gallery draws what the server drew, which knew no measure of its own.
+        return measured[measureKey(image)] ?? (mounted ? knownSize(image) : storedSize(image));
     }
 
     function slide(position, image, ratio) {
@@ -146,11 +148,9 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
             markImageReady(image.src);
         }
 
-        if (read().fit !== 'ambient' || knownSize(image)) {
-            return;
+        if (read().fit === 'ambient') {
+            remember(stillOf(image), knownSize(image) ?? measureImage(stillOf(image), event.target));
         }
-
-        remember(stillOf(image), measureImage(stillOf(image), event.target));
     }
 
     function videoLoaded(image, event) {
@@ -197,7 +197,7 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     function watchStage() {
         const stage = elements.stage?.() ?? null;
 
-        if (!mounted || stage === watchedStage) {
+        if (!store.get().mounted || stage === watchedStage) {
             return;
         }
 
@@ -212,9 +212,32 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
         }
     }
 
+    // Markup from a server can hold media that finished loading before anyone listened for it.
+    function takeLoadedMedia() {
+        const slots = elements.track?.()?.children ?? [];
+
+        view().slides.forEach(({ image, shows }, index) => {
+            const element = slots[index]?.querySelector('img, video');
+
+            if (!image || !element) {
+                return;
+            }
+
+            if (shows === 'still' && element.complete && element.naturalWidth > 0) {
+                stillLoaded(image, { target: element });
+            }
+
+            if (shows === 'frame' || shows === 'video') {
+                videoLoaded(image, { target: element });
+                frameLoaded(image, { target: element });
+            }
+        });
+    }
+
     function mount() {
-        mounted = true;
+        store.set({ mounted: true });
         watchStage();
+        takeLoadedMedia();
         stopArrows = listenForArrows({
             contains: (node) => Boolean(node && elements.root?.()?.contains(node)),
             hovered: () => hovered,
@@ -328,7 +351,7 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     }
 
     function destroy() {
-        mounted = false;
+        store.set({ mounted: false });
         edges.clear();
         stopArrows?.();
         resizeObserver?.disconnect();
