@@ -333,7 +333,7 @@ itself.
 
 ### Floating bars
 
-A long list scrolls its pagination off the screen. `floatingFooter` lifts it into a glass pill
+A long list scrolls its pagination off the screen. `floatingFooter` lifts it into a pill
 that follows the viewport once the original would leave it. The page keeps its own scroll, and
 the original stays in place so nothing shifts.
 

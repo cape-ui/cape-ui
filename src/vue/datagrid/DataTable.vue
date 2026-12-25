@@ -339,17 +339,12 @@ const selecting = computed(() => Boolean(unref(props.selection?.any)));
 
 <style scoped>
 /*
-    Glass: what is behind shows through, blurred and a shade more colourful. A hairline
-    holds its edge, then two shadows lift it — a tight one that seats it and a wide one
-    for the distance.
+    A hairline holds its edge, then two shadows lift it — a tight one that seats it and a
+    wide one for the distance.
 */
 .floating-bar {
     border-radius: 9999px;
-    background-color: rgb(255 255 255 / 0.8);
-    /* Prefixed first: the minifier keeps the last of the pair, and the standard one is what
-       every browser but Safari reads. The other way round the blur is gone from the build. */
-    -webkit-backdrop-filter: blur(28px) saturate(180%);
-    backdrop-filter: blur(28px) saturate(180%);
+    background-color: white;
     box-shadow:
         0 0 0 1px rgb(0 0 0 / 0.08),
         0 4px 12px -2px rgb(0 0 0 / 0.26),
@@ -363,7 +358,7 @@ const selecting = computed(() => Boolean(unref(props.selection?.any)));
     to stand apart from the rows behind it.
 */
 :global(.dark .floating-bar) {
-    background-color: rgb(17 24 39 / 0.8);
+    background-color: var(--color-cape-neutral-900);
     box-shadow:
         0 0 0 1px rgb(255 255 255 / 0.12),
         0 4px 12px -2px rgb(0 0 0 / 0.7),
