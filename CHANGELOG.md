@@ -2,6 +2,12 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
+## Unreleased
+
+- The shine of a `ShimmerText` moves in fifteen steps a second instead of with every frame, which costs about half as much.
+- The line that shows the time of a picture in the slideshow of the `Lightbox` costs about half as much to draw. It looks
+  the same.
+
 ## 1.5.0
 
 - New: building blocks for HTML mails under `@cape-ui/cape-ui/mail`: `document`, `header`, `heading`, `text`,
