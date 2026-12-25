@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: Cape UI
-  text: Interfaces ready to wear
+  text: Ready interfaces for your apps
   actions:
     - theme: brand
       text: Get started
