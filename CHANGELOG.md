@@ -2,7 +2,7 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
-## Unreleased
+## 1.5.1
 
 - The shine of a `ShimmerText` moves in fifteen steps a second instead of with every frame, which costs about half as much.
 - The line that shows the time of a picture in the slideshow of the `Lightbox` costs about half as much to draw. It looks
