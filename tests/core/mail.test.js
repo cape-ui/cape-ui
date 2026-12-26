@@ -58,3 +58,22 @@ test('a mail with twenty cards and a long list stays below the size Gmail cuts o
 
     assert.ok(Buffer.byteLength(String(document)) < 80_000);
 });
+
+test('blocks are drawn smaller in a compact mail and in a group, and as ever outside', () => {
+    const badge = mail.badge({ label: 'Failed', variant: 'danger' });
+    const code = mail.codeBlock({ lines: ['imports/prices.js:88'] });
+    const entry = String(mail.listEntry({ title: 'prices.csv', badge, content: [code] }));
+    const small = String(mail.document({ title: 'Report', compact: true, content: [code] }));
+
+    assert.ok(!entry.includes(String(badge)) && !entry.includes(String(code)) && !small.includes(String(code)));
+    assert.ok(String(mail.card({ title: 'prices.csv', badge, content: [code] })).includes(String(code)));
+    assert.ok(String(mail.document({ title: 'Report', content: [code] })).includes(String(code)));
+});
+
+test('a compact mail with twenty entries and a long list stays below the size Gmail cuts off at', () => {
+    const entry = { block: 'listEntry', title: 'ImportFailed', badge: { block: 'badge', label: 'ERROR', variant: 'danger' }, detail: 'last seen 03:00', count: '×24', content: ["The table 'orders' is missing. ".repeat(6), { block: 'codeBlock', lines: Array(5).fill('app/Services/Orders/Import/Reader:101') }] };
+    const rows = Array(100).fill({ count: '×12', name: 'App/Exceptions/ImportFailed', detail: 'Failed job' });
+    const document = built(mail, { block: 'document', title: 'Report', compact: true, content: [{ block: 'listGroup', title: 'DAILY', content: Array(20).fill(entry) }, { block: 'listGroup', title: 'MORE', content: [{ block: 'compactList', rows }] }] });
+
+    assert.ok(Buffer.byteLength(String(document)) < 95_000);
+});

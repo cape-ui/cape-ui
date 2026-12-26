@@ -2,6 +2,14 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
+## 1.6.0
+
+- New mail blocks: `statList` for figures in narrow rows, `listGroup` for a framed list under a grey head, and
+  `listEntry` for its entries.
+- New option `compact` of the mail block `document`: the whole mail on one surface, with smaller headings and gaps.
+  In it and in a `listGroup`, `badge`, `codeBlock`, `compactList` and text are drawn smaller on their own. Mails without
+  the option look as before.
+
 ## 1.5.1
 
 - The shine of a `ShimmerText` moves in fifteen steps a second instead of with every frame, which costs about half as much.

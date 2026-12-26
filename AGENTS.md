@@ -314,7 +314,8 @@ always the application's own.
 
 An HTML mail is built from ready-made blocks, never from markup of your own. Read
 `node_modules/@cape-ui/cape-ui/docs/mail.md` before writing one: all blocks, their parameters and a complete
-mail.
+mail. A report with many entries is a `document` with `compact: true`, holding a `statList` and a `listGroup` of
+`listEntry` instead of tiles and cards.
 
 - Node.js: `import * as mail from '@cape-ui/cape-ui/mail'`, then `mail.document({ … })`, `mail.card({ … })`.
   Every block takes one object; `String(block)` is the HTML. Install `mustache` beside the package.
