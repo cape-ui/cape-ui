@@ -13,6 +13,14 @@
         @media (max-width:480px){
         .cape-column{display:block!important;width:100%!important;height:auto!important;padding:0!important}
         .cape-column+.cape-column{padding-top:16px!important}
+        .cape-compact-page{padding:8px!important}
+        .cape-compact-sheet{padding:14px 12px!important}
+        .cape-entry,.cape-entry tbody,.cape-entry tr{display:block!important}
+        .cape-entry tr{overflow:hidden!important}
+        .cape-entry-badge{display:block!important;float:left!important;font-size:14px!important;line-height:18px!important}
+        .cape-entry-title{display:block!important;width:auto!important;overflow:hidden!important}
+        .cape-entry-detail{display:block!important;float:left!important;clear:both!important;padding:2px 0 0!important}
+        .cape-entry-count{display:block!important;float:right!important;padding-top:2px!important}
         }
     </style>
     <!--[if mso]><style>td,p,h1,h2,h3{font-family:'Segoe UI',Arial,sans-serif}.cape-code{font-family:Consolas,monospace}</style><![endif]-->
@@ -22,9 +30,16 @@
     <div style="display:none;max-height:0;overflow:hidden;mso-hide:all">{{text}}[[inbox-filler]]</div>
 {{/preheader}}
 [[table]] class="cape-page" style="[[page]]">
-<tr><td align="center" style="padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<tr><td align="center"{{#compact}} class="cape-compact-page"{{/compact}} style="padding:{{#compact}}24px{{/compact}}{{^compact}}32px{{/compact}} 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
     <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
-    <div style="max-width:600px;text-align:left;word-break:break-word">[[stack 16]]</div>
+    <div style="max-width:600px;text-align:left;word-break:break-word">
+        {{^compact}}[[stack 16]]{{/compact}}
+        {{#compact}}
+            [[table]] class="cape-surface" style="[[surface-colours]];border-radius:12px;border-collapse:separate">
+            <tr><td class="cape-compact-sheet" style="padding:20px">[[stack 14]]</td></tr>
+            </table>
+        {{/compact}}
+    </div>
     <!--[if mso]></td></tr></table><![endif]-->
 </td></tr>
 </table>

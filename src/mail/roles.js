@@ -3,6 +3,8 @@ export const ROLES = {
     page: ['background-color:(neutral-100)', 'background-color:(neutral-950)'],
     surface: ['background-color:#ffffff;border:1px solid (neutral-200)', 'background-color:(neutral-900);border-color:rgba(255,255,255,.1)'],
     inset: ['background-color:(neutral-50)', 'background-color:rgba(255,255,255,.05)'],
+    band: ['background-color:(neutral-100)', 'background-color:rgba(255,255,255,.07)'],
+    line: ['border-top:1px solid (neutral-200)', 'border-color:rgba(255,255,255,.1)'],
 
     ink: ['color:(neutral-900)', 'color:(neutral-100)'],
     body: ['color:(neutral-700)', 'color:(neutral-300)'],

@@ -1,0 +1,12 @@
+[[table]] class="cape-surface" style="[[surface-colours]];border-radius:8px;border-collapse:separate">
+<tr>
+    <td class="cape-band cape-muted" style="[[band]];[[muted]];padding:7px 0 7px 14px;border-radius:7px 0 0 0;font-size:11px;line-height:13px">
+        <b class="cape-ink" style="[[ink]];letter-spacing:.8px">{{#title}}{{text}}{{{html}}}{{/title}}</b>
+        {{#detail}}&ensp;· {{text}}{{{html}}}{{/detail}}
+    </td>
+    <td align="right" nowrap class="cape-band cape-muted" style="[[band]];[[muted]];padding:7px 14px;border-radius:0 7px 0 0;font-size:11px;line-height:13px">{{#note}}{{text}}{{{html}}}{{/note}}</td>
+</tr>
+{{#rows}}
+    <tr><td colspan="2"{{^first}} class="cape-line" style="[[line]];padding:11px 14px"{{/first}}{{#first}} style="padding:11px 14px"{{/first}}>{{{html}}}</td></tr>
+{{/rows}}
+</table>

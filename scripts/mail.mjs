@@ -64,6 +64,7 @@ const MACROS = {
     stack,
     surface: (gap) =>
         `${TABLE} height="100%" class="cape-surface" style="[[surface-colours]];border-radius:20px;border-collapse:separate"><tr><td valign="top" style="padding:20px;word-break:break-word">${stack(gap)}</td></tr></table>`,
+    quantity: () => '{{#sign}}<span class="cape-muted" style="[[muted]]">{{.}}</span>{{/sign}}{{count}}',
     'surface-colours': () => withColours(ROLES.surface[0]),
     'dark-rules': () => Object.entries(ROLES).map(([role, [, dark]]) => `.cape-${role}{${withColours(dark).replaceAll(';', '!important;')}!important}`).join(''),
     'inbox-filler': () => '&zwnj;&nbsp;'.repeat(100),
@@ -88,12 +89,18 @@ function compiled(source) {
 export function mailTemplates() {
     const folder = new URL('templates/', mail);
     const templates = {};
+    const ownFiles = readdirSync(folder).filter((name) => name.endsWith('.mustache')).sort();
 
-    for (const file of readdirSync(folder).filter((name) => name.endsWith('.mustache')).sort()) {
+    for (const file of ownFiles) {
         const name = file.replace(/\.mustache$/, '');
         const source = readFileSync(new URL(encodeURIComponent(file), folder), 'utf8');
 
         for (const variant of name.includes('(variant)') ? VARIANTS : [null]) {
+            // A variant with a file of its own, such as the quiet row, is not drawn from the shared one.
+            if (variant && ownFiles.includes(file.replace('(variant)', variant))) {
+                continue;
+            }
+
             templates[name.replace('(variant)', variant)] = compiled(source.replaceAll('(variant)', variant));
         }
     }

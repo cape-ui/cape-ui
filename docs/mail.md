@@ -93,22 +93,90 @@ $html = (new Document(
 
 | Block | Parameters |
 | --- | --- |
-| `document` | `title`, `content`, `preheader` (the preview in the inbox), `footer`, `lang` (`en`) |
+| `document` | `title`, `content`, `preheader` (the preview in the inbox), `footer`, `lang` (`en`), `compact` |
 | `header` | `title`, `subtitle` |
 | `heading` | `text` |
 | `text` | `text` |
 | `columns` | `left`, `right` |
 | `statTile` | `value`, `label`, `note`, `variant`, `image` |
+| `statList` | `rows`, each with `value`, `label`, `note` and `variant` |
 | `image` | `src`, `alt`, `width` in pixels |
 | `card` | `title`, `badge`, `content`, `footer` |
 | `badge` | `label`, `variant` |
 | `codeBlock` | `lines`, the first one stands out |
 | `compactList` | `rows`, each with `count`, `name` and `detail` (a word or two) |
+| `listGroup` | `title`, `content`, `detail`, `note` |
+| `listEntry` | `title`, `badge`, `detail`, `count`, `content` |
 
 `variant` is `neutral` (default), `info`, `success`, `warning` or `danger`.
 
 `document` is the whole mail. The other blocks also work on their own inside a mail of yours. They then
 take its font. Dark mode and columns that stack on a phone come with `document` only.
+
+## A compact mail
+
+A report with many entries reads better on one surface than in a card for each. `compact` puts the whole
+mail on one, `statList` lists the figures, and a `listGroup` holds the entries:
+
+```js flavour=node
+mail.document({
+    title: 'Import report',
+    compact: true,
+    content: [
+        mail.header({ title: 'Import report', subtitle: '12 May, 07:00 to 13 May, 07:00' }),
+        mail.statList({
+            rows: [
+                { value: 2, label: 'FAILED', note: '1 supplier', variant: 'danger' },
+                { value: 0, label: 'SKIPPED' },
+            ],
+        }),
+        mail.listGroup({
+            title: 'NORTHWIND',
+            detail: 'supplier',
+            note: '1 file',
+            content: [
+                mail.listEntry({
+                    title: 'prices.csv',
+                    badge: mail.badge({ label: 'FAILED', variant: 'danger' }),
+                    detail: 'last tried 03:00',
+                    count: '×3',
+                    content: ['Column "price" is missing', mail.codeBlock({ lines: ['imports/prices.js:88', 'jobs/import.js:41'] })],
+                }),
+            ],
+        }),
+    ],
+});
+```
+
+```php flavour=php
+new Document(
+    title: 'Import report',
+    compact: true,
+    content: [
+        new Header('Import report', '12 May, 07:00 to 13 May, 07:00'),
+        new StatList([
+            new StatRow(2, 'FAILED', '1 supplier', Variant::Danger),
+            new StatRow(0, 'SKIPPED'),
+        ]),
+        new ListGroup('NORTHWIND', detail: 'supplier', note: '1 file', content: [
+            new ListEntry(
+                title: 'prices.csv',
+                badge: new Badge('FAILED', Variant::Danger),
+                detail: 'last tried 03:00',
+                count: '×3',
+                content: ['Column "price" is missing', new CodeBlock(['app/Imports/PriceImport.php:88', 'app/Jobs/ImportFile.php:41'])],
+            ),
+        ]),
+    ],
+);
+```
+
+- A `neutral` row of a `statList` is lower and grey, for a figure that needs no attention, such as a zero.
+- A `listGroup` also takes a `compactList`. Without content it is left out, head included.
+- In a compact mail and in a `listGroup`, `header`, `badge`, `codeBlock`, `compactList` and text are drawn smaller on
+  their own. `card`, `heading`, `columns` and `statTile` keep their size.
+- A `×` in front of a `count` is drawn quieter than the number.
+- Long titles and paths wrap. On a phone, `detail` and `count` of an entry move below its title.
 
 ## Text and HTML
 
@@ -141,7 +209,7 @@ the dark mode, and send them at twice their width.
   by side.
 - The classic Outlook shows square corners, and badges without their padding.
 - Gmail cuts a mail off at about 102 KB. Twenty cards with five lines of code each and a list of a
-  hundred rows stay below 80 KB.
+  hundred rows stay below 80 KB, as many entries of a `listGroup` below 95 KB.
 
 ## Another language
 

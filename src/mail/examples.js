@@ -17,6 +17,18 @@ const compactList = {
     ],
 };
 
+const listGroup = {
+    block: 'listGroup',
+    title: HOSTILE,
+    detail: HOSTILE,
+    note: HOSTILE,
+    content: [
+        { block: 'listEntry', title: 'prices.csv', badge, detail: 'last seen 05:41', count: '×24', content: ['Column "price" is missing', codeBlock] },
+        { block: 'listEntry', title: HOSTILE, badge: { block: 'badge', label: HOSTILE }, detail: HOSTILE, count: HOSTILE, content: [HOSTILE, null] },
+        'Nothing else failed.',
+    ],
+};
+
 export const EXAMPLES = {
     header: { block: 'header', title: 'Import report', subtitle: '12 May, 07:00 to 13 May, 07:00' },
     'header without a subtitle': { block: 'header', title: HOSTILE },
@@ -50,6 +62,37 @@ export const EXAMPLES = {
             { block: 'columns', left: statTile, right: { block: 'statTile', value: 48, label: 'Files' } },
             { block: 'heading', text: 'Failed' },
             { block: 'card', title: 'prices.csv', badge, content: [HOSTILE, codeBlock], footer: 'Northwind' },
+            'Nothing else failed.',
+        ],
+        footer: HOSTILE,
+    },
+    'stat list': {
+        block: 'statList',
+        rows: [
+            { value: 53, label: 'FAILED', note: '9 types', variant: 'danger' },
+            { value: '1,204', label: HOSTILE, note: HOSTILE, variant: 'warning' },
+            { value: 48, label: 'DONE', variant: 'success' },
+            { value: 3, label: 'NEW', note: 'today', variant: 'info' },
+            { value: 0, label: 'SKIPPED' },
+            { value: 0, label: HOSTILE, note: HOSTILE, variant: 'neutral' },
+        ],
+    },
+    'stat list without rows': { block: 'statList', rows: [] },
+    'list group': listGroup,
+    'list group around a list': { block: 'listGroup', title: 'Further files', content: [{ ...compactList, rows: [...compactList.rows, { count: '×2', name: 'returns.csv', detail: 'Northwind' }] }] },
+    'list group without content': { block: 'listGroup', title: 'Further files', content: [null, { block: 'compactList', rows: [] }] },
+    'list entry with a title only': { block: 'listEntry', title: HOSTILE },
+    'list entry counting nothing': { block: 'listEntry', title: 'prices.csv', count: 0 },
+    'compact document': {
+        block: 'document',
+        title: 'Import report',
+        compact: true,
+        content: [
+            { block: 'header', title: 'Import report', subtitle: HOSTILE },
+            { block: 'statList', rows: [{ value: 2, label: 'FAILED', variant: 'danger' }] },
+            { ...image, width: 560 },
+            listGroup,
+            { block: 'card', title: 'A card keeps its look', badge, content: [codeBlock] },
             'Nothing else failed.',
         ],
         footer: HOSTILE,
