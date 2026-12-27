@@ -403,7 +403,8 @@ order of the toolbar and the root element with `useViewWidth()`.
   still shown until someone starts it. An upright video, such as a Short, adds `aspect: '9 / 16'`; without it the
   player is 16:9. Never build an `<iframe>` of your own for it, and never a `type` named after a site.
 - `openLightbox(images, { start, origin, labels })` shows pictures from a list of your own.
-  `origin` is `(index) => DOMRect` of the thumbnail, so the picture grows out of it. Pass the
+  `origin` is `(index) => DOMRect` of the thumbnail, so the picture grows out of it. A thumbnail that shows the
+  picture whole with room beside it returns `{ left, top, width, height, fit: 'contain' }` instead. Pass the
   whole list and `start`, not only the clicked picture, so the viewer can step through them.
 - A thumbnail that opens `openLightbox` takes `v-preload-image="image.src"`, so the full
   picture is loaded before the click, and its entry carries `preview` set to the thumbnail's

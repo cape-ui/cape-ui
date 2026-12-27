@@ -191,6 +191,9 @@ openLightbox(images, {
 });
 ```
 
+The picture is taken to fill the place `origin` returns. Where a thumbnail shows it whole with room beside it, return
+`{ left, top, width, height, fit: 'contain' }`, so it lands exactly on what is seen there.
+
 ```html flavour=html
 <img src="/photos/1-small.jpg" alt="Front" width="80" height="60" />
 

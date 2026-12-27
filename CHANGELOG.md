@@ -2,6 +2,13 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
+## Unreleased
+
+- A portrait, a panorama, a video or a player with bars beside it grows out of the place it has on the stage of a
+  `Gallery` and returns into it. Before, it filled the whole stage and jumped to its size at the end.
+- `origin` of `openLightbox` and `Lightbox` takes `fit: 'contain'` beside the rectangle, for a thumbnail that shows its
+  picture whole.
+
 ## 1.6.0
 
 - New mail blocks: `statList` for figures in narrow rows, `listGroup` for a framed list under a grey head, and
