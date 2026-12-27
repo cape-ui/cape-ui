@@ -748,6 +748,40 @@ test.describe('ambient bars', () => {
         expect(read).toEqual([]);
     });
 
+    test('returns a portrait from the full-screen view to where it stands between its bars', async ({ page }) => {
+        const still = current(page).locator('img');
+
+        await still.scrollIntoViewIfNeeded();
+        await expect(current(page)).toHaveAttribute('data-ambient', 'x');
+        await still.click();
+        await expect(lightbox(page)).toBeVisible();
+        await page.waitForTimeout(600);
+        await page.evaluate(() => {
+            const follow = () => {
+                const picture = document.querySelector('.cape-gallery-lightbox .cape-gallery-image');
+
+                if (picture) {
+                    const { left, top, width, height } = picture.getBoundingClientRect();
+
+                    window.landed = { left, top, width, height };
+                    requestAnimationFrame(follow);
+                }
+            };
+
+            follow();
+        });
+        await closeLightbox(page);
+
+        const landed = await page.evaluate(() => window.landed);
+        const stage = await current(page).boundingBox();
+        const width = stage.height * (landed.width / landed.height);
+
+        expect(landed.height).toBeCloseTo(stage.height, 0);
+        expect(landed.top).toBeCloseTo(stage.y, 0);
+        expect(landed.left).toBeCloseTo(stage.x + (stage.width - width) / 2, 0);
+        expect(landed.width).toBeLessThan(stage.width / 2);
+    });
+
     test('puts the bars of a panorama above and below', async ({ page }) => {
         await step(page);
         await step(page);

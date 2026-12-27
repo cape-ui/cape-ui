@@ -311,7 +311,16 @@ test('the full-screen view hands back the picture it closed on', () => {
     gallery.lightboxChanged(null);
     assert.equal(gallery.view().lightboxIndex, null);
     assert.equal(gallery.view().index, 3);
-    assert.deepEqual(gallery.originOf(), { left: 10, top: 20, width: 600, height: 400 });
+    assert.deepEqual(gallery.originOf(), { left: 10, top: 20, width: 600, height: 400, fit: 'contain' });
+});
+
+test('the full-screen view learns whether a picture fills the stage or stands whole in it', () => {
+    const images = [{ src: 'harbour/crane-upright.jpg', ambient: PORTRAIT }, { src: 'harbour/pier-wide.jpg', ambient: NEAR_STAGE }, { ...TOUR }];
+    const fits = (settings) => images.map((_, index) => mount({ images, ...settings }).gallery.originOf(index).fit);
+
+    assert.deepEqual(fits({}), ['contain', 'cover', 'contain']);
+    assert.deepEqual(fits({ fit: 'cover' }), ['cover', 'cover', 'cover']);
+    assert.deepEqual(fits({ fit: 'contain' }), ['contain', 'contain', 'contain']);
 });
 
 test('with the full-screen view off a video plays on the stage and shows no caption badge', () => {

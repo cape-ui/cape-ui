@@ -165,6 +165,10 @@ test('a picture grows out of the place it has on the page', () => {
         transform: 'translate3d(-400px, -100px, 0) scale(0.3333333333333333)',
         clip: 'inset(0px 100px 0px 100px round 36px)',
     });
+    assert.deepEqual(originMorph({ ...thumbnail, fit: 'contain' }, shown, 12), {
+        transform: 'translate3d(-400px, -100px, 0) scale(0.25)',
+        clip: 'inset(0px 0px 0px 0px round 0px)',
+    });
     assert.equal(originMorph(null, shown, 12), null);
     assert.equal(originMorph({ ...thumbnail, width: 0 }, shown, 12), null);
     assert.equal(UNCLIPPED, 'inset(0px 0px 0px 0px round 8px)');

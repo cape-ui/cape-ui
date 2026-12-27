@@ -16,7 +16,7 @@ const props = defineProps({
     images: { type: Array, required: true },
     /** The position of the open picture in `images`, counted from 0; `null` while closed. Set it to open the lightbox. */
     index: { type: Number, default: null },
-    /** A function `(index) => DOMRect` giving the place of that picture on the page. The picture then grows out of it and returns into it. */
+    /** A function `(index) => DOMRect` giving the place of that picture on the page. The picture then grows out of it and returns into it. It is taken to fill that place; where it stands whole with room beside it, return `{ left, top, width, height, fit: 'contain' }`. */
     origin: { type: Function, default: null },
     /** After the last picture comes the first again, and the other way round. */
     loop: { type: Boolean, default: true },

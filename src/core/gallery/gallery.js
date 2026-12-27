@@ -359,8 +359,16 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
         width: () => store.get().width,
     });
 
-    function originOf() {
-        return elements.stage?.()?.getBoundingClientRect() ?? null;
+    function originOf(index = slider.store.get().index) {
+        const stage = elements.stage?.();
+
+        if (!stage) {
+            return null;
+        }
+
+        const { left, top, width, height } = stage.getBoundingClientRect();
+
+        return { left, top, width, height, fit: slide(0, read().images[index], ratioOf(read().aspect)).fit };
     }
 
     function openLightbox() {
