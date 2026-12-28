@@ -85,7 +85,7 @@ function toggle(column) {
                 >
                     <template #leading>
                         <span
-                            class="flex h-4 w-4 shrink-0 items-center justify-center rounded-cape-control ring-1 ring-inset transition-colors"
+                            class="flex h-4 w-4 shrink-0 items-center justify-center rounded-[min(var(--radius-cape-control),4px)] ring-1 ring-inset transition-colors"
                             :class="chosen.has(column.key)
                                 ? (column.locked
                                     ? 'bg-cape-neutral-300 ring-cape-neutral-300 dark:bg-cape-neutral-600 dark:ring-cape-neutral-600'

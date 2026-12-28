@@ -176,6 +176,9 @@ and everything inside it.
 | `rounded` | `0.75rem` | `1rem` | `1.25rem` |
 | `pill` | fully round | `1rem` | `1.25rem` |
 
+What takes the corners of a control but grows taller than one stops at `0.75rem`: text areas, drop
+zones, rows of two lines, tooltips and `tinted` tabs. Under `pill` they stay rounded rectangles.
+
 It is set where it should apply:
 
 - on `<html shape="compact">` it is the look of the whole application,

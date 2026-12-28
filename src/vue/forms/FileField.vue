@@ -55,7 +55,7 @@ const zoneClasses = computed(() =>
         view.value.dragging ? zones.dragging : zones.idle,
         props.disabled ? 'cursor-not-allowed opacity-60' : '',
         fieldAttributes.value['aria-invalid'] ? field.invalid ?? '' : '',
-        'rounded-cape-control',
+        'rounded-cape-block',
     ]
         .filter(Boolean)
         .join(' '),
@@ -98,7 +98,7 @@ const zoneClasses = computed(() =>
             <li
                 v-for="(file, i) in view.files"
                 :key="i"
-                class="cape-file-field__file flex items-center gap-2 rounded-cape-control bg-cape-neutral-50 px-3 py-2 text-xs dark:bg-cape-neutral-900"
+                class="cape-file-field__file flex items-center gap-2 rounded-cape-block bg-cape-neutral-50 px-3 py-2 text-xs dark:bg-cape-neutral-900"
             >
                 <Icon name="cape:outline:document-check" class="h-4 w-4 shrink-0 text-cape-primary-600 dark:text-cape-primary-400" />
                 <span class="min-w-0 flex-1 truncate font-medium text-cape-neutral-700 dark:text-cape-neutral-200">{{ file.name }}</span>

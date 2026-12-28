@@ -63,11 +63,11 @@ const growthEvents = { mouseenter: growth.mouseEnter, mouseleave: growth.mouseLe
 onMounted(growth.mount);
 onBeforeUnmount(growth.destroy);
 
-const ROW = "cape-nav-tree__row relative motion-safe:data-grown:transition-[width] data-grown:duration-[var(--cape-duration-fast)] data-grown:ease-out data-grown:before:absolute data-grown:before:inset-y-0 data-grown:before:right-[var(--cape-nav-inset,0px)] data-grown:before:left-[max(var(--cape-nav-inset,0px),var(--cape-nav-from,0px))] data-grown:before:rounded-cape-control data-grown:before:content-['']";
+const ROW = "cape-nav-tree__row relative motion-safe:data-grown:transition-[width] data-grown:duration-[var(--cape-duration-fast)] data-grown:ease-out data-grown:before:absolute data-grown:before:inset-y-0 data-grown:before:right-[var(--cape-nav-inset,0px)] data-grown:before:left-[max(var(--cape-nav-inset,0px),var(--cape-nav-from,0px))] data-grown:before:content-['']";
 
 // A finger cannot rest on a row to let it grow, so a long text takes further lines there.
 const TEXT = 'truncate [@media(hover:none)]:wrap-anywhere [@media(hover:none)]:whitespace-normal';
-const WRAPPING = '[@media(hover:none)]:h-auto [@media(hover:none)]:py-1';
+const WRAPPING = '[@media(hover:none)]:h-auto [@media(hover:none)]:py-1 [@media(hover:none)]:rounded-cape-block';
 
 const chosen = (option) => props[option] ?? theme[option];
 
@@ -106,7 +106,7 @@ function isCurrent(item) {
 
 function itemClasses(group, item) {
     return [
-        item.description ? scale.value.tall : [scale.value.row, WRAPPING],
+        item.description ? [scale.value.tall, 'rounded-cape-block'] : [scale.value.row, WRAPPING, 'rounded-cape-control'],
         isIndented(group) ? '[--cape-nav-start:var(--cape-nav-indent)]' : '',
         group.label ? marker.value.item : '',
         isCurrent(item) ? [theme.items.active, highlight.value.item] : headingStyle.value.inactive ?? theme.items.inactive,
@@ -156,10 +156,10 @@ function badgeVariant(item) {
 
             <ul v-show="view.isOpen(group)" class="cape-nav-tree__items flex flex-col gap-px">
                 <li v-for="(item, index) in group.items" :key="item.href" class="group/entry" :class="isCurrent(item) ? highlight.entry : ''">
-                    <div :class="[ROW, theme.grown, group.label ? marker.row : '']" v-on="growthEvents">
+                    <div :class="[ROW, item.description ? 'data-grown:before:rounded-cape-block' : 'data-grown:before:rounded-cape-control', theme.grown, group.label ? marker.row : '']" v-on="growthEvents">
                         <a
                             :href="item.href"
-                            class="cape-nav-tree__item relative mr-[var(--cape-nav-inset,0px)] ml-[max(var(--cape-nav-inset,0px),var(--cape-nav-from,0px))] flex items-center gap-2 rounded-cape-control pr-[calc(0.75rem-var(--cape-nav-inset,0px))] pl-[calc(var(--cape-nav-start,0.75rem)-max(var(--cape-nav-inset,0px),var(--cape-nav-from,0px)))] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cape-primary-500"
+                            class="cape-nav-tree__item relative mr-[var(--cape-nav-inset,0px)] ml-[max(var(--cape-nav-inset,0px),var(--cape-nav-from,0px))] flex items-center gap-2 pr-[calc(0.75rem-var(--cape-nav-inset,0px))] pl-[calc(var(--cape-nav-start,0.75rem)-max(var(--cape-nav-inset,0px),var(--cape-nav-from,0px)))] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cape-primary-500"
                             :class="itemClasses(group, item)"
                             :aria-current="isCurrent(item) ? 'page' : undefined"
                             :data-state="isCurrent(item) ? 'active' : 'inactive'"

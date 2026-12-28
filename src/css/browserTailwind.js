@@ -11,7 +11,7 @@ export function introduceToBrowserTailwind() {
     const style = document.createElement('style');
 
     // Its comments name an import, which would keep Tailwind from adding its own.
-    style.textContent = `${tokens.replace(/\/\*[\s\S]*?\*\//g, '').replace('@theme {', '@theme reference {')}\n${DARK}`;
+    style.textContent = `${tokens.replace(/\/\*[\s\S]*?\*\//g, '').replace('@theme {', '@theme reference {').replace('@theme inline {', '@theme inline reference {')}\n${DARK}`;
     style.type = 'text/tailwindcss';
     document.head.prepend(style);
 }

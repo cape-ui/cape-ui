@@ -17,7 +17,7 @@ const props = defineProps({
     /** How many rows a `text` skeleton draws; the last one stops short. */
     lines: { type: Number, default: 3 },
     /** The rounding of a block; a circle is always round. */
-    rounded: { type: String, default: 'rounded-cape-control' },
+    rounded: { type: String, default: 'rounded-cape-block' },
 });
 
 const px = (value) => (typeof value === 'number' ? `${value}px` : value);

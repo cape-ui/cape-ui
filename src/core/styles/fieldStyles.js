@@ -90,7 +90,7 @@ export function textareaClasses(opts = {}) {
     return [
         opts.base ?? FIELD_BASE,
         'py-2',
-        FIELD_RADIUS,
+        'rounded-cape-block',
         size,
         opts.mono ? 'font-mono' : '',
         DISABLED,

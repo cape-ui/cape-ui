@@ -37,7 +37,7 @@ const { controller, view } = useController(createSearchTips, { emit, elements: {
                     <li v-for="tip in tips" :key="tip.example" class="col-span-2 grid grid-cols-subgrid">
                         <button
                             type="button"
-                            class="col-span-2 grid min-h-9 grid-cols-subgrid items-baseline gap-x-4 rounded-cape-control px-2 py-2 text-start transition-colors hover:bg-cape-neutral-100 dark:hover:bg-white/10"
+                            class="col-span-2 grid min-h-9 grid-cols-subgrid items-baseline gap-x-4 rounded-cape-block px-2 py-2 text-start transition-colors hover:bg-cape-neutral-100 dark:hover:bg-white/10"
                             @click="controller.pick(tip)"
                         >
                             <span class="font-mono text-sm font-medium text-cape-neutral-950 dark:text-white">{{ tip.example }}</span>

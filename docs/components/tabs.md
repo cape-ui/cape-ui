@@ -28,7 +28,7 @@ options: {"icon-only": {"iconOnly": true}, "pill, icon-only": {"variant": "pill"
 wide: true
 model: "berths"
 props: {"items": [{"key": "berths", "label": "Berths", "icon": "cape:solid:mode-table"}, {"key": "arrivals", "label": "Arrivals", "icon": "cape:solid:calendar", "count": 5}, {"key": "watchlist", "label": "Watchlist", "icon": "cape:solid:star"}]}
-variant-note: `variant` picks the look. `underline`, the default, marks the chosen tab with a line. `tinted` adds a light fill in the primary colour, with top corners that follow the control radius; `faded` a fill that runs out towards the top. `pill` stands every tab on the line as a button with a ripple, as round as the [shape](../theming#shape) makes a control.
+variant-note: `variant` picks the look. `underline`, the default, marks the chosen tab with a line. `tinted` adds a light fill in the primary colour, with top corners that follow the control radius up to `0.75rem`; `faded` a fill that runs out towards the top. `pill` stands every tab on the line as a button with a ripple, as round as the [shape](../theming#shape) makes a control.
 size-note: `size` is `sm` for dense views and side panels, `md` by default, or `lg` for a strip that divides a whole page. Label, spacing, icon and count grow together. It works with every variant.
 option-note: What a tab shows is separate from its look: `icon-only` leaves the label of a tab with an `icon` to the tooltip in any variant, which turns the pills into round icon buttons, and a count then sits as a small badge on the icon.
 ```

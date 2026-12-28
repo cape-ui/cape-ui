@@ -40,6 +40,6 @@ const draft = computed({ get: () => view.value.draft, set: controller.setDraft }
             @keydown.stop
             @blur="controller.save"
         />
-        <span v-if="error" class="mt-0.5 self-start rounded-cape-control bg-white px-1.5 py-0.5 text-xs text-cape-danger-600 dark:bg-cape-neutral-900 dark:text-cape-danger-400">{{ error }}</span>
+        <span v-if="error" class="mt-0.5 self-start rounded-cape-block bg-white px-1.5 py-0.5 text-xs text-cape-danger-600 dark:bg-cape-neutral-900 dark:text-cape-danger-400">{{ error }}</span>
     </span>
 </template>
