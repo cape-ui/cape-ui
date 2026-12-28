@@ -5,8 +5,8 @@ Within 1.x a minor version may change options, events and class names. Such chan
 ## Unreleased
 
 - Under the shape `pill`, surfaces taller than a control keep corners of `0.75rem` at most instead of turning into
-  ovals: `tinted` tabs, text areas, the drop zone and the files of `FileField`, search hits and tips, navigation rows
-  with a description, tooltips, `Skeleton` blocks and the previews of the file manager. The other shapes look as before.
+  ovals: `tinted` tabs, text areas, search hits and tips, navigation rows with a description, tooltips, `Skeleton`
+  blocks and the previews of the file manager. `FileField` stays fully round. The other shapes look as before.
 - The boxes of `ColumnPicker` have the corners of a `Checkbox`.
 
 ## 1.6.1
