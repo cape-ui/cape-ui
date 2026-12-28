@@ -144,7 +144,7 @@ const selectionActions = computed(() => [
                 <div v-else class="flex h-14 items-center gap-1">
                     <IconButton v-if="view.canGoUp" :label="t('Up')" size="lg" @click="controller.goUp"><Icon name="cape:outline:chevron-left" /></IconButton>
                     <span v-else class="w-2 shrink-0"></span>
-                    <button type="button" class="flex min-w-0 flex-1 flex-col items-start rounded-cape-control px-1 py-1 text-left active:bg-cape-neutral-100 dark:active:bg-white/5" aria-haspopup="dialog" @click="controller.openPlaces">
+                    <button type="button" class="flex min-w-0 flex-1 flex-col items-start rounded-cape-block px-1 py-1 text-left active:bg-cape-neutral-100 dark:active:bg-white/5" aria-haspopup="dialog" @click="controller.openPlaces">
                         <span class="flex max-w-full items-center gap-1 text-[17px] font-semibold text-cape-neutral-900 dark:text-white">
                             <span class="truncate">{{ view.trashVolume ? t('Trash') : view.folderName }}</span>
                             <Icon name="cape:outline:chevron-down" class="h-4 w-4 shrink-0" />

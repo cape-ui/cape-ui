@@ -115,6 +115,15 @@
 }
 
 /*
+ * What takes a control's corners but grows taller than one: text areas, rows of two lines, tabs
+ * standing on a line. A fully round control would turn them into ovals, so they stop at 0.75rem.
+ * Inline, so that a region with radii of its own is followed.
+ */
+@theme inline {
+    --radius-cape-block: min(var(--radius-cape-control), 0.75rem);
+}
+
+/*
  * Motion. Plain variables, read through `duration-[var(--cape-duration-fast)]` where a component
  * animates; a theme that wants everything snappier or calmer changes them here.
  */

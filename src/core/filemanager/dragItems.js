@@ -20,7 +20,7 @@ function dragPreview(items) {
     preview.className = items.length > 1 ? 'fixed -left-[9999px] top-0 pl-7 pt-8' : 'fixed -left-[9999px] top-0 pl-4 pt-5';
 
     const list = document.createElement('div');
-    list.className = 'flex max-w-64 flex-col rounded-cape-control bg-cape-primary-600 py-0.5 text-[13px] font-medium leading-5 text-white shadow-md';
+    list.className = 'flex max-w-64 flex-col rounded-cape-block bg-cape-primary-600 py-0.5 text-[13px] font-medium leading-5 text-white shadow-md';
     preview.appendChild(list);
 
     items.slice(0, PREVIEW_ROWS).forEach((item) => {

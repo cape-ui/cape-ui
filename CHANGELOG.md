@@ -2,6 +2,13 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
+## Unreleased
+
+- Under the shape `pill`, surfaces taller than a control keep corners of `0.75rem` at most instead of turning into
+  ovals: `tinted` tabs, text areas, the drop zone and the files of `FileField`, search hits and tips, navigation rows
+  with a description, tooltips, `Skeleton` blocks and the previews of the file manager. The other shapes look as before.
+- The boxes of `ColumnPicker` have the corners of a `Checkbox`.
+
 ## 1.6.1
 
 - A portrait, a panorama, a video or a player with bars beside it grows out of the place it has on the stage of a

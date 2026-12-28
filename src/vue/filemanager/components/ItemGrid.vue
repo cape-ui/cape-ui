@@ -59,7 +59,7 @@ const glyphStyle = computed(() => ({ width: `${Math.round(props.tileSize * 0.42)
                 @drop="controller.drop($event, item)"
             >
                 <div
-                    class="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-cape-control"
+                    class="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-cape-block"
                     :class="[
                         selected.has(itemKey(item)) ? 'bg-cape-neutral-200/80 ring-2 ring-cape-primary-500 dark:bg-white/10' : '',
                         item.thumbnailUrl ? 'bg-cape-neutral-50 ring-1 ring-cape-neutral-200 dark:bg-white/5 dark:ring-white/10' : '',
@@ -74,7 +74,7 @@ const glyphStyle = computed(() => ({ width: `${Math.round(props.tileSize * 0.42)
                 <InlineName v-if="renamingKey === itemKey(item)" :value="item.name" :select-base-name="item.type === 'file'" :draft="renameDraft" :error="renameError" @save="emit('rename-save', item, $event)" @cancel="emit('rename-cancel')" />
                 <span
                     v-else
-                    class="max-w-full break-all rounded-cape-control px-1.5 text-center text-sm"
+                    class="max-w-full break-all rounded-cape-block px-1.5 text-center text-sm"
                     :class="[selected.has(itemKey(item)) ? 'bg-cape-primary-600 text-white dark:bg-cape-primary-500' : 'text-cape-neutral-900 dark:text-white', searchTerm ? 'font-medium' : '']"
                 >{{ item.name }}</span>
                 <SearchSnippet v-if="item.snippet" class="line-clamp-2 text-center" :text="item.snippet" :term="searchTerm" />

@@ -245,6 +245,20 @@ test.describe('preview page', () => {
         expect(await radius('.cape-popover')).toBe('0px');
     });
 
+    test('a surface taller than a control stays a rounded rectangle when controls are fully round', async ({ page }) => {
+        await page.goto('/');
+
+        const corner = (shape) => page.locator('#forms textarea').first().evaluate((node, level) => {
+            node.setAttribute('shape', level);
+
+            return getComputedStyle(node).borderTopLeftRadius;
+        }, shape);
+
+        expect(await corner('pill')).toBe('12px');
+        expect(await corner('compact')).toBe('6px');
+        expect(await corner('sharp')).toBe('0px');
+    });
+
     test('a select takes its height from size and nothing else from it', async ({ page }) => {
         await page.goto('/');
 

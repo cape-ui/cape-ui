@@ -128,7 +128,7 @@ export const TABS_VARIANTS = {
     underline: TABS_UNDERLINE,
     tinted: {
         ...TABS_UNDERLINE,
-        tab: `${TABS_UNDERLINE.tab} rounded-t-cape-control`,
+        tab: `${TABS_UNDERLINE.tab} rounded-t-cape-block`,
         active: `${TABS_UNDERLINE.active} bg-cape-primary-500/10 dark:bg-cape-primary-400/15`,
         inactive: `${TABS_UNDERLINE.inactive} hover:bg-cape-neutral-100 dark:hover:bg-white/5`,
     },

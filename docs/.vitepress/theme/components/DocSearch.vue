@@ -1,12 +1,17 @@
 <script setup>
 import { useRouter, withBase } from 'vitepress';
-import { GlobalSearch, provideHttpClient, provideNavigator } from '@cape-ui/cape-ui/vue';
+import { GlobalSearch, provideHttpClient, provideNavigator, provideTranslator } from '@cape-ui/cape-ui/vue';
 import { data as pages } from '../search.data';
 
 const router = useRouter();
 
 const AREAS = ['Components', 'Guide'];
 const LIMIT = 8;
+
+const WORDS = {
+    'Search modules and records': 'Search components and guides',
+    'Type to search modules and records.': 'Type to search components and guides.',
+};
 
 function rank(page, term) {
     const title = page.title.toLowerCase();
@@ -58,6 +63,11 @@ provideHttpClient({
 });
 
 provideNavigator((url) => router.go(url));
+
+provideTranslator({
+    t: (key, replace = {}) => Object.entries(replace).reduce((line, [token, value]) => line.replaceAll(`:${token}`, String(value)), WORDS[key] ?? key),
+    locale: 'en',
+});
 </script>
 
 <template>

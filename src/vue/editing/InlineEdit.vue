@@ -114,7 +114,7 @@ const defaultWidth = computed(() => {
                             @keydown.enter.meta.prevent="controller.commit()"
                             :disabled="saving"
                             :placeholder="part.placeholder || ''"
-                            class="cape-inline-edit__input slim-scrollbar w-full rounded-cape-control border border-cape-neutral-200 bg-white px-2 py-1.5 text-sm text-cape-neutral-900 focus:border-cape-primary-500 focus:outline-none focus:ring-1 focus:ring-cape-primary-500 disabled:opacity-60 dark:border-white/10 dark:bg-cape-neutral-900 dark:text-white"
+                            class="cape-inline-edit__input slim-scrollbar w-full rounded-cape-block border border-cape-neutral-200 bg-white px-2 py-1.5 text-sm text-cape-neutral-900 focus:border-cape-primary-500 focus:outline-none focus:ring-1 focus:ring-cape-primary-500 disabled:opacity-60 dark:border-white/10 dark:bg-cape-neutral-900 dark:text-white"
                         ></textarea>
 
                         <div v-else class="relative">

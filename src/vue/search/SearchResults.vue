@@ -82,7 +82,7 @@ defineExpose({ revealActive });
                             :href="hit.url"
                             role="option"
                             :aria-selected="index === activeIndex"
-                            class="flex min-h-11 items-center gap-3 rounded-cape-control px-2 py-1 text-sm"
+                            class="flex min-h-11 items-center gap-3 rounded-cape-block px-2 py-1 text-sm"
                             :class="index === activeIndex ? 'bg-cape-neutral-100 text-cape-neutral-950 dark:bg-white/10 dark:text-white' : 'text-cape-neutral-700 dark:text-cape-neutral-300'"
                             @mousemove="$emit('hover', index)"
                             @click.prevent="$emit('visit', hit)"
