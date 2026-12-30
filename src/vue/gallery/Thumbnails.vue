@@ -1,12 +1,12 @@
 <script setup>
 import Icon from '../icons/Icon.vue';
 import { ref } from 'vue';
-import { firstFrame, isPlayable, isVideo, thumbnailOf } from '../../core/gallery/media.js';
+import { firstFrame, isPlayable, thumbnailOf } from '../../core/gallery/media.js';
 import { createThumbnails } from '../../core/gallery/thumbnails.js';
 import { useController } from '../composables/useController.js';
 
 const props = defineProps({
-    /** The same list the gallery or lightbox shows. A thumbnail uses `thumb` and falls back to `poster`, then to `src`. */
+    /** The same list the gallery or lightbox shows. A thumbnail uses `thumb`; without one it is a small copy drawn from `poster` or `src`. */
     images: { type: Array, required: true },
     /** The position of the picture marked as current, counted from 0; the strip scrolls it into view. */
     index: { type: Number, required: true },
@@ -32,7 +32,7 @@ const { controller, view } = useController(createThumbnails, {
     <div ref="strip" class="cape-gallery-thumbnails flex gap-1.5 overflow-x-auto scroll-smooth p-1 [--cape-gallery-thumbnail-width:4.5rem] [scrollbar-width:none] sm:[--cape-gallery-thumbnail-width:5.25rem] [&::-webkit-scrollbar]:hidden" @scroll.passive="controller.followScroll">
         <span v-if="view.range.start > 0" aria-hidden="true" class="shrink-0" :style="view.before"></span>
         <button
-            v-for="{ image, position } in view.shown"
+            v-for="{ image, position, shows } in view.shown"
             :key="image.src + position"
             :data-position="position"
             type="button"
@@ -47,7 +47,7 @@ const { controller, view } = useController(createThumbnails, {
             @click="emit('select', position)"
         >
             <video
-                v-if="isVideo(image) && !thumbnailOf(image)"
+                v-if="shows === 'frame'"
                 :src="firstFrame(image.src)"
                 preload="metadata"
                 muted
@@ -55,7 +55,14 @@ const { controller, view } = useController(createThumbnails, {
                 aria-hidden="true"
                 class="pointer-events-none aspect-[3/2] h-12 w-auto bg-black object-cover sm:h-14"
             />
-            <img v-else-if="thumbnailOf(image)" :src="thumbnailOf(image)" alt="" loading="lazy" draggable="false" class="aspect-[3/2] h-12 w-auto object-cover sm:h-14" />
+            <img v-else-if="shows === 'picture'" :src="thumbnailOf(image)" alt="" loading="lazy" decoding="async" fetchpriority="low" draggable="false" class="aspect-[3/2] h-12 w-auto object-cover sm:h-14" />
+            <canvas
+                v-else-if="shows === 'copy'"
+                :ref="(element) => controller.draw(element, thumbnailOf(image))"
+                aria-hidden="true"
+                class="aspect-[3/2] h-12 w-auto sm:h-14"
+                :class="variant === 'overlay' ? 'bg-white/10' : 'bg-cape-neutral-200 dark:bg-white/10'"
+            />
             <span v-else aria-hidden="true" class="block aspect-[3/2] h-12 bg-black sm:h-14" />
             <span v-if="isPlayable(image)" class="pointer-events-none absolute inset-0 flex items-center justify-center">
                 <span class="flex size-6 items-center justify-center rounded-full bg-black/55 text-white ring-1 ring-white/20 backdrop-blur-sm">

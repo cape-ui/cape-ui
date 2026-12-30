@@ -161,6 +161,27 @@ test('a picture is reduced once and its outermost pixels are drawn into each bar
     assert.equal(drawn.length, 2 + forOneBar * 2);
 });
 
+test('bars are prepared for the picture in sight and its two neighbours only, and a picture without bars is never drawn', (t) => {
+    const { drawn } = drawingBoard(t);
+    const fleet = Array.from({ length: 120 }, (_, number) => ({ src: `harbour/fleet-${number}.jpg`, type: 'image', ambient: PORTRAIT }));
+    const { gallery } = mount({ images: fleet, start: 60 });
+
+    assert.deepEqual(gallery.view().slides.map(({ image }) => image), [fleet[59], fleet[60], fleet[61]]);
+
+    gallery.stillLoaded(fleet[61], { target: { naturalWidth: 900, naturalHeight: 1600 } });
+    assert.equal(drawn.length, 0, 'a neighbour is not drawn at once');
+
+    gallery.stillLoaded(fleet[60], { target: { naturalWidth: 900, naturalHeight: 1600 } });
+    assert.ok(drawn.length > 0);
+
+    const before = drawn.length;
+    const level = { src: 'harbour/level.jpg', type: 'image' };
+    const other = mount({ images: [level] }).gallery;
+
+    other.stillLoaded(level, { target: { naturalWidth: 1500, naturalHeight: 1000 } });
+    assert.equal(drawn.length, before);
+});
+
 test('a video without a poster draws its bars from its first frame', (t) => {
     const { drawn, canvas } = drawingBoard(t);
     const film = { src: 'harbour/dredger.mp4', type: 'video' };

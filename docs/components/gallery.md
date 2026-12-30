@@ -92,7 +92,7 @@ Every image is a plain object; only `src` is required.
 | Key | Purpose |
 | --- | --- |
 | `src` | The full-size image, also what the download saves. For an embedded player, its address. |
-| `thumb` | A small version for the thumbnail strip; falls back to `poster`, then to `src`. |
+| `thumb` | A small version for the thumbnail strip. Without it the strip draws small copies of `poster` or `src`, see [Many pictures](#many-pictures). |
 | `preview` | An already loaded version the lightbox opens with at once; `src` replaces it once decoded. |
 | `caption` | Shown on the stage and in the lightbox. |
 | `alt` | Alternative text; falls back to the caption. |
@@ -110,6 +110,19 @@ inside it, <kbd>←</kbd> <kbd>→</kbd> step it. The gallery holding the focus 
 the pointer only steps while nothing else on the page has the focus. A field, a modifier key or an
 open lightbox keeps the keys.
 
+### Many pictures
+
+A list may hold hundreds of pictures. The stage holds the current one and its two neighbours, and prepares the
+ambient bars of these three only. The strip renders the thumbnails in sight and a few beyond, and loads them once
+scrolling pauses.
+
+An entry without a `thumb` shows a small copy in the strip. It is made once from the full picture, a few at a time,
+and the full picture is let go right after. It still has to be downloaded for that, so give every entry a `thumb`
+of about 336 pixels in width where the source offers one: the strip is then there at once and costs almost nothing.
+A picture from another server without a `thumb` is unpacked beside the page too, as long as that server allows it with
+CORS headers (`Access-Control-Allow-Origin`). Otherwise the page has to unpack it itself, which costs the most, and the
+browser notes in its console that the first picture was refused.
+
 ### Ambient bars
 
 
@@ -123,7 +136,7 @@ the stage. A video without a `poster` takes them from its first frame, which is 
 so a video from any server gets them too; an embedded player without a `poster` has none. A video's
 bars follow the video's own shape once it has loaded.
 
-The bars are drawn once, from a tiny copy of the picture, and read none of its pixels, so a picture from any server gets them,
+The bars are drawn once, from a tiny copy of the picture, so a picture from any server gets them,
 with or without CORS headers. Which bars a picture needs is known once it has loaded. To know it
 before, pass the stored size:
 

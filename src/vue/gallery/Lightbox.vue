@@ -52,6 +52,12 @@ const emit = defineEmits([
 ]);
 
 const text = computed(() => ({ ...GALLERY_LABELS, ...props.labels }));
+
+// One function for good: a new one with every render would draw the whole strip again for each move of a swipe.
+function thumbnailLabel(position) {
+    return itemLabel(text.value, props.images[position], position);
+}
+
 const root = ref(null);
 provideTeleportTarget(computed(() => (props.teleport === 'body' ? 'body' : root.value)));
 const stage = ref(null);
@@ -301,7 +307,7 @@ defineExpose({ close: controller.close });
                 </div>
                 <p v-if="view.current?.caption" class="cape-gallery-pill max-w-3xl rounded-full px-3 py-1 text-center text-sm text-white/80">{{ view.current.caption }}</p>
                 <div v-if="view.showThumbnails" class="cape-gallery-pill w-fit max-w-full overflow-hidden rounded-[14px] p-1">
-                    <Thumbnails :images="images" :index="view.target" :label="(position) => itemLabel(text, images[position], position)" variant="overlay" @select="controller.selectThumbnail" />
+                    <Thumbnails :images="images" :index="view.target" :label="thumbnailLabel" variant="overlay" @select="controller.selectThumbnail" />
                 </div>
             </div>
         </div>

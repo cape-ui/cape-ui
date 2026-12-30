@@ -2,12 +2,18 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
-## Unreleased
+## 1.6.2
 
 - Under the shape `pill`, surfaces taller than a control keep corners of `0.75rem` at most instead of turning into
   ovals: `tinted` tabs, text areas, search hits and tips, navigation rows with a description, tooltips, `Skeleton`
   blocks and the previews of the file manager. `FileField` stays fully round. The other shapes look as before.
 - The boxes of `ColumnPicker` have the corners of a `Checkbox`.
+- A `Gallery`, `Lightbox` or `Thumbnails` with a hundred pictures and more stays smooth. Entries without a `thumb` show a
+  small copy in the strip instead of the full picture, drawn on a `<canvas>` where an `<img>` stood before. The strip
+  renders about 25 thumbnails instead of 81 and loads them once scrolling pauses.
+  Large pictures are unpacked in a worker, those of another server too where it allows that with CORS headers.
+- The ambient bars of a `Gallery` no longer hold up the page while a large picture is unpacked for them.
+- The strip follows to a picture far away too, such as from the first to the last, and opens at the current one.
 
 ## 1.6.1
 

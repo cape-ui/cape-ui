@@ -1,3 +1,5 @@
+import { smallCopyOf } from './smallCopy.js';
+
 const CROP_TOLERANCE = 0.05;
 
 const sizes = new Map();
@@ -78,14 +80,16 @@ export function takeCopy(src, media) {
         return true;
     }
 
-    const width = media?.naturalWidth || (media?.readyState >= 2 && media.videoWidth) || 0;
-    const height = media?.naturalHeight || (media?.readyState >= 2 && media.videoHeight) || 0;
+    const small = smallCopyOf(src);
+    const source = small ?? media;
+    const width = small?.width || media?.naturalWidth || (media?.readyState >= 2 && media.videoWidth) || 0;
+    const height = small?.height || media?.naturalHeight || (media?.readyState >= 2 && media.videoHeight) || 0;
 
     if (typeof document === 'undefined' || !width || !height) {
         return false;
     }
 
-    const reduced = redraw(media, [0, 0, width, height], blank(REDUCED, REDUCED));
+    const reduced = redraw(source, [0, 0, width, height], blank(REDUCED, REDUCED));
 
     copies.set(src, redraw(reduced, [0, 0, REDUCED, REDUCED], blank(COPY, COPY)));
 

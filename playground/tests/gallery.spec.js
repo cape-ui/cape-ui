@@ -27,8 +27,8 @@ async function openLightbox(page) {
 }
 
 /* Whether each bar of a slide has been drawn; a bar drawn from another server cannot be read back and names the refusal. */
-function painted(slide) {
-    return slide.locator('canvas.cape-gallery-ambient-edge').evaluateAll((bars) => bars.map((bar) => {
+function painted(slide, canvas = 'canvas.cape-gallery-ambient-edge') {
+    return slide.locator(canvas).evaluateAll((bars) => bars.map((bar) => {
         try {
             return bar.getContext('2d').getImageData(Math.floor(bar.width / 2), Math.floor(bar.height / 2), 1, 1).data[3] > 0;
         } catch (error) {
@@ -49,6 +49,29 @@ test('the lightbox covers the page without blurring it', async ({ page }) => {
     await expect(backdrop).toHaveCSS('backdrop-filter', 'none');
     await expect(backdrop).toHaveCSS('opacity', '1');
     expect(await backdrop.evaluate((node) => getComputedStyle(node).backgroundColor)).not.toContain('/');
+});
+
+test('a gallery of 120 pictures loads those in sight only, as small copies, and its strip follows from the first to the last', async ({ page }) => {
+    const many = page.locator('#many');
+    const requested = new Set();
+
+    page.on('request', (request) => request.url().includes('many=') && requested.add(request.url()));
+    await page.reload();
+    await many.scrollIntoViewIfNeeded();
+
+    const strip = many.locator('.cape-gallery-thumbnails');
+
+    await expect(strip.locator('button')).toHaveCount(25);
+    await expect.poll(() => painted(strip.locator('[data-position="0"]'), 'canvas')).toEqual(['SecurityError']);
+    await expect(strip.locator('img')).toHaveCount(0);
+    expect(requested.size).toBeLessThanOrEqual(27);
+
+    await many.hover();
+    await page.keyboard.press('ArrowLeft');
+    await expect(many.locator('span.tabular-nums')).toHaveText('120 / 120');
+    await expect(strip.locator('[data-position="119"]')).toBeInViewport({ ratio: 1 });
+    await expect.poll(() => painted(strip.locator('[data-position="119"]'), 'canvas')).toEqual(['SecurityError']);
+    expect(requested.size).toBeLessThan(70);
 });
 
 test.describe('trackpad', () => {
@@ -575,7 +598,7 @@ test.describe('embedded player', () => {
         await expect(embeds(page).locator('iframe')).toHaveCount(0);
         await expect(embeds(page).locator('.cape-gallery-play-badge')).toBeVisible();
         await expect(embeds(page).locator('.cape-gallery-thumbnails button').first()).toHaveAttribute('aria-label', 'Video 1');
-        await expect(embeds(page).locator('.cape-gallery-thumbnails button').first().locator('img')).toHaveAttribute('src', /picsum/);
+        await expect.poll(() => painted(embeds(page).locator('.cape-gallery-thumbnails button').first(), 'canvas')).toEqual(['SecurityError']);
     });
 
     test('plays in the lightbox in a 16:9 frame, without zoom or download, and unloads on stepping away', async ({ page }) => {
@@ -732,10 +755,18 @@ test.describe('ambient bars', () => {
         await ambient(page).getByRole('button', { name: 'Next image' }).click();
     }
 
-    test('fills the bars beside a portrait from its own edge, without reading the picture', async ({ page }) => {
-        const read = [];
+    test('fills the bars beside a portrait from its own edge, also where its server refuses to be read', async ({ page }) => {
+        const refused = [];
 
-        page.on('request', (request) => request.url().includes('picsum') && request.headers().origin && read.push(request.url()));
+        page.on('requestfailed', (request) => request.url().includes('picsum') && refused.push(request.url()));
+        await page.route('https://picsum.photos/**', (route) => {
+            const [, , , width, height] = new URL(route.request().url()).pathname.split('/');
+
+            return route.fulfill({
+                contentType: 'image/svg+xml',
+                body: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="teal"/></svg>`,
+            });
+        });
         await page.reload();
         await ambient(page).scrollIntoViewIfNeeded();
 
@@ -745,7 +776,7 @@ test.describe('ambient bars', () => {
 
         await expect.poll(() => painted(current(page))).toEqual(['SecurityError', 'SecurityError']);
         await expect(current(page).locator('canvas').first()).toHaveCSS('filter', 'none');
-        expect(read).toEqual([]);
+        expect(new Set(refused).size, 'the server is asked with one picture').toBeLessThanOrEqual(1);
     });
 
     test('returns a portrait from the full-screen view to where it stands between its bars', async ({ page }) => {
