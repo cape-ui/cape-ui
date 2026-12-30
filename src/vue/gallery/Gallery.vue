@@ -46,6 +46,12 @@ const emit = defineEmits([
 ]);
 
 const text = computed(() => ({ ...GALLERY_LABELS, ...props.labels }));
+
+// One function for good: a new one with every render would draw the whole strip again for each move of a swipe.
+function thumbnailLabel(position) {
+    return itemLabel(text.value, props.images[position], position);
+}
+
 const root = ref(null);
 const stage = ref(null);
 const track = ref(null);
@@ -219,7 +225,7 @@ const video = useVideo(controller.video);
             v-if="thumbnails && images.length > 1"
             :images="images"
             :index="view.target"
-            :label="(position) => itemLabel(text, images[position], position)"
+            :label="thumbnailLabel"
             @select="controller.goTo"
         />
 

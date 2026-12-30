@@ -6,6 +6,7 @@ import { isEmbed, isImage, isPlayable, isVideo, stillOf } from './media.js';
 import { MIN_DRAG, dominantAxis, speed } from './pointer.js';
 import { markImageReady } from './preload.js';
 import { createSlider, trackStyle } from './slider.js';
+import { isReadable, requestSmallCopy, smallCopyOf } from './smallCopy.js';
 import { playerSize, stageAmbient, stageFit, stagePlayer } from './stageFit.js';
 import { createVideo } from './video.js';
 import { createWheelSwipe } from './wheelSwipe.js';
@@ -150,8 +151,8 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
         }
 
         if (read().fit === 'ambient') {
-            drawEdges(stillOf(image), event.target);
             remember(stillOf(image), knownSize(image) ?? measureImage(stillOf(image), event.target));
+            drawStill(image, event.target);
         }
     }
 
@@ -166,6 +167,21 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
     function frameLoaded(image, event) {
         if (read().fit === 'ambient' && !stillOf(image)) {
             drawEdges(image.src, event.target);
+        }
+    }
+
+    // Drawing a large picture unpacks it once more and holds up the page meanwhile. So only a picture with bars is drawn, from a small copy; the page draws the full one itself only for the picture in sight.
+    function drawStill(image, element) {
+        const src = stillOf(image);
+
+        if (!stageAmbient(read().fit, image, sizeOf(image), ratioOf(read().aspect))) {
+            return;
+        }
+
+        if (smallCopyOf(src) || (image === current() && !isReadable(src))) {
+            drawEdges(src, element);
+        } else {
+            requestSmallCopy(src, { urgent: true }).then(() => drawEdges(src, element));
         }
     }
 
@@ -214,6 +230,13 @@ export function createGallery({ read, emit, elements = {}, afterRender = deferre
 
         if (!painted && isPlayable(image) && stillOf(image)) {
             awaitPoster(src);
+        } else if (!painted && !isPlayable(image)) {
+            // A stage that changes its shape can give bars to a picture that had none when it loaded.
+            const element = canvas.parentElement?.querySelector('img');
+
+            if (element?.complete && element.naturalWidth > 0) {
+                drawStill(image, element);
+            }
         }
     }
 

@@ -397,7 +397,8 @@ order of the toolbar and the root element with `useViewWidth()`.
   bars beside the picture filled with the shades of its own edge. Leave `fit` unset unless the design asks for
   plain bars (`contain`) or for cropping every picture to the stage (`cover`).
 - A picture is `{ src, thumb?, preview?, caption?, alt? }`. `src` is the full version, `thumb`
-  the small one for strips, `preview` a version the page has already loaded.
+  the small one for strips, `preview` a version the page has already loaded. Pass `thumb` whenever the
+  source has a small version: without it the strip downloads each full picture in sight to draw a small copy.
 - A player of another site (YouTube, Vimeo) is an entry `{ type: 'embed', src, poster, caption? }` in the same
   list: `src` is the site's embed address, with its own parameter to start playing (`autoplay=1`), `poster` the
   still shown until someone starts it. An upright video, such as a Short, adds `aspect: '9 / 16'`; without it the

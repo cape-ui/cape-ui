@@ -45,6 +45,8 @@ const ambientMedia = [
     images[2],
 ].map((item) => (Array.isArray(item) ? { src: `https://picsum.photos/id/${item[0]}/${item[2]}/${item[3]}`, caption: item[1] } : item));
 
+const many = Array.from({ length: 120 }, (_, number) => ({ src: `https://picsum.photos/id/${photos[number % photos.length][0]}/1500/1000?many=${number}`, caption: `Picture ${number + 1}` }));
+
 const thumbs = ref([]);
 
 function openFromList(index) {
@@ -119,6 +121,12 @@ function openFromList(index) {
                 <Gallery id="ambient-video" :images="bareMedia" />
                 <Gallery id="ambient-foreign" :images="foreignMedia" />
             </div>
+        </section>
+
+        <section class="space-y-2">
+            <h2 class="text-base font-semibold">Many pictures</h2>
+            <p class="text-sm text-gray-600 dark:text-gray-400">120 pictures without a small version of their own</p>
+            <Gallery id="many" :images="many" />
         </section>
 
         <p class="text-xs text-gray-500 dark:text-gray-400">
