@@ -2,7 +2,7 @@
 
 Within 1.x a minor version may change options, events and class names. Such changes are listed here.
 
-## Unreleased
+## 1.6.2
 
 - Under the shape `pill`, surfaces taller than a control keep corners of `0.75rem` at most instead of turning into
   ovals: `tinted` tabs, text areas, search hits and tips, navigation rows with a description, tooltips, `Skeleton`
